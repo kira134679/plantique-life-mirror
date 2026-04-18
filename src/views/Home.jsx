@@ -350,7 +350,6 @@ export default function Home() {
                 modules={[Navigation]}
                 direction="horizontal"
                 loop={false}
-                autoHeight
                 navigation={{
                   enabled: false,
                   nextEl: '.swiper-button-next',
