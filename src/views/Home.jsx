@@ -352,18 +352,19 @@ export default function Home() {
                 loop={false}
                 autoHeight
                 navigation={{
+                  enabled: false,
                   nextEl: '.swiper-button-next',
                   prevEl: '.swiper-button-prev',
                 }}
+                slidesPerView={'auto'}
+                spaceBetween={12}
+                freeMode={true}
                 watchOverflow={false}
                 breakpoints={{
-                  0: {
-                    slidesPerView: 'auto',
-                    spaceBetween: 12,
-                    freeMode: true,
-                    navigation: false,
-                  },
-                  768: {
+                  992: {
+                    navigation: {
+                      enabled: true,
+                    },
                     slidesPerView: 4,
                     spaceBetween: 24,
                     freeMode: false,
