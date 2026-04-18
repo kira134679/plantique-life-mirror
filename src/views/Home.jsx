@@ -13,7 +13,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Spinner } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import { Autoplay, FreeMode, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Button from '../components/Button';
 import ProductCard from '../components/ProductCard';
@@ -347,7 +347,7 @@ export default function Home() {
           <div className="container-fiuid container-lg mb-8">
             <div className="position-relative">
               <Swiper
-                modules={[Navigation]}
+                modules={[FreeMode, Navigation]}
                 direction="horizontal"
                 loop={false}
                 navigation={false}
