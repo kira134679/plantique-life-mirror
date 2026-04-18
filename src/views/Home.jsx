@@ -350,7 +350,6 @@ export default function Home() {
                 modules={[Navigation]}
                 direction="horizontal"
                 loop={false}
-                autoHeight
                 navigation={false}
                 slidesPerView={'auto'}
                 spaceBetween={12}
