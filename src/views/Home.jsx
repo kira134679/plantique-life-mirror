@@ -351,19 +351,18 @@ export default function Home() {
                 direction="horizontal"
                 loop={false}
                 autoHeight
-                navigation={{
-                  nextEl: '.swiper-button-next',
-                  prevEl: '.swiper-button-prev',
-                }}
+                navigation={false}
+                slidesPerView={'auto'}
+                spaceBetween={12}
+                freeMode={true}
                 watchOverflow={false}
                 breakpoints={{
-                  0: {
-                    slidesPerView: 'auto',
-                    spaceBetween: 12,
-                    freeMode: true,
-                    navigation: false,
-                  },
                   768: {
+                    navigation: {
+                      enabled: true,
+                      nextEl: '.swiper-button-next',
+                      prevEl: '.swiper-button-prev',
+                    },
                     slidesPerView: 4,
                     spaceBetween: 24,
                     freeMode: false,
