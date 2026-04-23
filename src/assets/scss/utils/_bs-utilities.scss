@@ -90,6 +90,15 @@ $utilities: map-merge(
       property: cursor,
       class: cursor,
       values: not-allowed,
+    ),
+    'writing-mode': (
+      property: writing-mode,
+      class: writing-mode,
+      responsive: true,
+      values: (
+        horizontal-tb,
+        vertical-rl,
+      ),
     )
   )
 );
