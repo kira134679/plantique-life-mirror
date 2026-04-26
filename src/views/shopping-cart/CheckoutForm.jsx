@@ -19,19 +19,6 @@ import RecipientBlock from './RecipientBlock';
 // 運費
 const deliveryFee = 120;
 
-// 取得卡片品牌
-function getCardBrand(cardNumber) {
-  const cardData = [
-    { brand: 'Visa', regex: /^4/ },
-    { brand: 'MasterCard', regex: /^5[1-5]|^2(22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[0-1][0-9]|720)/ },
-    { brand: 'JCB', regex: /^35(2[89]|[3-8][0-9])/ },
-    { brand: 'American Express', regex: /^3[47]/ },
-  ];
-
-  const match = cardData.find(item => item.regex.test(cardNumber));
-  return match ? match.brand : 'Unknown';
-}
-
 function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const dispatch = useDispatch();
   // 用於追蹤 Modal 關閉後是否要換頁
@@ -480,3 +467,16 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
 }
 
 export default CheckoutForm;
+
+// 取得卡片品牌
+function getCardBrand(cardNumber) {
+  const cardData = [
+    { brand: 'Visa', regex: /^4/ },
+    { brand: 'MasterCard', regex: /^5[1-5]|^2(22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[0-1][0-9]|720)/ },
+    { brand: 'JCB', regex: /^35(2[89]|[3-8][0-9])/ },
+    { brand: 'American Express', regex: /^3[47]/ },
+  ];
+
+  const match = cardData.find(item => item.regex.test(cardNumber));
+  return match ? match.brand : 'Unknown';
+}
