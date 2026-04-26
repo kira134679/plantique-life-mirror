@@ -13,7 +13,7 @@ export default function InvoiceBlock({
   invoiceOptions,
 }) {
   return (
-    <section className="border border-2 p-4 p-lg-6 mb-6 mb-lg-10">
+    <section className="border border-2 p-4 p-lg-6">
       <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
         發票類型 <span className="text-danger">*</span>
       </h6>

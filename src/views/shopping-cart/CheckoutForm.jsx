@@ -210,8 +210,8 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     <>
       <form onSubmit={handleSubmit(onSubmit, onError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
-          <div className="col-lg-8">
-            <section className="border border-2 p-4 p-lg-6 mb-6 mb-lg-10">
+          <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
+            <section className="border border-2 p-4 p-lg-6">
               <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
                 選擇運送及付款方式 <span className="text-danger">*</span>
               </h6>
