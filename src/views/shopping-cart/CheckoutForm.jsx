@@ -166,36 +166,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     }
   };
 
-  // 處理信用卡付款（獨立方法，確保錯誤不會中斷流程）
-  const processCreditCardPayment = async orderId => {
-    try {
-      await payApi.createPayment(orderId);
-    } catch (error) {
-      // 付款失敗時記錄錯誤但不中斷流程
-      // 使用 toast 顯示錯誤訊息，Infinity 避免自動消失
-      toast(
-        t => (
-          <div className="d-flex align-items-center gap-3">
-            <span className="material-symbols-rounded bg-danger text-white rounded-circle p-1">close</span>
-            <div>
-              <span>信用卡付款處理失敗，請稍後查看訂單狀態</span>
-              <br />
-              <span className="text-danger fs-sm">{error}</span>
-            </div>
-            <span
-              className="material-symbols-rounded"
-              onClick={() => toast.dismiss(t.id)}
-              style={{ cursor: 'pointer' }}
-            >
-              close
-            </span>
-          </div>
-        ),
-        { duration: Infinity },
-      );
-    }
-  };
-
   // 確認送出：設定 flag，關閉 Modal 後會觸發換頁
   const handleConfirmSubmit = async () => {
     // 建立訂單
@@ -503,4 +473,30 @@ function useRecipientSync({
       needValidateRecipientRef.current = false;
     }
   }, [recipientChecked, recipientName, recipientPhone, recipientEmail, resetField, setValue]);
+}
+
+// 處理信用卡付款（獨立方法，確保錯誤不會中斷流程）
+async function processCreditCardPayment(orderId) {
+  try {
+    await payApi.createPayment(orderId);
+  } catch (error) {
+    // 付款失敗時記錄錯誤但不中斷流程
+    // 使用 toast 顯示錯誤訊息，Infinity 避免自動消失
+    toast(
+      t => (
+        <div className="d-flex align-items-center gap-3">
+          <span className="material-symbols-rounded bg-danger text-white rounded-circle p-1">close</span>
+          <div>
+            <span>信用卡付款處理失敗，請稍後查看訂單狀態</span>
+            <br />
+            <span className="text-danger fs-sm">{error}</span>
+          </div>
+          <span className="material-symbols-rounded" onClick={() => toast.dismiss(t.id)} style={{ cursor: 'pointer' }}>
+            close
+          </span>
+        </div>
+      ),
+      { duration: Infinity },
+    );
+  }
 }
