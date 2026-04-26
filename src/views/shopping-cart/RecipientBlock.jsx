@@ -4,7 +4,7 @@ import { IMaskInput } from 'react-imask';
 
 export default function RecipientBlock({ register, control, errors, dirtyFields, recipientChecked }) {
   return (
-    <section className="border border-2 p-4 p-lg-6 mb-6 mb-lg-10">
+    <section className="border border-2 p-4 p-lg-6">
       <div className="d-flex">
         <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
           收件人資料 <span className="text-danger">*</span>
