@@ -1,10 +1,13 @@
 import Button from '@/components/Button';
 import clsx from 'clsx';
 import IMask from 'imask';
+import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { IMaskInput } from 'react-imask';
 
-export default function CreditcardInput({ control, errors, dirtyFields, setFocus, isCvcVisible, setIsCvcVisible }) {
+export default function CreditcardInput({ control, errors, dirtyFields, setFocus }) {
+  const [isCvcVisible, setIsCvcVisible] = useState(false);
+
   return (
     <div className="mt-4">
       <div className="mb-2">
