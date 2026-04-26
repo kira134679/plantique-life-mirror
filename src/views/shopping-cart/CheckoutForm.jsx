@@ -26,9 +26,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   // 控制 Modal 顯示與否
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  // 控制 cvc 欄位內容隱藏與否
-  const [isCvcVisible, setIsCvcVisible] = useState(false);
-
   // Dropdown refs (用於自訂 focus 順序)
   const deliveryToggleRef = useRef(null);
   const paymentToggleRef = useRef(null);
@@ -296,14 +293,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
               />
               {/* 條件顯示：信用卡欄位 */}
               {paymentMethod === '信用卡一次付清' && (
-                <CreditcardInput
-                  control={control}
-                  errors={errors}
-                  dirtyFields={dirtyFields}
-                  setFocus={setFocus}
-                  isCvcVisible={isCvcVisible}
-                  setIsCvcVisible={setIsCvcVisible}
-                />
+                <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} />
               )}
             </section>
             {/* 訂購人資料 */}
