@@ -169,39 +169,11 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   // 確認送出：設定 flag，關閉 Modal 後會觸發換頁
   const handleConfirmSubmit = async () => {
     // 建立訂單
-    try {
-      const orderData = getValues();
-      const apiData = {
-        user: {
-          name: orderData.recipientName,
-          email: orderData.recipientEmail,
-          tel: orderData.recipientPhone,
-          address: orderData.recipientAddress,
-          delivery: orderData.delivery,
-          payment: orderData.payment,
-          cardLastFourNumber: orderData.cardNumber.slice(-4),
-          cardExp: orderData.cardExp,
-          cardBrand: getCardBrand(orderData.cardNumber),
-          purchaserName: orderData.purchaserName,
-          purchaserPhone: orderData.purchaserPhone,
-          purchaserEmail: orderData.purchaserEmail,
-          invoice: orderData.invoice,
-          mobileBarcode: orderData.mobileBarcode,
-          ubn: orderData.ubn,
-        },
-        message: orderData.message,
-      };
-      const orderResponse = await guestOrderApi.createOrder(apiData);
+    const orderData = getValues();
+    const apiData = buildOrderApiData(orderData);
 
-      // 建立 orderInfo 基礎物件
-      const orderInfo = {
-        orderId: orderResponse.orderId,
-        email: recipientEmail,
-        // 是否轉帳付款
-        isTransfer: paymentMethod === '轉帳',
-        // 轉帳繳費截止時間 (建立訂單時間後 3 天的 23:59:59) (timestamp)
-        transferDeadline: new Date(orderResponse.create_at * 1000 + 3 * 24 * 60 * 60 * 1000).setHours(23, 59, 59, 999),
-      };
+    try {
+      const orderResponse = await guestOrderApi.createOrder(apiData);
 
       // 只有信用卡一次付清才呼叫付款 API
       // 使用獨立方法處理，確保即使付款失敗也不會中斷流程
@@ -209,6 +181,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
         await processCreditCardPayment(orderResponse.orderId);
       }
 
+      const orderInfo = buildOrderInfo(orderResponse, recipientEmail, paymentMethod);
       setOrderInfo(orderInfo);
 
       // 設定 flag，關閉 Modal 後會觸發換頁
@@ -499,4 +472,39 @@ async function processCreditCardPayment(orderId) {
       { duration: Infinity },
     );
   }
+}
+
+function buildOrderApiData(orderData) {
+  return {
+    user: {
+      name: orderData.recipientName,
+      email: orderData.recipientEmail,
+      tel: orderData.recipientPhone,
+      address: orderData.recipientAddress,
+      delivery: orderData.delivery,
+      payment: orderData.payment,
+      cardLastFourNumber: orderData.cardNumber.slice(-4),
+      cardExp: orderData.cardExp,
+      cardBrand: getCardBrand(orderData.cardNumber),
+      purchaserName: orderData.purchaserName,
+      purchaserPhone: orderData.purchaserPhone,
+      purchaserEmail: orderData.purchaserEmail,
+      invoice: orderData.invoice,
+      mobileBarcode: orderData.mobileBarcode,
+      ubn: orderData.ubn,
+    },
+    message: orderData.message,
+  };
+}
+
+function buildOrderInfo(orderResponse, recipientEmail, paymentMethod) {
+  // 建立 orderInfo 基礎物件
+  return {
+    orderId: orderResponse.orderId,
+    email: recipientEmail,
+    // 是否轉帳付款
+    isTransfer: paymentMethod === '轉帳',
+    // 轉帳繳費截止時間 (建立訂單時間後 3 天的 23:59:59) (timestamp)
+    transferDeadline: new Date(orderResponse.create_at * 1000 + 3 * 24 * 60 * 60 * 1000).setHours(23, 59, 59, 999),
+  };
 }
