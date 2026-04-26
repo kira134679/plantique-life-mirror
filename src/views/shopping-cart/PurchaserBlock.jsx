@@ -1,8 +1,14 @@
 import clsx from 'clsx';
-import { Controller } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import { IMaskInput } from 'react-imask';
 
-export default function PurchaserBlock({ register, control, errors, dirtyFields }) {
+export default function PurchaserBlock() {
+  const {
+    register,
+    control,
+    formState: { errors, dirtyFields },
+  } = useFormContext();
+
   return (
     <section className="border border-2 p-4 p-lg-6">
       <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
