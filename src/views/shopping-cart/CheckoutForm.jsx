@@ -1,13 +1,13 @@
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
 import ConfirmModal from '@/components/ConfirmModal';
-import { deliveryOptions, invoiceOptions, paymentOptions } from '@/const/guestConst';
+import { deliveryOptions, paymentOptions } from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
 import clsx from 'clsx';
 import { useEffect, useRef, useState } from 'react';
 import Dropdown from 'react-bootstrap/Dropdown';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import CartDetail from './CartDetail';
@@ -38,17 +38,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const handleCloseConfirmModal = () => setShowConfirmModal(false);
   const handleShowConfirmModal = () => setShowConfirmModal(true);
 
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors, dirtyFields },
-    setValue,
-    setFocus,
-    reset,
-    resetField,
-    getValues,
-  } = useForm({
+  const methods = useForm({
     resolver: (values, context, options) => schemaBuilder(values, context, options),
     mode: 'onChange', // 即時驗證
     shouldFocusError: false, // 關閉 RHF 自動 focus，改用自訂 onError
@@ -73,10 +63,20 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     },
   });
 
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, dirtyFields },
+    setValue,
+    setFocus,
+    reset,
+    resetField,
+    getValues,
+  } = methods;
+
   // 監聽付款方式和發票類型，用來顯示 / 隱藏相關欄位
-  const deliveryMethod = useWatch({ control, name: 'delivery' });
   const paymentMethod = useWatch({ control, name: 'payment' });
-  const invoiceType = useWatch({ control, name: 'invoice' });
   const recipientChecked = useWatch({ control, name: 'recipientChecked' });
 
   // 監聽訂購人資訊，用於同步到收件人
@@ -107,15 +107,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
       setFocus('cardNumber');
     }
   }, [paymentMethod, setFocus]);
-
-  // 當選擇發票類型時，自動 focus 到對應欄位
-  useEffect(() => {
-    if (invoiceType === '雲端載具') {
-      setFocus('mobileBarcode');
-    } else if (invoiceType === '統一編號') {
-      setFocus('ubn');
-    }
-  }, [invoiceType, setFocus]);
 
   // 驗證成功
   const onSubmit = () => {
@@ -207,7 +198,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   };
 
   return (
-    <>
+    <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit, onError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
@@ -297,25 +288,11 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
               )}
             </section>
             {/* 訂購人資料 */}
-            <PurchaserBlock register={register} control={control} errors={errors} dirtyFields={dirtyFields} />
+            <PurchaserBlock />
             {/* 收件人資料 */}
-            <RecipientBlock
-              register={register}
-              control={control}
-              errors={errors}
-              dirtyFields={dirtyFields}
-              recipientChecked={recipientChecked}
-            />
+            <RecipientBlock recipientChecked={recipientChecked} />
             {/* 發票類型 */}
-            <InvoiceBlock
-              register={register}
-              control={control}
-              errors={errors}
-              dirtyFields={dirtyFields}
-              invoiceType={invoiceType}
-              invoiceToggleRef={invoiceToggleRef}
-              invoiceOptions={invoiceOptions}
-            />
+            <InvoiceBlock invoiceToggleRef={invoiceToggleRef} />
             <section className="border border-2 p-4 p-lg-6">
               <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">給店家留言</h6>
               <div className="mb-2">
@@ -338,7 +315,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
             total={total}
             finalTotal={finalTotal}
             deliveryFee={deliveryFee}
-            deliveryMethod={deliveryMethod}
             onBack={handleBackToCart}
           />
         </div>
@@ -369,7 +345,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
         recipientAddress={recipientAddress}
         handleConfirmSubmit={handleConfirmSubmit}
       />
-    </>
+    </FormProvider>
   );
 }
 

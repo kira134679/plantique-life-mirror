@@ -1,8 +1,14 @@
 import clsx from 'clsx';
-import { Controller } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import { IMaskInput } from 'react-imask';
 
-export default function RecipientBlock({ register, control, errors, dirtyFields, recipientChecked }) {
+export default function RecipientBlock({ recipientChecked }) {
+  const {
+    register,
+    control,
+    formState: { errors, dirtyFields },
+  } = useFormContext();
+
   return (
     <section className="border border-2 p-4 p-lg-6">
       <div className="d-flex">

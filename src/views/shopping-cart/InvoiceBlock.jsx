@@ -1,17 +1,29 @@
+import { invoiceOptions } from '@/const/guestConst';
 import clsx from 'clsx';
+import { useEffect } from 'react';
 import { Dropdown } from 'react-bootstrap';
-import { Controller } from 'react-hook-form';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { IMaskInput } from 'react-imask';
 
-export default function InvoiceBlock({
-  register,
-  control,
-  errors,
-  dirtyFields,
-  invoiceType,
-  invoiceToggleRef,
-  invoiceOptions,
-}) {
+export default function InvoiceBlock({ invoiceToggleRef }) {
+  const {
+    register,
+    control,
+    formState: { errors, dirtyFields },
+    setFocus,
+  } = useFormContext();
+
+  const invoiceType = useWatch({ control, name: 'invoice' });
+
+  // 當選擇發票類型時，自動 focus 到對應欄位
+  useEffect(() => {
+    if (invoiceType === '雲端載具') {
+      setFocus('mobileBarcode');
+    } else if (invoiceType === '統一編號') {
+      setFocus('ubn');
+    }
+  }, [invoiceType, setFocus]);
+
   return (
     <section className="border border-2 p-4 p-lg-6">
       <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">

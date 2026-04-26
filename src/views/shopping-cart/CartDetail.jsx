@@ -1,6 +1,10 @@
 import Button from '@/components/Button';
+import { useFormContext, useWatch } from 'react-hook-form';
 
-export default function CartDetail({ carts, total, finalTotal, deliveryFee, deliveryMethod, onBack }) {
+export default function CartDetail({ carts, total, finalTotal, deliveryFee, onBack }) {
+  const { control } = useFormContext();
+  const deliveryMethod = useWatch({ control, name: 'delivery' });
+
   return (
     <div className="col-lg-4 mb-6 mb-lg-0">
       <section className="border border-2 p-4 p-lg-6">
