@@ -10,12 +10,12 @@ export default function PurchaserBlock() {
   } = useFormContext();
 
   return (
-    <section className="border border-2 p-4 p-lg-6">
-      <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
+    <fieldset className="border border-2 p-4 p-lg-6">
+      <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
         訂購人資料 <span className="text-danger">*</span>
-      </h6>
-      <div className="d-flex gap-4 gap-lg-6 mb-3">
-        <div className="flex-grow-1">
+      </legend>
+      <div className="row gx-4 gx-lg-6">
+        <div className="col-6">
           <label htmlFor="purchaser-name" className="form-label fs-lg-7 text-neutral-700">
             訂購人姓名
           </label>
@@ -30,9 +30,11 @@ export default function PurchaserBlock() {
             id="purchaser-name"
             placeholder="ex: 王X明"
           />
-          <div className="fs-sm text-danger mt-1">{errors.purchaserName?.message}</div>
+          {errors.purchaserName?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaserName?.message}</div>
+          )}
         </div>
-        <div className="flex-grow-1">
+        <div className="col-6">
           <label htmlFor="purchaser-phone" className="form-label fs-lg-7 text-neutral-700">
             訂購人電話
           </label>
@@ -56,26 +58,30 @@ export default function PurchaserBlock() {
               />
             )}
           />
-          <div className="fs-sm text-danger mt-1">{errors.purchaserPhone?.message}</div>
+          {errors.purchaserPhone?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaserPhone?.message}</div>
+          )}
+        </div>
+        <div className="col-12 my-3">
+          <label htmlFor="purchaser-email" className="form-label fs-lg-7 text-neutral-700">
+            訂購人電子郵件
+          </label>
+          <input
+            {...register('purchaserEmail')}
+            type="email"
+            className={clsx(
+              'form-control fs-sm fs-lg-8',
+              errors.purchaserEmail && 'is-invalid',
+              !errors.purchaserEmail && dirtyFields.purchaserEmail && 'is-valid',
+            )}
+            id="purchaser-email"
+            placeholder="ex: plantique@gmail.com"
+          />
+          {errors.purchaserEmail?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaserEmail?.message}</div>
+          )}
         </div>
       </div>
-      <div className="mb-3">
-        <label htmlFor="purchaser-email" className="form-label fs-lg-7 text-neutral-700">
-          訂購人電子郵件
-        </label>
-        <input
-          {...register('purchaserEmail')}
-          type="email"
-          className={clsx(
-            'form-control fs-sm fs-lg-8',
-            errors.purchaserEmail && 'is-invalid',
-            !errors.purchaserEmail && dirtyFields.purchaserEmail && 'is-valid',
-          )}
-          id="purchaser-email"
-          placeholder="ex: plantique@gmail.com"
-        />
-        <div className="fs-sm text-danger mt-1">{errors.purchaserEmail?.message}</div>
-      </div>
-    </section>
+    </fieldset>
   );
 }
