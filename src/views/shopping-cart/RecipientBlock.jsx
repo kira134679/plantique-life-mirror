@@ -20,7 +20,6 @@ export default function RecipientBlock({ recipientChecked }) {
             {...register('recipientChecked')}
             className="form-check-input"
             type="checkbox"
-            value=""
             id="recipient-checked"
           />
           <label className="form-check-label" htmlFor="recipient-checked">
