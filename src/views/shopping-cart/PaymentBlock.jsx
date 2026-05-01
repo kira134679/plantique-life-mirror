@@ -52,7 +52,7 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
                 ))}
               </Dropdown.Menu>
             </Dropdown>
-            <div className="fs-sm text-danger mt-1">{errors.delivery?.message}</div>
+            {errors.delivery?.message && <div className="fs-sm text-danger mt-1">{errors.delivery?.message}</div>}
           </>
         )}
       />
@@ -96,7 +96,7 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
                 ))}
               </Dropdown.Menu>
             </Dropdown>
-            <div className="fs-sm text-danger mt-1">{errors.payment?.message}</div>
+            {errors.payment?.message && <div className="fs-sm text-danger mt-1">{errors.payment?.message}</div>}
           </>
         )}
       />
