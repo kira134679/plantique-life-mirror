@@ -12,12 +12,14 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
   } = useFormContext();
 
   return (
-    <section className="border border-2 p-4 p-lg-6">
-      <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
+    <fieldset className="border border-2 p-4 p-lg-6">
+      <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
         選擇運送及付款方式 <span className="text-danger">*</span>
-      </h6>
+      </legend>
       {/* 運送方式 */}
-      <p className="fs-lg-7 text-neutral-700 mb-2">運送方式</p>
+      <label htmlFor="delivery" className="form-label fs-lg-7 text-neutral-700">
+        運送方式
+      </label>
       <Controller
         name="delivery"
         control={control}
@@ -31,6 +33,7 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
               onSelect={field.onChange}
             >
               <Dropdown.Toggle
+                id="delivery"
                 ref={deliveryToggleRef}
                 variant=""
                 className={clsx(
@@ -53,10 +56,14 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
           </>
         )}
       />
-      <p className="fs-sm text-neutral-400 mt-1">* 宅配貨到付款會產生額外手續費</p>
-      <p className="fs-sm text-neutral-400 mb-3">* 宅配週日不配送</p>
+      <ul className="list-unstyled">
+        <li className="fs-sm text-neutral-400 mt-1">* 宅配貨到付款會產生額外手續費</li>
+        <li className="fs-sm text-neutral-400 mb-3">* 宅配週日不配送</li>
+      </ul>
       {/* 付款方式 */}
-      <p className="fs-lg-7 text-neutral-700 mb-2">付款方式</p>
+      <label htmlFor="payment" className="form-label fs-lg-7 text-neutral-700">
+        付款方式
+      </label>
       <Controller
         name="payment"
         control={control}
@@ -70,6 +77,7 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
               onSelect={field.onChange}
             >
               <Dropdown.Toggle
+                id="payment"
                 ref={paymentToggleRef}
                 variant=""
                 className={clsx(
@@ -96,6 +104,6 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
       {paymentMethod === '信用卡一次付清' && (
         <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} />
       )}
-    </section>
+    </fieldset>
   );
 }
