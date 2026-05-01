@@ -30,7 +30,9 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
         發票類型 <span className="text-danger">*</span>
       </legend>
       <div>
-        <p className="fs-lg-7 text-neutral-700 mb-2">選擇發票類型</p>
+        <label htmlFor="invoice-type" className="form-label fs-lg-7 text-neutral-700">
+          選擇發票類型
+        </label>
         <Controller
           name="invoice"
           control={control}
@@ -49,6 +51,7 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
                 }}
               >
                 <Dropdown.Toggle
+                  id="invoice-type"
                   ref={invoiceToggleRef}
                   variant=""
                   className={clsx(
