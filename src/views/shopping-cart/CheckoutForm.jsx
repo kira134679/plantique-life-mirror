@@ -114,37 +114,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   };
 
   // 驗證失敗時，依照畫面順序 focus 到第一個錯誤欄位
-  const onError = errors => {
-    // 定義 focus 順序（依照畫面順序）
-    const focusOrder = [
-      { name: 'delivery', ref: deliveryToggleRef },
-      { name: 'payment', ref: paymentToggleRef },
-      { name: 'cardNumber', focusName: 'cardNumber' },
-      { name: 'cardExp', focusName: 'cardExp' },
-      { name: 'cardCvc', focusName: 'cardCvc' },
-      { name: 'purchaserName', focusName: 'purchaserName' },
-      { name: 'purchaserPhone', focusName: 'purchaserPhone' },
-      { name: 'purchaserEmail', focusName: 'purchaserEmail' },
-      { name: 'recipientName', focusName: 'recipientName' },
-      { name: 'recipientPhone', focusName: 'recipientPhone' },
-      { name: 'recipientEmail', focusName: 'recipientEmail' },
-      { name: 'recipientAddress', focusName: 'recipientAddress' },
-      { name: 'invoice', ref: invoiceToggleRef },
-      { name: 'mobileBarcode', focusName: 'mobileBarcode' },
-      { name: 'ubn', focusName: 'ubn' },
-    ];
-
-    for (const field of focusOrder) {
-      if (errors[field.name]) {
-        if (field.ref) {
-          field.ref.current?.focus();
-        } else if (field.focusName) {
-          setFocus(field.focusName);
-        }
-        break; // 只 focus 第一個錯誤
-      }
-    }
-  };
+  const onError = useErrorFocus(deliveryToggleRef, paymentToggleRef, invoiceToggleRef, setFocus, errors);
 
   // Modal 完全關閉後，依 flag 決定是否換頁
   const handleModalExited = () => {
@@ -350,6 +320,39 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
 }
 
 export default CheckoutForm;
+
+function useErrorFocus(deliveryToggleRef, paymentToggleRef, invoiceToggleRef, setFocus, errors) {
+  // 定義 focus 順序（依照畫面順序）
+  const focusOrder = [
+    { name: 'delivery', ref: deliveryToggleRef },
+    { name: 'payment', ref: paymentToggleRef },
+    { name: 'cardNumber', focusName: 'cardNumber' },
+    { name: 'cardExp', focusName: 'cardExp' },
+    { name: 'cardCvc', focusName: 'cardCvc' },
+    { name: 'purchaserName', focusName: 'purchaserName' },
+    { name: 'purchaserPhone', focusName: 'purchaserPhone' },
+    { name: 'purchaserEmail', focusName: 'purchaserEmail' },
+    { name: 'recipientName', focusName: 'recipientName' },
+    { name: 'recipientPhone', focusName: 'recipientPhone' },
+    { name: 'recipientEmail', focusName: 'recipientEmail' },
+    { name: 'recipientAddress', focusName: 'recipientAddress' },
+    { name: 'invoice', ref: invoiceToggleRef },
+    { name: 'mobileBarcode', focusName: 'mobileBarcode' },
+    { name: 'ubn', focusName: 'ubn' },
+  ];
+
+  // 驗證失敗時，依照畫面順序 focus 到第一個錯誤欄位
+  for (const field of focusOrder) {
+    if (errors[field.name]) {
+      if (field.ref) {
+        field.ref.current?.focus();
+      } else if (field.focusName) {
+        setFocus(field.focusName);
+      }
+      break;
+    }
+  }
+}
 
 // 取得卡片品牌
 function getCardBrand(cardNumber) {
