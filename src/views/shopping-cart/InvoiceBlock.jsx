@@ -70,59 +70,61 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
                   ))}
                 </Dropdown.Menu>
               </Dropdown>
-              <div className="fs-sm text-danger mt-1">{errors.invoice?.message}</div>
+              {errors.invoice?.message && <div className="fs-sm text-danger mt-1">{errors.invoice?.message}</div>}
             </>
           )}
         />
-        {/* 條件顯示：載具欄位 */}
-        {invoiceType === '雲端載具' && (
-          <div className="mt-3">
-            <label htmlFor="mobile-barcode" className="form-label fs-lg-7">
-              手機條碼
-            </label>
-            <input
-              {...register('mobileBarcode')}
-              type="text"
-              className={clsx(
-                'form-control fs-sm fs-lg-8',
-                errors.mobileBarcode && 'is-invalid',
-                !errors.mobileBarcode && dirtyFields.mobileBarcode && 'is-valid',
-              )}
-              id="mobile-barcode"
-              placeholder="請輸入手機條碼"
-            />
-            <div className="fs-sm text-danger mt-1">{errors.mobileBarcode?.message}</div>
-          </div>
-        )}
-        {/* 條件顯示：統一編號欄位 */}
-        {invoiceType === '統一編號' && (
-          <div className="mt-3">
-            <label htmlFor="ubn" className="form-label fs-lg-7">
-              統一編號
-            </label>
-            <Controller
-              name="ubn"
-              control={control}
-              render={({ field: { onChange, value, ref } }) => (
-                <IMaskInput
-                  id="ubn"
-                  inputRef={ref}
-                  value={value}
-                  className={clsx(
-                    'form-control fs-sm fs-lg-8',
-                    errors.ubn && 'is-invalid',
-                    !errors.ubn && dirtyFields.ubn && 'is-valid',
-                  )}
-                  onAccept={value => onChange(value)}
-                  mask="00000000"
-                  placeholder="請輸入統一編號"
-                />
-              )}
-            />
-            <div className="fs-sm text-danger mt-1">{errors.ubn?.message}</div>
-          </div>
-        )}
       </div>
+      {/* 條件顯示：載具欄位 */}
+      {invoiceType === '雲端載具' && (
+        <div className="mt-3">
+          <label htmlFor="mobile-barcode" className="form-label fs-lg-7 text-neutral-700">
+            手機條碼
+          </label>
+          <input
+            {...register('mobileBarcode')}
+            type="text"
+            className={clsx(
+              'form-control fs-sm fs-lg-8',
+              errors.mobileBarcode && 'is-invalid',
+              !errors.mobileBarcode && dirtyFields.mobileBarcode && 'is-valid',
+            )}
+            id="mobile-barcode"
+            placeholder="請輸入手機條碼"
+          />
+          {errors.mobileBarcode?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.mobileBarcode?.message}</div>
+          )}
+        </div>
+      )}
+      {/* 條件顯示：統一編號欄位 */}
+      {invoiceType === '統一編號' && (
+        <div className="mt-3">
+          <label htmlFor="ubn" className="form-label fs-lg-7 text-neutral-700">
+            統一編號
+          </label>
+          <Controller
+            name="ubn"
+            control={control}
+            render={({ field: { onChange, value, ref } }) => (
+              <IMaskInput
+                id="ubn"
+                inputRef={ref}
+                value={value}
+                className={clsx(
+                  'form-control fs-sm fs-lg-8',
+                  errors.ubn && 'is-invalid',
+                  !errors.ubn && dirtyFields.ubn && 'is-valid',
+                )}
+                onAccept={value => onChange(value)}
+                mask="00000000"
+                placeholder="請輸入統一編號"
+              />
+            )}
+          />
+          {errors.ubn?.message && <div className="fs-sm text-danger mt-1">{errors.ubn?.message}</div>}
+        </div>
+      )}
     </fieldset>
   );
 }
