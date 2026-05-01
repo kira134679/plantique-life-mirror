@@ -25,10 +25,10 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
   }, [invoiceType, setFocus]);
 
   return (
-    <section className="border border-2 p-4 p-lg-6">
-      <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
+    <fieldset className="border border-2 p-4 p-lg-6">
+      <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
         發票類型 <span className="text-danger">*</span>
-      </h6>
+      </legend>
       <div>
         <p className="fs-lg-7 text-neutral-700 mb-2">選擇發票類型</p>
         <Controller
@@ -120,6 +120,6 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
           </div>
         )}
       </div>
-    </section>
+    </fieldset>
   );
 }
