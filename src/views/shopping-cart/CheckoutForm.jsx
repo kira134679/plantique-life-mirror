@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import CartDetail from './CartDetail';
 import InvoiceBlock from './InvoiceBlock';
+import OrderNotesBlock from './OrderNotesBlock';
 import PaymentBlock from './PaymentBlock';
 import PurchaserBlock from './PurchaserBlock';
 import RecipientBlock from './RecipientBlock';
@@ -61,7 +62,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   });
 
   const {
-    register,
     control,
     handleSubmit,
     formState: { errors },
@@ -180,21 +180,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
             <RecipientBlock recipientChecked={recipientChecked} />
             {/* 發票類型 */}
             <InvoiceBlock invoiceToggleRef={invoiceToggleRef} />
-            <section className="border border-2 p-4 p-lg-6">
-              <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">給店家留言</h6>
-              <div className="mb-2">
-                <label htmlFor="checkout-notes-text" className="form-label visually-hidden">
-                  備註
-                </label>
-                <textarea
-                  {...register('message')}
-                  className="form-control fs-sm fs-lg-8"
-                  id="checkout-notes-text"
-                  rows="3"
-                  placeholder="請輸入留言"
-                ></textarea>
-              </div>
-            </section>
+            <OrderNotesBlock />
           </div>
           {/* 訂單明細 */}
           <CartDetail
