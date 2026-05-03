@@ -124,11 +124,11 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   // 確認送出：設定 flag，關閉 Modal 後會觸發換頁
   const handleConfirmSubmit = async () => {
     // 建立訂單
-    const orderData = getValues();
-    const apiData = buildOrderApiData(orderData);
+    const formValues = getValues();
+    const orderData = buildOrderData(formValues);
 
     try {
-      const orderResponse = await guestOrderApi.createOrder(apiData);
+      const orderResponse = await guestOrderApi.createOrder(orderData);
 
       // 只有信用卡一次付清才呼叫付款 API
       // 使用獨立方法處理，確保即使付款失敗也不會中斷流程
@@ -346,7 +346,7 @@ async function processCreditCardPayment(orderId) {
   }
 }
 
-function buildOrderApiData(orderData) {
+function buildOrderData(orderData) {
   return {
     user: {
       name: orderData.recipientName,
