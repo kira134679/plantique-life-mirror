@@ -8,7 +8,7 @@ export default function ConfirmModal({
   recipientName,
   recipientPhone,
   recipientAddress,
-  handleConfirmSubmit,
+  onConfirmSubmit,
 }) {
   return (
     <Modal
@@ -41,7 +41,7 @@ export default function ConfirmModal({
           shape="pill"
           size="lg"
           className="flex-grow-1 m-0"
-          onClick={handleConfirmSubmit}
+          onClick={onConfirmSubmit}
         >
           確認送出
         </Button>
