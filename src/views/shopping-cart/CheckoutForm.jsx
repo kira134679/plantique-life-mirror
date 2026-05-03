@@ -106,7 +106,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   }, [paymentMethod, setFocus]);
 
   // 驗證成功
-  const onSubmit = () => {
+  const onValid = () => {
     handleShowConfirmModal();
   };
 
@@ -166,7 +166,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={handleSubmit(onSubmit, onError)} noValidate>
+      <form onSubmit={handleSubmit(onValid, onError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
             <PaymentBlock
