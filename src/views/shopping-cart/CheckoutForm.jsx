@@ -6,7 +6,7 @@ import { schemaBuilder } from '@/utils/schemaBuilder';
 import { useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import CartDetail from './CartDetail';
 import InvoiceBlock from './InvoiceBlock';
 import OrderNotesBlock from './OrderNotesBlock';
@@ -28,9 +28,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const deliveryToggleRef = useRef(null);
   const paymentToggleRef = useRef(null);
   const invoiceToggleRef = useRef(null);
-
-  // 從 Redux 取得購物車資料
-  const { carts, total, finalTotal } = useSelector(state => state.cart);
 
   // 開關 Modal
   const handleCloseConfirmModal = () => setShowConfirmModal(false);
@@ -183,13 +180,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
             <OrderNotesBlock />
           </div>
           {/* 訂單明細 */}
-          <CartDetail
-            carts={carts}
-            total={total}
-            finalTotal={finalTotal}
-            deliveryFee={deliveryFee}
-            onBack={handleBackToCart}
-          />
+          <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} />
         </div>
         {/* 手機版按鈕 */}
         <div className="d-lg-none my-6">
