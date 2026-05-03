@@ -216,7 +216,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
         recipientName={recipientName}
         recipientPhone={recipientPhone}
         recipientAddress={recipientAddress}
-        handleConfirmSubmit={handleConfirmSubmit}
+        onConfirmSubmit={handleConfirmSubmit}
       />
     </FormProvider>
   );
