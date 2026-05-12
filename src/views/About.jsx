@@ -97,7 +97,7 @@ function About() {
         <div className="row">
           <div className="col-lg-2 text-center mt-12 mt-lg-15">
             <p className="fs-8 fs-lg-7 noto-serif-tc fw-bold text-primary mb-4">Contact Us</p>
-            <h2 className="h3 fs-lg-2 text-neutral-700 vertical-lr d-inline-block mb-4">聯絡我們</h2>
+            <h2 className="h3 fs-lg-2 text-neutral-700 vertical-rl d-inline-block mb-4">聯絡我們</h2>
             <picture>
               <source srcSet={headingDecoration} media="(min-width: 992px)" />
               <img src={headingDecorationSm} className="img-fluid d-block mx-auto" alt="" />
