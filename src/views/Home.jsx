@@ -20,6 +20,7 @@ import ProductCard from '../components/ProductCard';
 import { getArticles } from '../slice/article/guestArticleSlice';
 import { getProducts } from '../slice/product/guestProductSlice';
 import { timestampToDate } from '../utils/utils';
+import SectionTitle from '@/components/Home/SectionTitle';
 
 const events = [
   {
@@ -156,16 +157,20 @@ export default function Home() {
               <div className="d-flex flex-lg-column justify-content-center align-items-center gap-6 gap-lg-0">
                 <img src={headingDecorationSm} alt="" className="d-lg-none d-block" />
                 <div className="text-center d-flex flex-column justify-content-center align-items-center">
-                  <h6 className="fs-8 fs-lg-7 text-primary mb-1 mb-lg-4">News</h6>
-                  <h2 className="fs-3 fs-lg-2 m-0 text-neutral-700 news-title mb-8 mb-lg-4">
+                  <small className="d-block fw-bold lh-sm fs-8 fs-lg-7 align-middle text-primary noto-serif-tc mb-1 mb-lg-4">
+                    News
+                  </small>
+                  <h2 className="fs-3 fs-lg-2 text-neutral-700 news-title mb-8 mb-lg-4">
                     <span>最</span>
                     <span>新</span>
                     <span>消</span>
                     <span>息</span>
                   </h2>
                 </div>
-                <img src={headingDecoration} alt="" className="d-xl-block d-none" />
-                <img src={headingDecorationSm} alt="" className="d-xl-none d-block" />
+                <picture>
+                  <source srcSet={headingDecoration} media="(min-width: 992px)" />
+                  <img src={headingDecorationSm} alt="" />
+                </picture>
               </div>
             </div>
 
@@ -251,18 +256,11 @@ export default function Home() {
 
       {/* <!-- category section start --> */}
 
-      <section className="py-12 py-lg-15">
+      <section className="py-12 py-lg-15" aria-labelledby="pl-category">
         <div className="container mb-8 mb-lg-12">
-          <hgroup className="d-flex justify-content-center align-items-end align-items-lg-center gap-6 gap-lg-10">
-            <img src={headingDecoration} alt="" className="heading-decoration" />
-            <div className="text-center">
-              <small className="d-block fw-bold lh-sm fs-8 fs-lg-7 align-middle text-primary noto-serif-tc mb-1">
-                Category
-              </small>
-              <h2 className="fs-3 fs-lg-2 text-neutral-700">主題挑選</h2>
-            </div>
-            <img src={headingDecoration} alt="" className="heading-decoration" />
-          </hgroup>
+          <div className="d-flex justify-content-center align-items-end align-items-lg-center gap-6 gap-lg-10">
+            <SectionTitle title={'主題挑選'} subTitle={'Category'} titleId={'pl-category'} />
+          </div>
         </div>
         <div className="px-0 px-lg-15">
           <div className="container-fluid">
@@ -309,22 +307,13 @@ export default function Home() {
 
       {/* <!-- recommend section start --> */}
 
-      <section className="py-12 py-lg-15">
+      <section className="py-12 py-lg-15" aria-labelledby="pl-recommend">
         {/* <!-- 標題 --> */}
         <div className="container mb-12">
           <div className="d-flex justify-content-center justify-content-md-between align-items-center align-items-md-end">
-            <hgroup className="d-flex justify-content-start align-items-end align-items-lg-center gap-6 gap-lg-10">
-              <img src={headingDecoration} alt="" className="d-sm-block d-none" />
-              <img src={headingDecorationSm} alt="" className="d-sm-none d-block" />
-              <div className="text-center">
-                <small className="d-block fw-bold lh-sm fs-8 fs-lg-7 align-middle text-primary noto-serif-tc mb-1">
-                  Recommend
-                </small>
-                <h2 className="fs-3 fs-lg-2 text-neutral-700">植感精選</h2>
-              </div>
-              <img src={headingDecoration} alt="" className="d-sm-block d-none" />
-              <img src={headingDecorationSm} alt="" className="d-sm-none d-block" />
-            </hgroup>
+            <div className="d-flex justify-content-start align-items-end align-items-lg-center gap-6 gap-lg-10">
+              <SectionTitle title={'植感精選'} subTitle={'Recommend'} titleId={'pl-recommend'} />
+            </div>
             <div className="d-none d-md-block">
               <Button
                 as={Link}
@@ -416,24 +405,11 @@ export default function Home() {
 
       {/* <!-- column section start --> */}
 
-      <section className="column-section py-12" aria-labelledby="column-title">
-        <div className="container-fluid container-lg">
+      <section className="py-12 py-lg-15 column-section" aria-labelledby="pl-column">
+        <div className="container-lg">
           <div className="d-flex flex-column align-items-center flex-lg-row justify-content-lg-between mb-lg-12">
-            <div className="d-flex justify-content-center">
-              <picture className="align-self-end me-6">
-                <source srcSet={headingDecoration} media="(min-width: 768px)" />
-                <img src={headingDecorationSm} className="img-fluid" alt="" />
-              </picture>
-              <div className="d-flex flex-column align-items-center">
-                <h3 className="text-primary fs-8 fs-lg-7 mb-1 mb-lg-2">Column</h3>
-                <h2 className="fs-3 fs-lg-2 text-neutral-700" id="column-title">
-                  植感專欄
-                </h2>
-              </div>
-              <picture className="align-self-end ms-6">
-                <source srcSet={headingDecoration} media="(min-width: 768px)" />
-                <img src={headingDecorationSm} className="img-fluid" alt="" />
-              </picture>
+            <div className="d-flex justify-content-start align-items-end align-items-lg-center gap-6 gap-lg-10">
+              <SectionTitle title={'植感專欄'} subTitle={'Column'} titleId={'pl-column'} />
             </div>
             <div className="d-flex gap-2 gap-lg-4 my-8 align-self-lg-end my-lg-0">
               {columnTabs.map(tab => (

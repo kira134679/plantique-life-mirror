@@ -30,16 +30,6 @@
   transform: scale(1.1);
 }
 
-.heading-decoration {
-  width: 30px;
-  height: 40px;
-
-  @include media-breakpoint-up(lg) {
-    width: initial;
-    height: initial;
-  }
-}
-
 .pt-lg-30 {
   @include media-breakpoint-up(lg) {
     padding-top: $spacer * 7.5;
