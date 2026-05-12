@@ -275,14 +275,14 @@ export default function Home() {
                           </div>
                           <div className="category-col-3 d-flex d-lg-none justify-content-center">
                             <Link to="/products" className="stretched-link">
-                              <h3 className="vertical-lr fs-3 text-primary mx-0">{item.title}</h3>
+                              <h3 className="vertical-rl fs-3 text-primary mx-0">{item.title}</h3>
                             </Link>
                           </div>
                         </div>
                         <div className="row">
                           <div className="col-lg-3 d-none d-lg-flex justify-content-center">
                             <Link to="/products" className="stretched-link">
-                              <h3 className="vertical-lr fs-3 fs-lg-2 text-primary mx-0">{item.title}</h3>
+                              <h3 className="vertical-rl fs-3 fs-lg-2 text-primary mx-0">{item.title}</h3>
                             </Link>
                           </div>
                           <div className="col-lg-9 mt-lg-auto">
