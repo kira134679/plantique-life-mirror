@@ -309,7 +309,7 @@ export default function Home() {
 
       <section className="py-12 py-lg-15" aria-labelledby="pl-recommend">
         {/* <!-- 標題 --> */}
-        <div className="container mb-12">
+        <div className="container mb-8 mb-lg-12">
           <div className="d-flex justify-content-center justify-content-md-between align-items-center align-items-md-end">
             <div className="d-flex justify-content-start align-items-end align-items-lg-center gap-6 gap-lg-10">
               <SectionTitle title={'植感精選'} subTitle={'Recommend'} titleId={'pl-recommend'} />
