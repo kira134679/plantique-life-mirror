@@ -149,7 +149,7 @@ export default function Home() {
 
       {/* <!-- news section start --> */}
 
-      <section className="py-12 py-md-15">
+      <section className="py-12 py-md-15" aria-labelledby="pl-news">
         <div className="container">
           <div className="row">
             {/* <!-- 標題 --> */}
@@ -160,7 +160,10 @@ export default function Home() {
                   <small className="d-block fw-bold lh-sm fs-8 fs-lg-7 align-middle text-primary noto-serif-tc mb-1 mb-lg-4">
                     News
                   </small>
-                  <h2 className="fs-3 fs-lg-2 text-neutral-700 mb-8 mb-lg-4 writing-mode-horizontal-tb writing-mode-lg-vertical-rl ls-lg-vertical">
+                  <h2
+                    className="fs-3 fs-lg-2 text-neutral-700 mb-8 mb-lg-4 writing-mode-horizontal-tb writing-mode-lg-vertical-rl ls-lg-vertical"
+                    id="pl-news"
+                  >
                     最新消息
                   </h2>
                 </div>
