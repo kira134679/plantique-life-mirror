@@ -160,11 +160,8 @@ export default function Home() {
                   <small className="d-block fw-bold lh-sm fs-8 fs-lg-7 align-middle text-primary noto-serif-tc mb-1 mb-lg-4">
                     News
                   </small>
-                  <h2 className="fs-3 fs-lg-2 text-neutral-700 news-title mb-8 mb-lg-4">
-                    <span>最</span>
-                    <span>新</span>
-                    <span>消</span>
-                    <span>息</span>
+                  <h2 className="fs-3 fs-lg-2 text-neutral-700 mb-8 mb-lg-4 writing-mode-horizontal-tb writing-mode-lg-vertical-rl ls-lg-vertical">
+                    最新消息
                   </h2>
                 </div>
                 <picture>
