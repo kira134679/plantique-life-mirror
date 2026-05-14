@@ -99,6 +99,14 @@ $utilities: map-merge(
         horizontal-tb,
         vertical-rl,
       ),
+    ),
+    'ls': (
+      property: letter-spacing,
+      class: ls,
+      responsive: true,
+      values: (
+        vertical: 20%,
+      ),
     )
   )
 );
