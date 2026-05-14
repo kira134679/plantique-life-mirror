@@ -31,18 +31,6 @@
   }
 }
 
-.news-title {
-  writing-mode: horizontal-tb; // 水平書寫
-  white-space: nowrap;
-
-  @include media-breakpoint-up(lg) {
-    writing-mode: vertical-lr; // 垂直從左到右
-    span {
-      margin-bottom: 0.6rem; // 調整字距
-    }
-  }
-}
-
 //swiper
 .swiper-pagination-news {
   .swiper-pagination-bullet {
