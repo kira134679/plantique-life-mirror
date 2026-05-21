@@ -13,7 +13,7 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
     setFocus,
   } = useFormContext();
 
-  const invoiceType = useWatch({ control, name: 'invoice' });
+  const invoiceType = useWatch({ control, name: 'receipt.type' });
 
   // 當選擇發票類型時，自動 focus 到對應欄位
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
           選擇發票類型
         </label>
         <Controller
-          name="invoice"
+          name="receipt.type"
           control={control}
           render={({ field }) => (
             <>
@@ -82,7 +82,7 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
             手機條碼
           </label>
           <input
-            {...register('mobileBarcode')}
+            {...register('receipt.details.mobileBarcode')}
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8',
@@ -104,7 +104,7 @@ export default function InvoiceBlock({ invoiceToggleRef }) {
             統一編號
           </label>
           <Controller
-            name="ubn"
+            name="receipt.details.ubn"
             control={control}
             render={({ field: { onChange, value, ref } }) => (
               <IMaskInput

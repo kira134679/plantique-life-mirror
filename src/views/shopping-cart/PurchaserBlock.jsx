@@ -20,7 +20,7 @@ export default function PurchaserBlock() {
             訂購人姓名
           </label>
           <input
-            {...register('purchaserName')}
+            {...register('purchaser.name')}
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8 checkout-form-control',
@@ -39,7 +39,7 @@ export default function PurchaserBlock() {
             訂購人電話
           </label>
           <Controller
-            name="purchaserPhone"
+            name="purchaser.phone"
             control={control}
             render={({ field: { onChange, value, ref } }) => (
               <IMaskInput
@@ -67,7 +67,7 @@ export default function PurchaserBlock() {
             訂購人電子郵件
           </label>
           <input
-            {...register('purchaserEmail')}
+            {...register('purchaser.email')}
             type="email"
             className={clsx(
               'form-control fs-sm fs-lg-8',

@@ -1,8 +1,9 @@
 import Button from '@/components/Button';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useSelector } from 'react-redux';
+import Debug from './Debug';
 
-export default function CartDetail({ deliveryFee, onBack }) {
+export default function CartDetail({ deliveryFee, onBack, log }) {
   const { carts, total, finalTotal } = useSelector(state => state.cart);
   const { control } = useFormContext();
   const deliveryMethod = useWatch({ control, name: 'delivery' });
@@ -87,6 +88,8 @@ export default function CartDetail({ deliveryFee, onBack }) {
           </Button>
         </div>
       </section>
+
+      <Debug log={log} />
     </div>
   );
 }

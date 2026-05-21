@@ -16,7 +16,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
         </label>
         <div>
           <Controller
-            name="cardNumber"
+            name="payment.details.cardNumber"
             control={control}
             render={({ field: { onChange, value, ref } }) => (
               <IMaskInput
@@ -42,7 +42,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
               />
             )}
           />
-          <div className="fs-sm text-danger mt-1">{errors.cardNumber?.message}</div>
+          <div className="fs-sm text-danger mt-1">{errors.details?.cardNumber?.message}</div>
         </div>
       </div>
       <div className="d-flex gap-4 gap-lg-6">
@@ -52,7 +52,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
           </label>
           <div>
             <Controller
-              name="cardExp"
+              name="payment.details.expirationDate"
               control={control}
               render={({ field: { onChange, value, ref } }) => (
                 <IMaskInput
@@ -79,7 +79,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
                 />
               )}
             />
-            <div className="fs-sm text-danger mt-1">{errors.cardExp?.message}</div>
+            <div className="fs-sm text-danger mt-1">{errors.details?.expirationDate?.message}</div>
           </div>
         </div>
         <div>
@@ -88,7 +88,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
           </label>
           <div className="position-relative">
             <Controller
-              name="cardCvc"
+              name="payment.details.cvc"
               control={control}
               render={({ field: { onChange, value, ref } }) => (
                 <IMaskInput

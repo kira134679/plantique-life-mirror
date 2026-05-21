@@ -17,12 +17,49 @@ import RecipientBlock from './RecipientBlock';
 // 運費
 const deliveryFee = 120;
 
+const defaultOrderData = {
+  delivery: '宅配',
+  payment: {
+    method: '信用卡一次付清',
+    details: {
+      last4Digits: '',
+      expirationDate: '', // MM/YY
+      cardNumber: '',
+      cvc: '',
+    },
+  },
+  purchaser: {
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+  },
+  recipientChecked: false,
+  recipient: {
+    name: '',
+    phone: '',
+    address: '',
+  },
+
+  receipt: {
+    type: '',
+    details: {
+      mobileBarcode: '',
+      ubn: '',
+    },
+  },
+
+  message: '',
+};
+
 function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const dispatch = useDispatch();
   // 用於追蹤 Modal 關閉後是否要換頁
   const shouldSwitchAfterClose = useRef(false);
   // 控制 Modal 顯示與否
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+
+  const [log, setLog] = useState('');
 
   // Dropdown refs (用於自訂 focus 順序)
   const deliveryToggleRef = useRef(null);
@@ -37,25 +74,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     resolver: (values, context, options) => schemaBuilder(values, context, options),
     mode: 'onChange', // 即時驗證
     shouldFocusError: false, // 關閉 RHF 自動 focus，改用自訂 onError
-    defaultValues: {
-      delivery: '',
-      payment: '',
-      cardNumber: '',
-      cardExp: '',
-      cardCvc: '',
-      purchaserName: '',
-      purchaserPhone: '',
-      purchaserEmail: '',
-      recipientChecked: false,
-      recipientName: '',
-      recipientPhone: '',
-      recipientEmail: '',
-      recipientAddress: '',
-      invoice: '',
-      mobileBarcode: '',
-      ubn: '',
-      message: '',
-    },
+    defaultValues: defaultOrderData,
   });
 
   const {
@@ -70,37 +89,30 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   } = methods;
 
   // 監聽付款方式和發票類型，用來顯示 / 隱藏相關欄位
-  const paymentMethod = useWatch({ control, name: 'payment' });
+  const paymentMethod = useWatch({ control, name: 'payment.method' });
   const recipientChecked = useWatch({ control, name: 'recipientChecked' });
 
   // 監聽訂購人資訊，用於同步到收件人
-  const purchaserName = useWatch({ control, name: 'purchaserName' });
-  const purchaserPhone = useWatch({ control, name: 'purchaserPhone' });
-  const purchaserEmail = useWatch({ control, name: 'purchaserEmail' });
+  const purchaserName = useWatch({ control, name: 'purchaser.name' });
+  const purchaserPhone = useWatch({ control, name: 'purchaser.phone' });
+  const purchaserEmail = useWatch({ control, name: 'purchaser.email' });
   // 監聽收件人資訊，用於 Modal 顯示
-  const recipientName = useWatch({ control, name: 'recipientName' });
-  const recipientPhone = useWatch({ control, name: 'recipientPhone' });
-  const recipientEmail = useWatch({ control, name: 'recipientEmail' });
-  const recipientAddress = useWatch({ control, name: 'recipientAddress' });
+  const recipientName = useWatch({ control, name: 'recipient.name' });
+  const recipientPhone = useWatch({ control, name: 'recipient.phone' });
+  const recipientEmail = useWatch({ control, name: 'recipient.email' });
+  const recipientAddress = useWatch({ control, name: 'recipient.address' });
 
-  useRecipientSync({
-    recipientChecked,
-    purchaserName,
-    purchaserPhone,
-    purchaserEmail,
-    recipientName,
-    recipientPhone,
-    recipientEmail,
-    resetField,
-    setValue,
-  });
-
-  // 當選擇信用卡付款時，自動 focus 到卡號欄位
-  useEffect(() => {
-    if (paymentMethod === '信用卡一次付清') {
-      setFocus('cardNumber');
-    }
-  }, [paymentMethod, setFocus]);
+  // useRecipientSync({
+  //   recipientChecked,
+  //   purchaserName,
+  //   purchaserPhone,
+  //   purchaserEmail,
+  //   recipientName,
+  //   recipientPhone,
+  //   recipientEmail,
+  //   resetField,
+  //   setValue,
+  // });
 
   // 驗證成功
   const onValid = () => {
@@ -108,7 +120,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   };
 
   // 驗證失敗時，依照畫面順序 focus 到第一個錯誤欄位
-  const onError = useErrorFocus(deliveryToggleRef, paymentToggleRef, invoiceToggleRef, setFocus, errors);
+  // const onError = useErrorFocus(deliveryToggleRef, paymentToggleRef, invoiceToggleRef, setFocus, errors);
 
   // Modal 完全關閉後，依 flag 決定是否換頁
   const handleModalExited = () => {
@@ -161,9 +173,19 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     setTimeout(() => reset(currentValues, { keepValues: true }), 0);
   };
 
+  const debugOnSubmit = () => {
+    const formValues = getValues();
+    setLog(`onSubmit:\n\n${JSON.stringify(formValues, null, 2)}`);
+  };
+
+  const debugOnError = () => {
+    const formValues = getValues();
+    setLog(`onError\n\n${JSON.stringify(formValues, null, 2)}`);
+  };
+
   return (
     <FormProvider {...methods}>
-      <form onSubmit={handleSubmit(onValid, onError)} noValidate>
+      <form onSubmit={handleSubmit(debugOnSubmit, debugOnError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
             <PaymentBlock
@@ -180,7 +202,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
             <OrderNotesBlock />
           </div>
           {/* 訂單明細 */}
-          <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} />
+          <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} log={log} />
         </div>
         {/* 手機版按鈕 */}
         <div className="d-lg-none my-6">

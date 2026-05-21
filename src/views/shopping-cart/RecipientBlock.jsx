@@ -33,7 +33,7 @@ export default function RecipientBlock({ recipientChecked }) {
             收件人姓名
           </label>
           <input
-            {...register('recipientName')}
+            {...register('recipient.name')}
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8 checkout-form-control',
@@ -53,7 +53,7 @@ export default function RecipientBlock({ recipientChecked }) {
             收件人電話
           </label>
           <Controller
-            name="recipientPhone"
+            name="recipient.phone"
             control={control}
             render={({ field: { onChange, value, ref } }) => (
               <IMaskInput
@@ -82,7 +82,7 @@ export default function RecipientBlock({ recipientChecked }) {
             收件人電子郵件
           </label>
           <input
-            {...register('recipientEmail')}
+            {...register('recipient.email')}
             type="email"
             className={clsx(
               'form-control fs-sm fs-lg-8',
@@ -102,7 +102,7 @@ export default function RecipientBlock({ recipientChecked }) {
             收件人地址
           </label>
           <input
-            {...register('recipientAddress')}
+            {...register('recipient.address')}
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8',

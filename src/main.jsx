@@ -15,11 +15,11 @@ setupAxiosInterceptors(store);
 const router = createAppHashRouter();
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <Provider store={store}>
-      <Toaster />
-      <RouterProvider router={router} />
-      <Loading />
-    </Provider>
-  </StrictMode>,
+  // <StrictMode>
+  <Provider store={store}>
+    <Toaster />
+    <RouterProvider router={router} />
+    <Loading />
+  </Provider>,
+  // </StrictMode>,
 );

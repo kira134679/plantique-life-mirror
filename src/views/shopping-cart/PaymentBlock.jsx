@@ -4,7 +4,7 @@ import { Dropdown } from 'react-bootstrap';
 import { Controller, useFormContext } from 'react-hook-form';
 import CreditcardInput from './CreditcardInput';
 
-export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paymentMethod }) {
+export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef }) {
   const {
     control,
     formState: { errors, dirtyFields },
@@ -65,14 +65,15 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
         付款方式
       </label>
       <Controller
-        name="payment"
+        name="payment.method"
         control={control}
+        value={'信用卡一次付清'}
         render={({ field }) => (
           <>
             <Dropdown
               className={clsx(
                 'checkout-dropdown',
-                (errors.payment || (!errors.payment && dirtyFields.payment)) && 'zod-validated',
+                (errors.payment?.method || (!errors.payment?.method && dirtyFields.payment?.method)) && 'zod-validated',
               )}
               onSelect={field.onChange}
             >
@@ -82,8 +83,8 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
                 variant=""
                 className={clsx(
                   'border w-100 text-start text-neutral-500 fs-sm fs-lg-8',
-                  errors.payment && 'is-invalid',
-                  !errors.payment && dirtyFields.payment && 'is-valid',
+                  errors.payment?.method && 'is-invalid',
+                  !errors.payment?.method && dirtyFields.payment?.method && 'is-valid',
                 )}
               >
                 {(field.value && <span className="text-neutral-700">{field.value}</span>) || '請選擇付款方式'}
@@ -96,14 +97,11 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef, paym
                 ))}
               </Dropdown.Menu>
             </Dropdown>
-            {errors.payment?.message && <div className="fs-sm text-danger mt-1">{errors.payment?.message}</div>}
+            {errors.payment?.method?.message && <div className="fs-sm text-danger mt-1">{errors.payment?.message}</div>}
           </>
         )}
       />
-      {/* 條件顯示：信用卡欄位 */}
-      {paymentMethod === '信用卡一次付清' && (
-        <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} />
-      )}
+      <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} />
     </fieldset>
   );
 }

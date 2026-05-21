@@ -9,10 +9,24 @@ const baseSchema = {
     error: issue => (issue.code === 'invalid_enum_value' ? '不支援此運送方式，請重新選擇' : '未選擇運送方式'),
   }),
   // 付款方式
-  payment: z.enum(paymentOptions, {
-    error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
+  payment: z.object({
+    method: z.enum(paymentOptions, {
+      error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
+    }),
+    details: {
+      expirationDate: z
+        .string()
+        .min(1, '未輸入有效期限')
+        .regex(/\d{2}\/\d{2}/, '有效期限輸入錯誤,'),
+      cardNumber: z
+        .string()
+        .min(1, '未輸入信用卡號')
+        .regex(/^\d{4}(?:-\d{4}){3}$/, '卡號輸入錯誤'),
+      cvc: z.string().min(1, '未輸入末三碼').regex(/\d{3}/, '末三碼輸入錯誤'),
+    },
   }),
   // 訂購人資訊
+  // purchaser: {},
   purchaserName: z.string().min(1, '未輸入訂購人姓名').max(20, '訂購人姓名最長為 20'),
   purchaserPhone: z
     .string()
@@ -50,17 +64,17 @@ const recipientSchema = {
     .refine(val => z.email().safeParse(val).success, '收件人電子郵件輸入錯誤'),
 };
 // 信用卡資訊
-const creditCardSchema = {
-  cardNumber: z
-    .string()
-    .min(1, '未輸入信用卡號')
-    .regex(/^\d{4}(?:-\d{4}){3}$/, '卡號輸入錯誤'),
-  cardExp: z
-    .string()
-    .min(1, '未輸入有效期限')
-    .regex(/\d{2}\/\d{2}/, '有效期限輸入錯誤,'),
-  cardCvc: z.string().min(1, '未輸入末三碼').regex(/\d{3}/, '末三碼輸入錯誤'),
-};
+// const creditCardSchema = {
+//   cardNumber: z
+//     .string()
+//     .min(1, '未輸入信用卡號')
+//     .regex(/^\d{4}(?:-\d{4}){3}$/, '卡號輸入錯誤'),
+//   cardExp: z
+//     .string()
+//     .min(1, '未輸入有效期限')
+//     .regex(/\d{2}\/\d{2}/, '有效期限輸入錯誤,'),
+//   cardCvc: z.string().min(1, '未輸入末三碼').regex(/\d{3}/, '末三碼輸入錯誤'),
+// };
 // 手機條碼
 const mobileBarcodeSchema = {
   mobileBarcode: z
@@ -81,10 +95,10 @@ export function schemaBuilder(values, context, options) {
   if (!values.recipientChecked) {
     schema = schema.extend(recipientSchema);
   }
-  // 選擇信用卡付款時，需要驗證信用卡欄位
-  if (values.payment === '信用卡一次付清') {
-    schema = schema.extend(creditCardSchema);
-  }
+  // // 選擇信用卡付款時，需要驗證信用卡欄位
+  // if (values.payment?.method === '信用卡一次付清') {
+  //   schema = schema.extend(creditCardSchema);
+  // }
   // 選擇不同發票類型時，需要驗證對應欄位
   if (values.invoice === '雲端載具') {
     schema = schema.extend(mobileBarcodeSchema);
