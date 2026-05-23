@@ -24,14 +24,14 @@ export default function PurchaserBlock() {
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8 checkout-form-control',
-              errors.purchaserName && 'is-invalid',
-              !errors.purchaserName && dirtyFields.purchaserName && 'is-valid',
+              errors.purchaser?.name && 'is-invalid',
+              !errors.purchaser?.name && dirtyFields.purchaser?.name && 'is-valid',
             )}
             id="purchaser-name"
             placeholder="ex: 王X明"
           />
-          {errors.purchaserName?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.purchaserName?.message}</div>
+          {errors.purchaser?.name?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaser?.name?.message}</div>
           )}
         </div>
         <div className="col-6">
@@ -48,8 +48,8 @@ export default function PurchaserBlock() {
                 value={value}
                 className={clsx(
                   'form-control fs-sm fs-lg-8 checkout-form-control',
-                  errors.purchaserPhone && 'is-invalid',
-                  !errors.purchaserPhone && dirtyFields.purchaserPhone && 'is-valid',
+                  errors.purchaser?.phone && 'is-invalid',
+                  !errors.purchaser?.phone && dirtyFields.purchaser?.phone && 'is-valid',
                 )}
                 onAccept={value => onChange(value)}
                 mask="0000-000-000"
@@ -58,11 +58,11 @@ export default function PurchaserBlock() {
               />
             )}
           />
-          {errors.purchaserPhone?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.purchaserPhone?.message}</div>
+          {errors.purchaser?.phone?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaser?.phone?.message}</div>
           )}
         </div>
-        <div className="col-12 my-3">
+        {/* <div className="col-12 my-3">
           <label htmlFor="purchaser-email" className="form-label fs-lg-7 text-neutral-700">
             訂購人電子郵件
           </label>
@@ -71,14 +71,33 @@ export default function PurchaserBlock() {
             type="email"
             className={clsx(
               'form-control fs-sm fs-lg-8',
-              errors.purchaserEmail && 'is-invalid',
-              !errors.purchaserEmail && dirtyFields.purchaserEmail && 'is-valid',
+              errors.purchaser?.email && 'is-invalid',
+              !errors.purchaser?.email && dirtyFields.purchaser?.email && 'is-valid',
             )}
             id="purchaser-email"
             placeholder="ex: plantique@gmail.com"
           />
-          {errors.purchaserEmail?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.purchaserEmail?.message}</div>
+          {errors.purchaser?.email?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaser?.email?.message}</div>
+          )}
+        </div> */}
+        <div className="col-12">
+          <label htmlFor="purchaser-address" className="form-label fs-lg-7 text-neutral-700">
+            訂購人地址
+          </label>
+          <input
+            {...register('purchaser.address')}
+            type="text"
+            className={clsx(
+              'form-control fs-sm fs-lg-8',
+              errors.purchaser?.address && 'is-invalid',
+              !errors.purchaser?.address && dirtyFields.purchaser?.address && 'is-valid',
+            )}
+            id="purchaser-address"
+            placeholder="請填寫訂購人地址"
+          />
+          {errors.purchaser?.address?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.purchaser?.address?.message}</div>
           )}
         </div>
       </div>

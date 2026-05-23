@@ -1,4 +1,4 @@
-import { deliveryOptions, paymentOptions } from '@/const/guestConst';
+import { shippingOptions, paymentOptions } from '@/const/guestConst';
 import clsx from 'clsx';
 import { Dropdown } from 'react-bootstrap';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -16,43 +16,45 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef }) {
       <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">
         選擇運送及付款方式 <span className="text-danger">*</span>
       </legend>
-      {/* 運送方式 */}
-      <label htmlFor="delivery" className="form-label fs-lg-7 text-neutral-700">
+      <label htmlFor="shippingMethod" className="form-label fs-lg-7 text-neutral-700">
         運送方式
       </label>
       <Controller
-        name="delivery"
+        name="shipping.method"
         control={control}
         render={({ field }) => (
           <>
             <Dropdown
               className={clsx(
                 'checkout-dropdown',
-                (errors.delivery || (!errors.delivery && dirtyFields.delivery)) && 'zod-validated',
+                (errors.shipping?.method || (!errors.shipping?.method && dirtyFields.shipping?.method)) &&
+                  'zod-validated',
               )}
               onSelect={field.onChange}
             >
               <Dropdown.Toggle
-                id="delivery"
+                id="shippingMethod"
                 ref={deliveryToggleRef}
                 variant=""
                 className={clsx(
                   'border w-100 text-start text-neutral-500 fs-sm fs-lg-8',
-                  errors.delivery && 'is-invalid',
-                  !errors.delivery && dirtyFields.delivery && 'is-valid',
+                  errors.shipping?.method && 'is-invalid',
+                  !errors.shipping?.method && dirtyFields.shipping?.method && 'is-valid',
                 )}
               >
                 {(field.value && <span className="text-neutral-700">{field.value}</span>) || '請選擇運送方式'}
               </Dropdown.Toggle>
               <Dropdown.Menu className="w-100">
-                {deliveryOptions.map(option => (
+                {shippingOptions.map(option => (
                   <Dropdown.Item key={option} eventKey={option} className="fs-sm fs-lg-8">
                     {option}
                   </Dropdown.Item>
                 ))}
               </Dropdown.Menu>
             </Dropdown>
-            {errors.delivery?.message && <div className="fs-sm text-danger mt-1">{errors.delivery?.message}</div>}
+            {errors.shipping?.method?.message && (
+              <div className="fs-sm text-danger mt-1">{errors.shipping?.method?.message}</div>
+            )}
           </>
         )}
       />
@@ -67,7 +69,7 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef }) {
       <Controller
         name="payment.method"
         control={control}
-        value={'信用卡一次付清'}
+        value={'信用卡'}
         render={({ field }) => (
           <>
             <Dropdown
@@ -97,11 +99,13 @@ export default function PaymentBlock({ deliveryToggleRef, paymentToggleRef }) {
                 ))}
               </Dropdown.Menu>
             </Dropdown>
-            {errors.payment?.method?.message && <div className="fs-sm text-danger mt-1">{errors.payment?.message}</div>}
+            {errors.payment?.method?.message && (
+              <div className="fs-sm text-danger mt-1">{errors.payment?.method?.message}</div>
+            )}
           </>
         )}
       />
-      <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} />
+      {/* <CreditcardInput control={control} errors={errors} dirtyFields={dirtyFields} setFocus={setFocus} /> */}
     </fieldset>
   );
 }

@@ -13,14 +13,16 @@ import OrderNotesBlock from './OrderNotesBlock';
 import PaymentBlock from './PaymentBlock';
 import PurchaserBlock from './PurchaserBlock';
 import RecipientBlock from './RecipientBlock';
+import Test from './Test';
+import TestPay from './TestPay';
+import TestReceipt from './TestReceipt';
 
 // 運費
 const deliveryFee = 120;
 
 const defaultOrderData = {
-  delivery: '宅配',
   payment: {
-    method: '信用卡一次付清',
+    method: '信用卡',
     details: {
       last4Digits: '',
       expirationDate: '', // MM/YY
@@ -34,16 +36,23 @@ const defaultOrderData = {
     phone: '',
     address: '',
   },
-  recipientChecked: false,
+
+  isBillingInfoSameAsShipping: true,
+
   recipient: {
     name: '',
     phone: '',
     address: '',
   },
 
+  shipping: {
+    method: '宅配',
+  },
+
   receipt: {
     type: '',
     details: {
+      carrier: 'none',
       mobileBarcode: '',
       ubn: '',
     },
@@ -88,14 +97,16 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     getValues,
   } = methods;
 
+  console.log('errors', errors);
+
   // 監聽付款方式和發票類型，用來顯示 / 隱藏相關欄位
   const paymentMethod = useWatch({ control, name: 'payment.method' });
   const recipientChecked = useWatch({ control, name: 'recipientChecked' });
 
-  // 監聽訂購人資訊，用於同步到收件人
-  const purchaserName = useWatch({ control, name: 'purchaser.name' });
-  const purchaserPhone = useWatch({ control, name: 'purchaser.phone' });
-  const purchaserEmail = useWatch({ control, name: 'purchaser.email' });
+  // // 監聽訂購人資訊，用於同步到收件人
+  // const purchaserName = useWatch({ control, name: 'purchaser.name' });
+  // const purchaserPhone = useWatch({ control, name: 'purchaser.phone' });
+  // const purchaserEmail = useWatch({ control, name: 'purchaser.email' });
   // 監聽收件人資訊，用於 Modal 顯示
   const recipientName = useWatch({ control, name: 'recipient.name' });
   const recipientPhone = useWatch({ control, name: 'recipient.phone' });
@@ -139,9 +150,9 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     try {
       const orderResponse = await guestOrderApi.createOrder(orderData);
 
-      // 只有信用卡一次付清才呼叫付款 API
+      // 只有信用卡才呼叫付款 API
       // 使用獨立方法處理，確保即使付款失敗也不會中斷流程
-      if (paymentMethod === '信用卡一次付清') {
+      if (paymentMethod === '信用卡') {
         await processCreditCardPayment(orderResponse.orderId);
       }
 
@@ -162,15 +173,15 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     await handleSwitchStep(0, false);
     // 重設信用卡欄位（基於隱私考量，清除敏感資訊）
     // keepError/keepDirty/keepTouched: false 只能清除「之前已存在」的狀態
-    const resetOptions = { keepError: false, keepDirty: false, keepTouched: false };
-    resetField('cardNumber', resetOptions);
-    resetField('cardExp', resetOptions);
-    resetField('cardCvc', resetOptions);
+    // const resetOptions = { keepError: false, keepDirty: false, keepTouched: false };
+    // resetField('cardNumber', resetOptions);
+    // resetField('cardExp', resetOptions);
+    // resetField('cardCvc', resetOptions);
     // 由於 mode: 'onChange'，resetField 改變值會觸發異步的 zodResolver 驗證
     // 異步驗證完成後會產生「新的」錯誤，這些錯誤不受 resetOptions 控制
     // 因此需要用 setTimeout 確保在異步驗證完成後，再用 reset() 清除所有狀態
-    const currentValues = getValues();
-    setTimeout(() => reset(currentValues, { keepValues: true }), 0);
+    // const currentValues = getValues();
+    // setTimeout(() => reset(currentValues, { keepValues: true }), 0);
   };
 
   const debugOnSubmit = () => {
@@ -188,17 +199,20 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
       <form onSubmit={handleSubmit(debugOnSubmit, debugOnError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
-            <PaymentBlock
+            <Test />
+            <TestPay />
+            {/* <PaymentBlock
               deliveryToggleRef={deliveryToggleRef}
               paymentToggleRef={paymentToggleRef}
               paymentMethod={paymentMethod}
-            />
+            /> */}
             {/* 訂購人資料 */}
-            <PurchaserBlock />
+            {/* <PurchaserBlock /> */}
             {/* 收件人資料 */}
-            <RecipientBlock recipientChecked={recipientChecked} />
+            {/* <RecipientBlock recipientChecked={recipientChecked} /> */}
             {/* 發票類型 */}
-            <InvoiceBlock invoiceToggleRef={invoiceToggleRef} />
+            <TestReceipt />
+            {/* <InvoiceBlock invoiceToggleRef={invoiceToggleRef} /> */}
             <OrderNotesBlock />
           </div>
           {/* 訂單明細 */}

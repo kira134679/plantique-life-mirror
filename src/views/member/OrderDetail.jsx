@@ -203,7 +203,7 @@ function OrderDetail() {
             {orderDetail.is_paid ? '已付款' : '未付款'}
           </span>
         </p>
-        {orderDetail.user?.payment === '信用卡一次付清' && !orderDetail.is_paid && (
+        {orderDetail.user?.payment === '信用卡' && !orderDetail.is_paid && (
           <Button
             type="button"
             variant="filled-primary"

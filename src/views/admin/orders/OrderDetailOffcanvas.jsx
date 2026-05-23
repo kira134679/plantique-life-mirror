@@ -409,7 +409,7 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
               </div>
             </div>
           </div>
-          {orderDetail.user.payment === '信用卡一次付清' &&
+          {orderDetail.user.payment === '信用卡' &&
             orderDetail.user?.cardLastFourNumber &&
             orderDetail.user?.cardExp && (
               <>

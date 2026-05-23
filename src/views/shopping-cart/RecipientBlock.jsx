@@ -29,7 +29,7 @@ export default function RecipientBlock({ recipientChecked }) {
       </div>
       <div className="row gx-4 gx-lg-6 gy-3">
         <div className="col-6">
-          <label htmlFor="recipient-name" className="form-label fs-lg-7 text-neutral-700">
+          {/* <label htmlFor="recipient-name" className="form-label fs-lg-7 text-neutral-700">
             收件人姓名
           </label>
           <input
@@ -37,19 +37,19 @@ export default function RecipientBlock({ recipientChecked }) {
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8 checkout-form-control',
-              errors.recipientName && 'is-invalid',
-              !errors.recipientName && dirtyFields.recipientName && 'is-valid',
+              errors.recipient?.name && 'is-invalid',
+              !errors.recipient?.name && dirtyFields.recipient?.name && 'is-valid',
             )}
             disabled={recipientChecked}
             id="recipient-name"
             placeholder="ex: 王X明"
           />
-          {errors.recipientName?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.recipientName?.message}</div>
-          )}
+          {errors.recipient?.name?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.recipient?.name?.message}</div>
+          )} */}
         </div>
         <div className="col-6">
-          <label htmlFor="recipient-phone" className="form-label fs-lg-7 text-neutral-700">
+          {/* <label htmlFor="recipient-phone" className="form-label fs-lg-7 text-neutral-700">
             收件人電話
           </label>
           <Controller
@@ -62,8 +62,8 @@ export default function RecipientBlock({ recipientChecked }) {
                 value={value}
                 className={clsx(
                   'form-control fs-sm fs-lg-8 checkout-form-control',
-                  errors.recipientPhone && 'is-invalid',
-                  !errors.recipientPhone && dirtyFields.recipientPhone && 'is-valid',
+                  errors.recipient?.phone && 'is-invalid',
+                  !errors.recipient?.phone && dirtyFields.recipient?.phone && 'is-valid',
                 )}
                 disabled={recipientChecked}
                 onAccept={value => onChange(value)}
@@ -73,9 +73,9 @@ export default function RecipientBlock({ recipientChecked }) {
               />
             )}
           />
-          {errors.recipientPhone?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.recipientPhone?.message}</div>
-          )}
+          {errors.recipient?.phone?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.recipient?.phone?.message}</div>
+          )} */}
         </div>
         <div className="col-12">
           <label htmlFor="recipient-email" className="form-label fs-lg-7 text-neutral-700">
@@ -86,19 +86,19 @@ export default function RecipientBlock({ recipientChecked }) {
             type="email"
             className={clsx(
               'form-control fs-sm fs-lg-8',
-              errors.recipientEmail && 'is-invalid',
-              !errors.recipientEmail && dirtyFields.recipientEmail && 'is-valid',
+              errors.recipient?.email && 'is-invalid',
+              !errors.recipient?.email && dirtyFields.recipient?.email && 'is-valid',
             )}
             disabled={recipientChecked}
             id="recipient-email"
             placeholder="ex: plantique@gmail.com"
           />
-          {errors.recipientEmail?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.recipientEmail?.message}</div>
+          {errors.recipient?.email?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.recipient?.email?.message}</div>
           )}
         </div>
         <div className="col-12">
-          <label htmlFor="recipient-address" className="form-label fs-lg-7 text-neutral-700">
+          {/* <label htmlFor="recipient-address" className="form-label fs-lg-7 text-neutral-700">
             收件人地址
           </label>
           <input
@@ -106,15 +106,15 @@ export default function RecipientBlock({ recipientChecked }) {
             type="text"
             className={clsx(
               'form-control fs-sm fs-lg-8',
-              errors.recipientAddress && 'is-invalid',
-              !errors.recipientAddress && dirtyFields.recipientAddress && 'is-valid',
+              errors.recipient?.address && 'is-invalid',
+              !errors.recipient?.address && dirtyFields.recipient?.address && 'is-valid',
             )}
             id="recipient-address"
             placeholder="請填寫收件地址"
           />
-          {errors.recipientAddress?.message && (
-            <div className="fs-sm text-danger mt-1">{errors.recipientAddress?.message}</div>
-          )}
+          {errors.recipient?.address?.message && (
+            <div className="fs-sm text-danger mt-1">{errors.recipient?.address?.message}</div>
+          )} */}
         </div>
       </div>
     </fieldset>
