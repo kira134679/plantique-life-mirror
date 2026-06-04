@@ -84,7 +84,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
         </div>
         <div>
           <label htmlFor="card-cvc" className="form-label fs-lg-7 text-neutral-700">
-            背面末三碼
+            安全碼
           </label>
           <div className="position-relative">
             <Controller
