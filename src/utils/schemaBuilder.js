@@ -34,8 +34,8 @@ const PersonNameSchema = z.string().min(1, '未輸入姓名').max(20, '姓名最
 
 const EmailSchema = z
   .string()
-  .min(1, '未輸入電子郵件')
-  .refine(val => z.email().safeParse(val).success, '電子郵件格式錯誤');
+  .min(1, '請輸入 email')
+  .pipe(z.email({ error: '請輸入有效的 email（例如：name@example.com）' }));
 
 const PhoneSchema = z
   .string()
