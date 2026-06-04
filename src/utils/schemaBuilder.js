@@ -5,14 +5,17 @@ import { z } from 'zod';
 const ExpirationDateSchema = z
   .string()
   .min(1, '未輸入有效期限')
-  .regex(/\d{2}\/\d{2}/, '有效期限輸入錯誤');
+  .regex(/^\d{2}\/\d{2}$/, '有效期限輸入錯誤');
 
 const CreditCardNumberSchema = z
   .string()
   .min(1, '未輸入信用卡號')
   .regex(/^\d{4}(?:-\d{4}){3}$/, '卡號輸入錯誤');
 
-const SecurityCodeSchema = z.string().min(1, '未輸入安全碼').regex(/\d{3}/, '安全碼輸入錯誤');
+const SecurityCodeSchema = z
+  .string()
+  .min(1, '未輸入安全碼')
+  .regex(/^\d{3}$/, '安全碼輸入錯誤');
 
 const PaymentMethodSchema = z.object({
   method: z.enum(paymentOptions, {
@@ -64,7 +67,10 @@ const PersonalTypeReceiptSchema = z.object({
 const CompanyTypeReceiptSchema = z.object({
   type: z.literal('company'),
   details: z.object({
-    ubn: z.string().min(1, '未輸入統一編號').regex(/\d{8}/, '統一編號輸入錯誤'),
+    ubn: z
+      .string()
+      .min(1, '未輸入統一編號')
+      .regex(/^\d{8}$/, '統一編號輸入錯誤'),
     companyName: z.string().min(1, '未輸入公司名稱'),
   }),
 });
