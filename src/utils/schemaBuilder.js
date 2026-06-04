@@ -17,7 +17,7 @@ const SecurityCodeSchema = z
   .min(1, '未輸入安全碼')
   .regex(/^\d{3}$/, '安全碼輸入錯誤');
 
-const PaymentMethodSchema = z.object({
+const creditCardPaymentSchema = z.object({
   method: z.enum(paymentOptions, {
     error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
   }),
@@ -27,6 +27,8 @@ const PaymentMethodSchema = z.object({
     cvc: SecurityCodeSchema,
   }),
 });
+
+const PaymentMethodSchema = z.discriminatedUnion('method', [creditCardPaymentSchema]);
 
 const PersonNameSchema = z.string().min(1, '未輸入姓名').max(20, '姓名最長為 20');
 
