@@ -393,3 +393,10 @@ function buildOrderInfo(orderResponse, recipientEmail, paymentMethod) {
     transferDeadline: new Date(orderResponse.create_at * 1000 + 3 * 24 * 60 * 60 * 1000).setHours(23, 59, 59, 999),
   };
 }
+
+function getByPath(obj, path) {
+  return path.split('.').reduce((acc, key) => {
+    if (acc === null || acc === undefined) return undefined;
+    return acc[key];
+  }, obj);
+}
