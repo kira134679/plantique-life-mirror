@@ -6,3 +6,24 @@ export const receiptOptions = [
 ];
 export const MIN_PRODUCT_PURCHASE_QTY = 1;
 export const MAX_RECOMMEND_PRODUCTS_DISPLAY_COUNT = 4;
+export const errorFocusOrder = [
+  'recipient.email',
+  'recipient.name',
+  'recipient.phone',
+  'recipient.address',
+  'shipping.method',
+
+  'payment.details.cardNumber',
+  'payment.details.expirationDate',
+  'payment.details.cvc',
+
+  'purchaser.email',
+  'purchaser.name',
+  'purchaser.phone',
+  'purchaser.address',
+
+  'receipt.type',
+  'receipt.details.mobileBarcode',
+  'receipt.details.ubn',
+  'receipt.details.companyName',
+];
