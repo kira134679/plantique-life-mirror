@@ -84,7 +84,7 @@ const CompanyTypeReceiptSchema = z.object({
   }),
 });
 
-const baseSchema = {
+const BaseSchema = z.object({
   payment: PaymentMethodSchema,
   purchaser: ContactSchema,
   recipient: ContactSchema,
@@ -94,10 +94,10 @@ const baseSchema = {
       if (issue.input?.type === '') return '未選擇發票類型';
     },
   }),
-};
+});
 
 export function schemaBuilder(values, context, options) {
-  let schema = z.object(baseSchema);
+  let schema = BaseSchema;
 
   return zodResolver(schema)(values, context, options);
 }
