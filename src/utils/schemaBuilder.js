@@ -86,7 +86,6 @@ const CompanyTypeReceiptSchema = z.object({
 
 const BaseSchema = z.object({
   payment: PaymentMethodSchema,
-  purchaser: ContactSchema,
   recipient: ContactSchema,
   shipping: ShippingSchema,
   receipt: z.discriminatedUnion('type', [PersonalTypeReceiptSchema, CompanyTypeReceiptSchema], {
@@ -98,6 +97,12 @@ const BaseSchema = z.object({
 
 export function schemaBuilder(values, context, options) {
   let schema = BaseSchema;
+
+  if (!values.isBillingInfoSameAsShipping) {
+    schema = schema.safeExtend({
+      purchaser: ContactSchema,
+    });
+  }
 
   return zodResolver(schema)(values, context, options);
 }
