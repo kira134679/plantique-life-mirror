@@ -44,6 +44,13 @@ const PhoneSchema = z
 
 const AddressSchema = z.string().min(1, '未輸入地址');
 
+const ContactSchema = z.object({
+  name: PersonNameSchema,
+  email: EmailSchema,
+  phone: PhoneSchema,
+  address: AddressSchema,
+});
+
 const ShippingSchema = z.object({
   method: z.literal(shippingOptions, { error: '不支援的運送方式' }),
 });
@@ -79,18 +86,8 @@ const CompanyTypeReceiptSchema = z.object({
 
 const BaseSchema = z.object({
   payment: PaymentMethodSchema,
-  purchaser: z.object({
-    name: PersonNameSchema,
-    email: EmailSchema,
-    phone: PhoneSchema,
-    address: AddressSchema,
-  }),
-  recipient: z.object({
-    name: PersonNameSchema,
-    email: EmailSchema,
-    phone: PhoneSchema,
-    address: AddressSchema,
-  }),
+  purchaser: ContactSchema,
+  recipient: ContactSchema,
   shipping: ShippingSchema,
   receipt: z.discriminatedUnion('type', [PersonalTypeReceiptSchema, CompanyTypeReceiptSchema], {
     error: issue => {
