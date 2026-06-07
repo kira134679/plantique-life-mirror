@@ -16,7 +16,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
         </label>
         <div>
           <Controller
-            name="cardNumber"
+            name="payment.details.cardNumber"
             control={control}
             render={({ field: { onChange, value, ref } }) => (
               <IMaskInput
@@ -42,7 +42,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
               />
             )}
           />
-          <div className="fs-sm text-danger mt-1">{errors.cardNumber?.message}</div>
+          <div className="fs-sm text-danger mt-1">{errors.payment?.details?.cardNumber?.message}</div>
         </div>
       </div>
       <div className="d-flex gap-4 gap-lg-6">
@@ -52,7 +52,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
           </label>
           <div>
             <Controller
-              name="cardExp"
+              name="payment.details.expirationDate"
               control={control}
               render={({ field: { onChange, value, ref } }) => (
                 <IMaskInput
@@ -79,7 +79,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
                 />
               )}
             />
-            <div className="fs-sm text-danger mt-1">{errors.cardExp?.message}</div>
+            <div className="fs-sm text-danger mt-1">{errors.payment?.details?.expirationDate?.message}</div>
           </div>
         </div>
         <div>
@@ -88,7 +88,7 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
           </label>
           <div className="position-relative">
             <Controller
-              name="cardCvc"
+              name="payment.details.cvc"
               control={control}
               render={({ field: { onChange, value, ref } }) => (
                 <IMaskInput
@@ -98,9 +98,9 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
                   type={isCvcVisible ? 'text' : 'password'}
                   className={clsx(
                     'form-control cart-card-cvc fs-sm fs-lg-8',
-                    errors.cardCvc && 'is-invalid',
-                    !errors.cardCvc && dirtyFields.cardCvc && 'is-valid',
-                    !errors.cardCvc && !dirtyFields.cardCvc && 'unvalidated',
+                    errors.payment?.details?.cvc && 'is-invalid',
+                    !errors.payment?.details?.cvc && dirtyFields.payment?.details?.cvc && 'is-valid',
+                    !errors.payment?.details?.cvc && !dirtyFields.payment?.details?.cvc && 'unvalidated',
                   )}
                   onAccept={value => onChange(value)}
                   mask="000"
@@ -111,13 +111,16 @@ export default function CreditcardInput({ control, errors, dirtyFields, setFocus
             />
             <Button
               type="button"
-              className={clsx('cart-custom-icon-btn', !errors.cardCvc && !dirtyFields.cardCvc && 'unvalidated')}
+              className={clsx(
+                'cart-custom-icon-btn',
+                !errors.payment?.details?.cvc && !dirtyFields.payment?.details?.cvc && 'unvalidated',
+              )}
               onClick={() => setIsCvcVisible(!isCvcVisible)}
             >
               <span className="d-block material-symbols-rounded">{isCvcVisible ? 'visibility_off' : 'visibility'}</span>
             </Button>
           </div>
-          <div className="fs-sm text-danger mt-1">{errors.cardCvc?.message}</div>
+          <div className="fs-sm text-danger mt-1">{errors.payment?.details?.cvc?.message}</div>
         </div>
       </div>
     </div>
