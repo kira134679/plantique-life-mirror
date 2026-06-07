@@ -1,3 +1,4 @@
+import { Form } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
 
 export default function OrderNotesBlock() {
@@ -5,17 +6,18 @@ export default function OrderNotesBlock() {
 
   return (
     <fieldset className="border border-2 p-4 p-lg-6">
-      <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">給店家留言</legend>
-      <label htmlFor="order-notes" className="visually-hidden">
-        給店家留言
-      </label>
-      <textarea
-        {...register('message')}
-        className="form-control fs-sm fs-lg-8"
-        id="order-notes"
-        rows="3"
-        placeholder="請輸入留言"
-      ></textarea>
+      <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">備註</legend>
+
+      <Form.Group controlId="order-notes">
+        <Form.Label className="visually-hidden">有特別需求嗎？請告訴我們！</Form.Label>
+        <Form.Control
+          as="textarea"
+          rows={3}
+          {...register('message')}
+          className="fs-sm fs-lg-8"
+          placeholder="有特別需求嗎？請告訴我們！"
+        />
+      </Form.Group>
     </fieldset>
   );
 }
