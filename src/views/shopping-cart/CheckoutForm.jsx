@@ -17,7 +17,7 @@ import TestReceipt from './TestReceipt';
 // 運費
 const deliveryFee = 120;
 
-const defaultOrderData = {
+const defaultCheckoutFormValues = {
   payment: {
     method: '信用卡',
     details: {
@@ -71,7 +71,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     resolver: (values, context, options) => schemaBuilder(values, context, options),
     mode: 'onChange',
     shouldFocusError: false,
-    defaultValues: defaultOrderData,
+    defaultValues: defaultCheckoutFormValues,
   });
 
   const {
