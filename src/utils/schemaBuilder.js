@@ -87,6 +87,13 @@ const OrderContactSchema = z.object({
   email: EmailSchema,
 });
 
+const OrderNotesSchema = z
+  .string()
+  .max(200)
+  .transform(val => val.trim())
+  .refine(val => !/[<>"&]/.test(val), { error: '包含不允許的特殊字元' })
+  .refine(val => !/(\r?\n){3,}/.test(val), { error: '不允許大量連續換行' });
+
 const BaseSchema = z.object({
   orderContact: OrderContactSchema,
   payment: PaymentMethodSchema,
@@ -97,6 +104,7 @@ const BaseSchema = z.object({
       if (issue.input?.type === '') return '未選擇發票類型';
     },
   }),
+  orderNotes: OrderNotesSchema,
 });
 
 export function schemaBuilder(values, context, options) {
