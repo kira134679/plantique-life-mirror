@@ -46,7 +46,6 @@ const AddressSchema = z.string().min(1, '未輸入地址');
 
 const ContactSchema = z.object({
   name: PersonNameSchema,
-  email: EmailSchema,
   phone: PhoneSchema,
   address: AddressSchema,
 });
@@ -84,7 +83,12 @@ const CompanyTypeReceiptSchema = z.object({
   }),
 });
 
+const OrderContactSchema = z.object({
+  email: EmailSchema,
+});
+
 const BaseSchema = z.object({
+  orderContact: OrderContactSchema,
   payment: PaymentMethodSchema,
   recipient: ContactSchema,
   shipping: ShippingSchema,
