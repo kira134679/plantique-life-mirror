@@ -1,6 +1,7 @@
 export const SHIPPING_OPTIONS = { HOME_DELIVERY: 'homeDelivery' };
 export const shippingOptions = [{ label: '宅配', value: SHIPPING_OPTIONS.HOME_DELIVERY }];
-export const paymentOptions = ['信用卡'];
+export const PAYMENT_METHODS = { CREDIT_CARD: 'creditCard' };
+export const paymentOptions = [{ label: '信用卡', value: PAYMENT_METHODS.CREDIT_CARD }];
 export const receiptOptions = [
   { label: '二聯式發票(個人)', value: 'individual', selected: true },
   { label: '三聯式發票(公司)', value: 'company' },

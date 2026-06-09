@@ -1,10 +1,13 @@
 import Button from '@/components/Button';
 import RadioAccordion from '@/components/form/RadioAccordion';
+import { PAYMENT_METHODS, paymentOptions } from '@/const/guestConst';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { Form } from 'react-bootstrap';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { IMask, IMaskInput } from 'react-imask';
+
+const creditCardOption = paymentOptions.find(opt => opt.value === PAYMENT_METHODS.CREDIT_CARD);
 
 export default function TestPay() {
   const {
@@ -20,7 +23,7 @@ export default function TestPay() {
       <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">付款資訊</legend>
 
       <RadioAccordion name="payment.method">
-        <RadioAccordion.Item label="信用卡" value="信用卡">
+        <RadioAccordion.Item label={creditCardOption.label} value={creditCardOption.value}>
           <div className="row row-cols-4 gy-3 gy-lg-4">
             <Form.Group controlId="test-card-number" className="col-9">
               <Form.Label className="fs-lg-7 text-neutral-700">信用卡卡號</Form.Label>

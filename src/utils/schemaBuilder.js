@@ -18,9 +18,12 @@ const SecurityCodeSchema = z
   .regex(/^\d{3}$/, '安全碼輸入錯誤');
 
 const creditCardPaymentSchema = z.object({
-  method: z.enum(paymentOptions, {
-    error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
-  }),
+  method: z.enum(
+    paymentOptions.map(opt => opt.value),
+    {
+      error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
+    },
+  ),
   details: z.object({
     expirationDate: ExpirationDateSchema,
     cardNumber: CreditCardNumberSchema,
