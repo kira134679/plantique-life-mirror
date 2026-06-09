@@ -7,7 +7,7 @@ export const receiptOptions = [
 export const MIN_PRODUCT_PURCHASE_QTY = 1;
 export const MAX_RECOMMEND_PRODUCTS_DISPLAY_COUNT = 4;
 export const errorFocusOrder = [
-  'recipient.email',
+  'orderContact.email',
   'recipient.name',
   'recipient.phone',
   'recipient.address',
@@ -17,7 +17,6 @@ export const errorFocusOrder = [
   'payment.details.expirationDate',
   'payment.details.cvc',
 
-  'purchaser.email',
   'purchaser.name',
   'purchaser.phone',
   'purchaser.address',

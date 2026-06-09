@@ -19,11 +19,11 @@ export default function Test() {
         <Form.Control
           type="email"
           placeholder="name@example.com"
-          {...register('purchaser.email')}
-          isInvalid={errors.purchaser?.email}
+          {...register('orderContact.email')}
+          isInvalid={errors.orderContact?.email}
         />
-        {errors.purchaser?.email?.message && (
-          <Form.Control.Feedback type="invalid">{errors.purchaser?.email?.message}</Form.Control.Feedback>
+        {errors.orderContact?.email?.message && (
+          <Form.Control.Feedback type="invalid">{errors.orderContact?.email?.message}</Form.Control.Feedback>
         )}
       </Form.Group>
 
