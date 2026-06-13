@@ -51,7 +51,10 @@ const ContactSchema = z.object({
 });
 
 const ShippingSchema = z.object({
-  method: z.enum(shippingOptions, { error: '不支援的運送方式' }),
+  method: z.enum(
+    shippingOptions.map(opt => opt.value),
+    { error: '不支援的運送方式' },
+  ),
 });
 
 const NoCarrierSchema = z.object({ carrier: z.literal('none') });

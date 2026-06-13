@@ -1,4 +1,5 @@
-export const shippingOptions = ['宅配'];
+export const SHIPPING_OPTIONS = { HOME_DELIVERY: 'homeDelivery' };
+export const shippingOptions = [{ label: '宅配', value: SHIPPING_OPTIONS.HOME_DELIVERY }];
 export const paymentOptions = ['信用卡'];
 export const receiptOptions = [
   { label: '二聯式發票(個人)', value: 'individual', selected: true },

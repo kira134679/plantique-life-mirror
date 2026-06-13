@@ -45,7 +45,7 @@ const defaultCheckoutFormValues = {
   },
 
   shipping: {
-    method: '宅配',
+    method: 'homeDelivery',
   },
 
   receipt: {
