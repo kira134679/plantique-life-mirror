@@ -3,7 +3,7 @@ export const shippingOptions = [{ label: '宅配', value: SHIPPING_OPTIONS.HOME_
 export const PAYMENT_METHODS = { CREDIT_CARD: 'creditCard' };
 export const paymentOptions = [{ label: '信用卡', value: PAYMENT_METHODS.CREDIT_CARD }];
 export const receiptOptions = [
-  { label: '二聯式發票(個人)', value: 'individual', selected: true },
+  { label: '二聯式發票(個人)', value: 'individual' },
   { label: '三聯式發票(公司)', value: 'company' },
 ];
 export const MIN_PRODUCT_PURCHASE_QTY = 1;
