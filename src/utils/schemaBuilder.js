@@ -91,9 +91,7 @@ const CompanyTypeReceiptSchema = z.object({
 });
 
 const ReceiptSchema = z.discriminatedUnion('type', [IndividualTypeReceiptSchema, CompanyTypeReceiptSchema], {
-  error: issue => {
-    if (issue.input?.type === '') return '未選擇發票類型';
-  },
+  error: '不支援的發票類型',
 });
 
 const OrderContactSchema = z.object({
