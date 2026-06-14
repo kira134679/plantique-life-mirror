@@ -1,7 +1,7 @@
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
 import ConfirmModal from '@/components/ConfirmModal';
-import { errorFocusOrder, PAYMENT_METHODS } from '@/const/guestConst';
+import { errorFocusOrder, PAYMENT_METHODS, SHIPPING_OPTIONS } from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
 import { useRef, useState } from 'react';
@@ -41,11 +41,9 @@ const defaultCheckoutFormValues = {
     phone: '',
     address: '',
   },
-
   shipping: {
-    method: 'homeDelivery',
+    method: SHIPPING_OPTIONS.HOME_DELIVERY,
   },
-
   receipt: {
     type: '',
     details: {
