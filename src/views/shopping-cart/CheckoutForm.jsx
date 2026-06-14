@@ -49,6 +49,7 @@ const defaultCheckoutFormValues = {
       carrier: 'none',
       mobileBarcode: '',
       ubn: '',
+      companyName: '',
     },
   },
 
