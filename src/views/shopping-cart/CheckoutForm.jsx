@@ -24,7 +24,6 @@ const defaultCheckoutFormValues = {
   payment: {
     method: PAYMENT_METHODS.CREDIT_CARD,
     details: {
-      last4Digits: '',
       expirationDate: '',
       cardNumber: '',
       cvc: '',
