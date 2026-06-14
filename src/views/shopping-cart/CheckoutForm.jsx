@@ -26,7 +26,7 @@ const defaultCheckoutFormValues = {
     details: {
       expirationDate: '',
       cardNumber: '',
-      cvc: '',
+      securityCode: '',
     },
   },
   billing: {
