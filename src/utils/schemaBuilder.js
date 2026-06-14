@@ -1,4 +1,4 @@
-import { PAYMENT_METHODS, shippingOptions } from '@/const/guestConst';
+import { PAYMENT_METHODS, RECEIPT_OPTIONS, shippingOptions } from '@/const/guestConst';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
@@ -75,12 +75,12 @@ const DigitalCarrierSchema = z.object({
 });
 
 const IndividualTypeReceiptSchema = z.object({
-  type: z.literal('individual'),
+  type: z.literal(RECEIPT_OPTIONS.INDIVIDUAL),
   details: z.discriminatedUnion('carrier', [NoCarrierSchema, DigitalCarrierSchema]),
 });
 
 const CompanyTypeReceiptSchema = z.object({
-  type: z.literal('company'),
+  type: z.literal(RECEIPT_OPTIONS.COMPANY),
   details: z.object({
     ubn: z
       .string()
