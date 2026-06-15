@@ -12,6 +12,7 @@ export const carrierOptions = [
   { label: '無載具', value: CARRIER_OPTIONS.NONE },
   { label: '手機載具條碼', value: CARRIER_OPTIONS.MOBILE },
 ];
+export const ORDER_MESSAGE_MAX_LENGTH = 200;
 export const MIN_PRODUCT_PURCHASE_QTY = 1;
 export const MAX_RECOMMEND_PRODUCTS_DISPLAY_COUNT = 4;
 export const errorFocusOrder = [
