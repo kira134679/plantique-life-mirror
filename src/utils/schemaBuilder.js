@@ -1,4 +1,10 @@
-import { CARRIER_OPTIONS, PAYMENT_METHODS, RECEIPT_OPTIONS, shippingOptions } from '@/const/guestConst';
+import {
+  CARRIER_OPTIONS,
+  ORDER_MESSAGE_MAX_LENGTH,
+  PAYMENT_METHODS,
+  RECEIPT_OPTIONS,
+  shippingOptions,
+} from '@/const/guestConst';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
@@ -100,7 +106,7 @@ const OrderContactSchema = z.object({
 
 const OrderMessageSchema = z
   .string()
-  .max(200)
+  .max(ORDER_MESSAGE_MAX_LENGTH)
   .transform(val => val.trim())
   .refine(val => !/[<>"&]/.test(val), { error: '包含不允許的特殊字元' })
   .refine(val => !/(\r?\n){3,}/.test(val), { error: '不允許大量連續換行' });
