@@ -1,7 +1,13 @@
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
 import ConfirmModal from '@/components/ConfirmModal';
-import { errorFocusOrder, PAYMENT_METHODS, RECEIPT_OPTIONS, SHIPPING_OPTIONS } from '@/const/guestConst';
+import {
+  CARRIER_OPTIONS,
+  errorFocusOrder,
+  PAYMENT_METHODS,
+  RECEIPT_OPTIONS,
+  SHIPPING_OPTIONS,
+} from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
 import { useRef, useState } from 'react';
@@ -46,7 +52,7 @@ const defaultCheckoutFormValues = {
   receipt: {
     type: RECEIPT_OPTIONS.INDIVIDUAL,
     details: {
-      carrier: 'none',
+      carrier: CARRIER_OPTIONS.NONE,
       mobileBarcode: '',
       ubn: '',
       companyName: '',
