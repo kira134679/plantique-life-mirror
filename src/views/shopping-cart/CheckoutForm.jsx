@@ -15,7 +15,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import CartDetail from './CartDetail';
-import OrderNotesBlock from './OrderNotesBlock';
+import OrderMessageSection from './OrderMessageSection';
 import Test from './Test';
 import TestPay from './TestPay';
 import TestReceipt from './TestReceipt';
@@ -169,7 +169,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
             <Test />
             <TestPay />
             <TestReceipt />
-            <OrderNotesBlock />
+            <OrderMessageSection />
           </div>
           <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} />
         </div>
