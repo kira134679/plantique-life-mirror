@@ -106,8 +106,8 @@ const OrderContactSchema = z.object({
 
 const OrderMessageSchema = z
   .string()
+  .trim()
   .max(ORDER_MESSAGE_MAX_LENGTH, `最長為 ${ORDER_MESSAGE_MAX_LENGTH} 個字元`)
-  .transform(val => val.trim())
   .refine(val => !/[<>"&]/.test(val), { error: '包含不允許的特殊字元' })
   .refine(val => !/(\r?\n){3,}/.test(val), { error: '不允許大量連續換行' });
 
