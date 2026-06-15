@@ -1,3 +1,4 @@
+import { ORDER_MESSAGE_MAX_LENGTH } from '@/const/guestConst';
 import { Form } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
 
@@ -18,7 +19,7 @@ export default function OrderMessageSection() {
           rows={3}
           {...register('message')}
           className="fs-sm fs-lg-8"
-          placeholder="有特別需求嗎？請告訴我們！"
+          placeholder={`有特別需求嗎？請告訴我們！（選填，最多 ${ORDER_MESSAGE_MAX_LENGTH} 字）`}
           isInvalid={errors.message?.message}
         />
         {errors.message?.message && (
