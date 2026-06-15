@@ -33,4 +33,5 @@ export const errorFocusOrder = [
   'receipt.details.mobileBarcode',
   'receipt.details.ubn',
   'receipt.details.companyName',
+  'message',
 ];
