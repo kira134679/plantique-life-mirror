@@ -1,6 +1,5 @@
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
-import ConfirmModal from '@/components/ConfirmModal';
 import {
   CARRIER_OPTIONS,
   errorFocusOrder,
@@ -10,7 +9,6 @@ import {
 } from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
-import { useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
@@ -64,13 +62,6 @@ const defaultCheckoutFormValues = {
 
 function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const dispatch = useDispatch();
-  // 用於追蹤 Modal 關閉後是否要換頁
-  const shouldSwitchAfterClose = useRef(false);
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-
-  const handleCloseConfirmModal = () => setShowConfirmModal(false);
-  const handleShowConfirmModal = () => setShowConfirmModal(true);
-
   const methods = useForm({
     resolver: (values, context, options) => schemaBuilder(values, context, options),
     mode: 'onChange',
@@ -92,15 +83,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   // 監聽付款方式和發票類型，用來顯示 / 隱藏相關欄位
   const paymentMethod = useWatch({ control, name: 'payment.method' });
 
-  // 監聽收件人資訊，用於 Modal 顯示
-  const recipientName = useWatch({ control, name: 'recipient.name' });
-  const recipientPhone = useWatch({ control, name: 'recipient.phone' });
   const recipientEmail = useWatch({ control, name: 'orderContact.email' });
-  const recipientAddress = useWatch({ control, name: 'recipient.address' });
-
-  const onValid = () => {
-    handleShowConfirmModal();
-  };
 
   const onError = () => {
     const firstErrorField = errorFocusOrder.find(path => getByPath(errors, path));
@@ -110,17 +93,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     }
   };
 
-  // Modal 完全關閉後，依 flag 決定是否換頁
-  const handleModalExited = () => {
-    if (shouldSwitchAfterClose.current) {
-      shouldSwitchAfterClose.current = false;
-      handleSwitchStep(2);
-    }
-  };
-
-  // 確認送出：設定 flag，關閉 Modal 後會觸發換頁
-  const handleConfirmSubmit = async () => {
-    // 建立訂單
+  const onSubmit = async () => {
     const formValues = getValues();
     const orderData = buildOrderData(formValues);
 
@@ -136,9 +109,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
       const orderInfo = buildOrderInfo(orderResponse, recipientEmail, paymentMethod);
       setOrderInfo(orderInfo);
 
-      // 設定 flag，關閉 Modal 後會觸發換頁
-      shouldSwitchAfterClose.current = true;
-      handleCloseConfirmModal();
       // 更新購物車資訊
       dispatch(fetchCarts(false));
     } catch (error) {
@@ -163,7 +133,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={handleSubmit(onValid, onError)} noValidate>
+      <form onSubmit={handleSubmit(onSubmit, onError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
             <Test />
@@ -190,16 +160,6 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
           </Button>
         </div>
       </form>
-      {/* 提醒通知 Modal */}
-      <ConfirmModal
-        show={showConfirmModal}
-        onHide={handleCloseConfirmModal}
-        onExited={handleModalExited}
-        recipientName={recipientName}
-        recipientPhone={recipientPhone}
-        recipientAddress={recipientAddress}
-        onConfirmSubmit={handleConfirmSubmit}
-      />
     </FormProvider>
   );
 }
