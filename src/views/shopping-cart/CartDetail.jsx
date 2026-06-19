@@ -84,7 +84,7 @@ export default function CartDetail({ deliveryFee, onBack }) {
             size="lg"
             className="text-nowrap flex-lg-grow-1 checkout-btn-basis"
           >
-            確認送出
+            立即付款
           </Button>
         </div>
       </section>

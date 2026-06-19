@@ -53,7 +53,7 @@ function ShoppingCart() {
   const navLinkRefs = useRef([null, null, null]);
 
   // 紀錄訂單編號
-  const [orderInfo, setOrderInfo] = useState({});
+  const [orderId, setOrderId] = useState('');
 
   // 切換 step 函式
   const switchStep = async (currentIndex, targetIndex, isForward = true) => {
@@ -164,10 +164,10 @@ function ShoppingCart() {
             />
           </Tab.Pane>
           <Tab.Pane eventKey={stepInfo[1].step.name}>
-            <CheckoutForm handleSwitchStep={handleSwitchStep} setOrderInfo={setOrderInfo} />
+            <CheckoutForm handleSwitchStep={handleSwitchStep} setOrderId={setOrderId} />
           </Tab.Pane>
           <Tab.Pane eventKey={stepInfo[2].step.name}>
-            <OrderConfirmation orderInfo={orderInfo} />
+            <OrderConfirmation orderId={orderId} />
           </Tab.Pane>
         </Tab.Content>
       </Tab.Container>
