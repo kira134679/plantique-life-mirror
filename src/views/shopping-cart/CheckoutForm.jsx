@@ -146,7 +146,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
         {/* 手機版按鈕 */}
         <div className="d-lg-none my-6">
           <Button type="submit" variant="filled-primary" shape="pill" size="lg" className="w-100 text-nowrap">
-            確認送出
+            立即付款
           </Button>
           <Button
             type="button"
