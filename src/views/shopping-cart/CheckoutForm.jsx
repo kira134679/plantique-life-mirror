@@ -70,14 +70,9 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
   });
 
   const {
-    control,
     handleSubmit,
     formState: { errors },
-    setValue,
     setFocus,
-    reset,
-    resetField,
-    getValues,
   } = methods;
 
   const onError = () => {
