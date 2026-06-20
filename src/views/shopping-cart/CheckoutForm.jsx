@@ -205,27 +205,47 @@ async function processCreditCardPayment(orderId) {
   }
 }
 
-function buildOrderData(orderData) {
-  return {
+function buildOrderPayload(data) {
+  /**
+   * NOTE: 課程 order API 限制必須含有 user 物件，其中 name, email, tel, address 必填不可為空
+   * 除了 message 以外，不在 user 物件中的欄位，會被後端忽略
+   */
+  const payload = {
     user: {
-      name: orderData.recipientName,
-      email: orderData.recipientEmail,
-      tel: orderData.recipientPhone,
-      address: orderData.recipientAddress,
-      delivery: orderData.delivery,
-      payment: orderData.payment,
-      cardLastFourNumber: orderData.cardNumber.slice(-4),
-      cardExp: orderData.cardExp,
-      cardBrand: getCardBrand(orderData.cardNumber),
-      purchaserName: orderData.purchaserName,
-      purchaserPhone: orderData.purchaserPhone,
-      purchaserEmail: orderData.purchaserEmail,
-      invoice: orderData.invoice,
-      mobileBarcode: orderData.mobileBarcode,
-      ubn: orderData.ubn,
+      email: data.orderContact.email,
+      name: data.recipient.name,
+      tel: data.recipient.phone,
+      address: data.recipient.address,
+      shipping: {
+        method: data.shipping.method,
+      },
+      payment: {
+        method: data.payment.method,
+        details: {
+          brand: getCardBrand(data.payment.details.cardNumber),
+          last4: data.payment.details.cardNumber.slice(-4),
+        },
+      },
+      billing: data.billing.isSameAsRecipient
+        ? {
+            name: data.recipient.name,
+            tel: data.recipient.phone,
+            address: data.recipient.address,
+          }
+        : {
+            name: data.billing.name,
+            tel: data.billing.phone,
+            address: data.billing.address,
+          },
+      receipt: {
+        type: data.receipt.type,
+        details: { ...data.receipt.details },
+      },
     },
-    message: orderData.message,
+    message: data.message,
   };
+
+  return payload;
 }
 
 function buildOrderInfo(orderResponse, recipientEmail, paymentMethod) {
