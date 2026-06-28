@@ -1,17 +1,39 @@
 import { guestOrderApi } from '@/api';
 import Button from '@/components/Button';
+import {
+  CARRIER_OPTIONS,
+  carrierOptions,
+  HOME_DELIVERY_FEE,
+  paymentOptions,
+  RECEIPT_OPTIONS,
+  receiptOptions,
+  SHIPPING_OPTIONS,
+  shippingOptions,
+} from '@/const/guestConst';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router';
 
 function OrderConfirmation({ orderId }) {
-  const [orderData, setOrderData] = useState();
+  const [orderData, setOrderData] = useState(null);
+
+  const products = Object.values(orderData.products);
+
+  const { name, email, tel, address, payment, receipt, shipping } = orderData.user;
+  const paymentOption = paymentOptions.find(opt => opt.value === payment.method)?.label;
+  const shippingOption = shippingOptions.find(opt => opt.value === shipping.method)?.label;
+  const receiptOption = receiptOptions.find(opt => opt.value === receipt.type)?.label;
+  const carrierOption = carrierOptions.find(opt => opt.value === receipt.details?.carrier)?.label;
+
+  const { total } = orderData;
+  const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
 
   useEffect(() => {
     if (orderId) {
       const getOrderData = async () => {
         try {
-          const res = await guestOrderApi.fetchOrderById(orderId);
+          const orderData = await guestOrderApi.fetchOrderById(orderId);
+          setOrderData(orderData);
         } catch (error) {
           toast.error(error);
         }
@@ -20,34 +42,79 @@ function OrderConfirmation({ orderId }) {
     }
   }, [orderId]);
 
+  if (orderData === null) {
+    return;
+  }
+
   return (
     <>
-      <div className="completed-svg-wrapper mx-auto">
-        <svg className="completed-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <g strokeLinecap="round" strokeLinejoin="round" strokeMiterlimit="10">
-            <circle className="completed-svg-circle-outline" cx="12" cy="12" r="11.5" />
-            <circle className="completed-svg-circle-fill" cx="12" cy="12" r="11.5" />
-            <circle className="completed-svg-circle-fill-center" cx="12" cy="12" r="11.5" />
-            <path className="completed-svg-tick" d="M7 12 L10.5 15.5 L17.5 9" />
-          </g>
-        </svg>
-      </div>
-      <div className="completed-message-wrapper">
-        <div className="text-center py-12">
-          <p className="h4 fs-lg-3 text-neutral-700 mb-4">感謝您的訂購！</p>
-          <p className="fs-6 fs-lg-5 text-neutral-700 mb-1">
-            {/* 您的訂單編號 <span className="text-danger">{orderId.orderId}</span> */}
-          </p>
-          <p className="fs-8 fs-lg-7 text-neutral-400">商品會於出貨時再通知您。</p>
-          <p className="fs-8 fs-lg-7 text-neutral-400">
-            {/* 訂單確認郵件已經發送至您的電子信箱：<span>{orderId.email}</span>。<br /> */}
-            您可至「我的訂單」頁面查看訂單狀態，有任何問題或意見也歡迎透過線上客服聯繫我們，或撥打客服專線：
-            <span className="text-nowrap">02-0800-0800</span>
-          </p>
-        </div>
-        <div className="row">
-          <div className="col-lg-8 mx-lg-auto">
-            <div className="d-flex flex-column-reverse flex-lg-row gap-4">
+      {/* TODO: 顯示訂單編號 */}
+      {/* TODO: 顯示確認日 */}
+      <h2 className="h3 mb-4 mb-lg-8">感謝您的訂購！</h2>
+
+      <div className="row flex-lg-row-reverse row-gap-4">
+        <div className="col-12 col-lg-5">
+          <div className="d-flex flex-column gap-4 gap-lg-8 border border-2 border-neutral-200 p-3 p-lg-4">
+            <h3 className="h5">訂購內容</h3>
+            <ul className="list-unstyled d-flex flex-column gap-3 gap-lg-4">
+              {products.map(product => (
+                <li key={product.id}>
+                  <div className="row gx-3">
+                    <div className="col-4">
+                      <img
+                        className="cart-product-img w-100 object-fit-cover"
+                        src={product.product?.imageUrl}
+                        alt={product.product?.title}
+                      />
+                    </div>
+                    <div className="col-8 my-auto">
+                      <div className="d-flex gap-2">
+                        <div className="col-6 mb-1 mb-lg-0">
+                          <h4 className="fs-7 fs-lg-6 text-neutral-700 noto-serif-tc text-nowrap mb-2">
+                            {product.product?.title}
+                          </h4>
+                          <p className="fs-sm text-neutral-400">
+                            商品數量 : <span className="text-neutral-500">{product.qty}</span>
+                          </p>
+                        </div>
+                        <div className="d-flex justify-content-between col-6 mb-md-0">
+                          <p className="fs-8 fw-bold lh-sm fs-lg-7 noto-serif-tc text-primary-700">{`NT$${product.product?.price.toLocaleString()}`}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="list-unstyled vstack gap-3 gap-lg-4">
+              <li className="hstack justify-content-between">
+                <span className="fs-sm fs-lg-8 text-neutral-400">商品小計</span>
+                <span className="fs-sm fs-lg-8 text-neutral-500">{`NT$${total.toLocaleString()}`}</span>
+              </li>
+              <li className="hstack justify-content-between">
+                <span className="fs-sm fs-lg-8 text-neutral-400">運費</span>
+                <span className="fs-sm fs-lg-8 text-secondary">
+                  {shipping.method === SHIPPING_OPTIONS.HOME_DELIVERY ? (
+                    <>
+                      NT$0 <del className="text-neutral-400">{`$${HOME_DELIVERY_FEE}`}</del>
+                    </>
+                  ) : (
+                    'NT$0'
+                  )}
+                </span>
+              </li>
+              <li className="hstack justify-content-between">
+                <span className="fs-sm fs-lg-8 text-neutral-400">折扣優惠</span>
+                <span className="fs-sm fs-lg-8 text-secondary">{`NT$${(total - finalTotal).toLocaleString()}`}</span>
+              </li>
+            </ul>
+            <div className="hstack justify-content-between">
+              <span className="fs-lg-7 text-neutral-700">總金額</span>
+              <span className="fs-7 fs-lg-6 fw-bold lh-sm noto-serif-tc text-neutral-700">{`NT$${finalTotal.toLocaleString()}`}</span>
+            </div>
+
+            <div className="d-flex gap-4">
               <Button
                 type="button"
                 as={Link}
@@ -70,6 +137,58 @@ function OrderConfirmation({ orderId }) {
               >
                 繼續購物
               </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12 col-lg-7">
+          <div className="row g-3 g-lg-4">
+            <div className="col-12 col-lg-6">
+              <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
+                <h3 className="h5 mb-4 mb-lg-6">聯絡資訊</h3>
+                <p>{name}</p>
+                <p>{email}</p>
+                <p>{tel}</p>
+              </div>
+            </div>
+            <div className="col-12 col-lg-6">
+              <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
+                <h3 className="h5 mb-4 mb-lg-6">運送資訊</h3>
+                <p>{shippingOption}</p>
+                <p>{address}</p>
+              </div>
+            </div>
+            <div className="col-12 col-lg-6">
+              <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
+                <h3 className="h5 mb-4 mb-lg-6">付款資訊</h3>
+                <p>{paymentOption}</p>
+                <p>{`${payment.details?.brand}•${payment.details?.last4}`}</p>
+              </div>
+            </div>
+            <div className="col-12 col-lg-6">
+              <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
+                <h3 className="h5 mb-4 mb-lg-6">發票資訊</h3>
+                <p>{receiptOption}</p>
+                {receipt.type === RECEIPT_OPTIONS.INDIVIDUAL && (
+                  <>
+                    {receipt.details?.carrier === CARRIER_OPTIONS.NONE && <p>{carrierOption}</p>}
+                    {receipt.details?.carrier === CARRIER_OPTIONS.MOBILE && (
+                      <>
+                        <p>{carrierOption}</p>
+                        <p>{receipt.details?.mobileBarcode}</p>
+                      </>
+                    )}
+                  </>
+                )}
+
+                {receipt.type === RECEIPT_OPTIONS.COMPANY && (
+                  <div>
+                    <p>{`統一編號 ${receipt.details?.ubn}`}</p>
+                    <p>{receipt.details?.companyName}</p>
+                  </div>
+                )}
+                <p></p>
+              </div>
             </div>
           </div>
         </div>

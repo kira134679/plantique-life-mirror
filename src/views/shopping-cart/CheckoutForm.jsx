@@ -3,6 +3,7 @@ import Button from '@/components/Button';
 import {
   CARRIER_OPTIONS,
   errorFocusOrder,
+  HOME_DELIVERY_FEE,
   PAYMENT_METHODS,
   RECEIPT_OPTIONS,
   SHIPPING_OPTIONS,
@@ -17,9 +18,6 @@ import OrderMessageSection from './OrderMessageSection';
 import Test from './Test';
 import TestPay from './TestPay';
 import TestReceipt from './TestReceipt';
-
-// 運費
-const deliveryFee = 120;
 
 const defaultCheckoutFormValues = {
   orderContact: {
@@ -130,7 +128,7 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
             <TestReceipt />
             <OrderMessageSection />
           </div>
-          <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} />
+          <CartDetail deliveryFee={HOME_DELIVERY_FEE} onBack={handleBackToCart} />
         </div>
         {/* 手機版按鈕 */}
         <div className="d-lg-none my-6">
