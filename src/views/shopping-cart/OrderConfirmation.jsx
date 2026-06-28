@@ -17,23 +17,12 @@ import { Link } from 'react-router';
 function OrderConfirmation({ orderId }) {
   const [orderData, setOrderData] = useState(null);
 
-  const products = Object.values(orderData.products);
-
-  const { name, email, tel, address, payment, receipt, shipping } = orderData.user;
-  const paymentOption = paymentOptions.find(opt => opt.value === payment.method)?.label;
-  const shippingOption = shippingOptions.find(opt => opt.value === shipping.method)?.label;
-  const receiptOption = receiptOptions.find(opt => opt.value === receipt.type)?.label;
-  const carrierOption = carrierOptions.find(opt => opt.value === receipt.details?.carrier)?.label;
-
-  const { total } = orderData;
-  const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
-
   useEffect(() => {
     if (orderId) {
       const getOrderData = async () => {
         try {
           const orderData = await guestOrderApi.fetchOrderById(orderId);
-          setOrderData(orderData);
+          setOrderData(orderData.order);
         } catch (error) {
           toast.error(error);
         }
@@ -45,6 +34,16 @@ function OrderConfirmation({ orderId }) {
   if (orderData === null) {
     return;
   }
+
+  const { name, email, tel, address, payment, receipt, shipping } = orderData.user;
+  const paymentOption = paymentOptions.find(opt => opt.value === payment.method)?.label;
+  const shippingOption = shippingOptions.find(opt => opt.value === shipping.method)?.label;
+  const receiptOption = receiptOptions.find(opt => opt.value === receipt.type)?.label;
+  const carrierOption = carrierOptions.find(opt => opt.value === receipt.details?.carrier)?.label;
+
+  const { total } = orderData;
+  const products = Object.values(orderData.products);
+  const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
 
   return (
     <>
