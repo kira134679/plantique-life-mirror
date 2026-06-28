@@ -45,11 +45,15 @@ function OrderConfirmation({ orderId }) {
   const products = Object.values(orderData.products);
   const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
 
+  const isPaid = orderData.is_paid;
+
   return (
     <>
-      {/* TODO: 顯示訂單編號 */}
-      {/* TODO: 顯示確認日 */}
-      <h2 className="h3 mb-4 mb-lg-8">感謝您的訂購！</h2>
+      <section className="mb-4 mb-lg-8">
+        <h2 className="h3 mb-2">感謝您的訂購！</h2>
+        <small className="d-block">訂單({orderData.id})</small>
+        <small className="d-block">確認日: {new Date(orderData.create_at * 1000).toLocaleDateString()}</small>
+      </section>
 
       <div className="row flex-lg-row-reverse row-gap-4">
         <div className="col-12 col-lg-5">
@@ -123,7 +127,7 @@ function OrderConfirmation({ orderId }) {
                 size="lg"
                 className="flex-grow-1"
               >
-                查看訂單
+                訂單一覽
               </Button>
               <Button
                 type="button"
@@ -160,6 +164,13 @@ function OrderConfirmation({ orderId }) {
             <div className="col-12 col-lg-6">
               <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
                 <h3 className="h5 mb-4 mb-lg-6">付款資訊</h3>
+                {isPaid === false ? (
+                  <span className="badge bg-danger-100 text-danger">尚未完成付款</span>
+                ) : (
+                  <span className="badge bg-primary-100 text-primary">
+                    {`${new Date(orderData.paid_date * 1000)?.toLocaleDateString()} 已付款`}
+                  </span>
+                )}
                 <p>{paymentOption}</p>
                 <p>{`${payment.details?.brand}•${payment.details?.last4}`}</p>
               </div>
