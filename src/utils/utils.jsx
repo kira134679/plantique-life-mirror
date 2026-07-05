@@ -1,3 +1,5 @@
+import { carrierOptions, paymentOptions, receiptOptions, shippingOptions } from '@/const/guestConst';
+
 export function timestampToDate(timestamp) {
   const datetime = new Date(timestamp * 1000);
   const datetimeArr = [
@@ -30,4 +32,20 @@ export function tryParseJson(jsonStr, fallback = {}) {
   } catch {
     return fallback;
   }
+}
+
+export function getPaymentMethodText(paymentMethod) {
+  return paymentOptions.find(opt => opt.value === paymentMethod)?.label || '';
+}
+
+export function getReceiptTypeText(receiptType) {
+  return receiptOptions.find(opt => opt.value === receiptType)?.label || '';
+}
+
+export function getShippingMethodText(shippingMethod) {
+  return shippingOptions.find(opt => opt.value === shippingMethod)?.label || '';
+}
+
+export function getCarrierOptionText(carrierOption) {
+  return carrierOptions.find(opt => opt.value === carrierOption)?.label || '';
 }
