@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router';
 import Button from '../../components/Button';
 import Pagination from '../../components/Pagination';
 
+import { getPaymentMethodText } from '@/utils/utils';
 import { guestOrderApi } from '../../api';
 
 function OrderList() {
@@ -122,7 +123,7 @@ function OrderList() {
                   <span className="noto-serif-tc fw-bold text-primary-700 ms-1">NT${order.total.toLocaleString()}</span>
                 </p>
                 <p className="text-neutral-400 fs-sm fs-lg-8">
-                  付款方式：<span className="ms-1">{order.user.payment}</span>
+                  付款方式：<span className="ms-1">{getPaymentMethodText(order.user?.payment?.method)}</span>
                 </p>
               </div>
               <div className="order-list-btn-container w-100 mt-5 mt-lg-0">
