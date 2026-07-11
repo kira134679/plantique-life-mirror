@@ -240,8 +240,8 @@ function OrderDetail() {
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">訂購資訊</span>
       </p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人姓名：{purchaserName}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人電話：{purchaserTel}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人：{purchaserName}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">電話：{purchaserTel}</p>
       {/* 配送資訊 */}
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">配送資訊</span>
@@ -249,10 +249,10 @@ function OrderDetail() {
       <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">
         配送方式：{getShippingMethodText(orderDetail.user?.shipping?.method)}
       </p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人姓名：{recipientName}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電話：{recipientTel}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電子郵件：{recipientEmail}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-6 mb-lg-10">收件人地址：{recipientAddress}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人：{recipientName}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">電話：{recipientTel}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">電子郵件：{recipientEmail}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-6 mb-lg-10">收件地址：{recipientAddress}</p>
       {/* 商品資訊 */}
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">商品資訊</span>
