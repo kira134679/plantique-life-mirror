@@ -321,10 +321,13 @@ function OrderDetail() {
       <div className="border-top py-6 py-lg-10">
         <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">發票種類：{getReceiptTypeText(receiptType)}</p>
         {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && carrier === CARRIER_OPTIONS.NONE && (
-          <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{getCarrierOptionText(CARRIER_OPTIONS.NONE)}</p>
+          <p className="fs-sm fs-lg-8 text-neutral-400">載具類型：{getCarrierOptionText(carrier)}</p>
         )}
         {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && carrier === CARRIER_OPTIONS.MOBILE && (
-          <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{mobileBarcode}</p>
+          <>
+            <p className="fs-sm fs-lg-8 text-neutral-400">載具類型：{getCarrierOptionText(carrier)}</p>
+            <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{mobileBarcode}</p>
+          </>
         )}
         {receiptType === RECEIPT_OPTIONS.COMPANY && (
           <>
