@@ -1,5 +1,6 @@
 import { adminOrderApi } from '@/api';
 import Button from '@/components/Button';
+import { HOME_DELIVERY_FEE } from '@/const/guestConst';
 import clsx from 'clsx';
 import { useEffect, useMemo, useState } from 'react';
 import Offcanvas from 'react-bootstrap/Offcanvas';
@@ -316,7 +317,7 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
           <div className="d-flex align-items-center mb-3">
             <span className="text-neutral-400 text-nowrap">運費</span>
             <span className="fs-8 noto-serif-tc fw-bold text-primary ms-auto">
-              NT$0<del className="fs-sm text-neutral-400 ms-1">$120</del>
+              NT$0<del className="fs-sm text-neutral-400 ms-1">${HOME_DELIVERY_FEE}</del>
             </span>
           </div>
           <div className="d-flex">
