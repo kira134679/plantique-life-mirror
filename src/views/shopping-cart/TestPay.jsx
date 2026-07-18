@@ -15,7 +15,7 @@ export default function TestPay() {
     formState: { dirtyFields, errors },
     register,
   } = useFormContext();
-  const [isCvcVisible, setIsCvcVisible] = useState(false);
+  const [isSecurityCodeVisible, setIsSecurityCodeVisible] = useState(false);
   const isSameAsRecipient = useWatch({ control, name: 'billing.isSameAsRecipient' });
 
   return (
@@ -89,11 +89,11 @@ export default function TestPay() {
               )}
             </Form.Group>
 
-            <Form.Group controlId="test-card-cvc" className="col-6">
+            <Form.Group controlId="test-card-security-code" className="col-6">
               <Form.Label className="fs-lg-7 text-neutral-700">安全碼</Form.Label>
 
               <Controller
-                name="payment.details.cvc"
+                name="payment.details.securityCode"
                 control={control}
                 render={({ field: { onChange, value, ref } }) => (
                   <div className="position-relative">
@@ -103,14 +103,14 @@ export default function TestPay() {
                       inputRef={ref}
                       overwrite={true}
                       onAccept={value => onChange(value)}
-                      id="test-card-cvc"
+                      id="test-card-security-code"
                       placeholder="CVC"
-                      type={isCvcVisible ? 'text' : 'password'} // TODO: type強制為text?
+                      type={isSecurityCodeVisible ? 'text' : 'password'} // TODO: type強制為text?
                       className={clsx(
                         'form-control fs-sm fs-lg-8',
-                        errors.payment?.details?.cvc && 'is-invalid',
-                        // !errors.payment?.details?.cvc && dirtyFields.payment?.details?.cvc && 'is-valid',
-                        // !errors.payment?.details?.cvc && !dirtyFields.payment?.details?.cvc && 'unvalidated',
+                        errors.payment?.details?.securityCode && 'is-invalid',
+                        // !errors.payment?.details?.securityCode && dirtyFields.payment?.details?.securityCode && 'is-valid',
+                        // !errors.payment?.details?.securityCode && !dirtyFields.payment?.details?.securityCode && 'unvalidated',
                       )}
                     />
                     <Button
@@ -118,20 +118,24 @@ export default function TestPay() {
                       className={clsx(
                         'cart-custom-icon-btn',
                         'position-absolute top-50 translate-middle-y p-0 border-0',
-                        !errors.payment?.details?.cvc && !dirtyFields.payment?.details?.cvc && 'unvalidated',
+                        !errors.payment?.details?.securityCode &&
+                          !dirtyFields.payment?.details?.securityCode &&
+                          'unvalidated',
                       )}
-                      onClick={() => setIsCvcVisible(prev => !prev)}
+                      onClick={() => setIsSecurityCodeVisible(prev => !prev)}
                     >
                       <span className="d-block material-symbols-rounded fs-6">
-                        {isCvcVisible ? 'visibility_off' : 'visibility'}
+                        {isSecurityCodeVisible ? 'visibility_off' : 'visibility'}
                       </span>
                     </Button>
                   </div>
                 )}
-                isInvalid={errors.payment?.details?.cvc}
+                isInvalid={errors.payment?.details?.securityCode}
               />
-              {errors.payment?.details?.cvc?.message && (
-                <Form.Control.Feedback type="invalid">{errors.payment?.details?.cvc?.message}</Form.Control.Feedback>
+              {errors.payment?.details?.securityCode?.message && (
+                <Form.Control.Feedback type="invalid">
+                  {errors.payment?.details?.securityCode?.message}
+                </Form.Control.Feedback>
               )}
             </Form.Group>
 
