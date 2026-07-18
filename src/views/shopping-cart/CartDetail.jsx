@@ -1,11 +1,12 @@
 import Button from '@/components/Button';
+import { SHIPPING_OPTIONS } from '@/const/guestConst';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 
 export default function CartDetail({ deliveryFee, onBack }) {
   const { carts, total, finalTotal } = useSelector(state => state.cart);
   const { control } = useFormContext();
-  const deliveryMethod = useWatch({ control, name: 'delivery' });
+  const shippingMethod = useWatch({ control, name: 'shipping.method' });
 
   return (
     <div className="col-lg-4 mb-6 mb-lg-0">
@@ -48,7 +49,7 @@ export default function CartDetail({ deliveryFee, onBack }) {
         <div className="d-flex justify-content-between mb-3 mb-lg-4">
           <span className="fs-sm fs-lg-8 text-neutral-400">運費</span>
           <span className="fs-sm fs-lg-8 text-secondary">
-            {deliveryMethod === '黑貓宅配' ? (
+            {shippingMethod === SHIPPING_OPTIONS.HOME_DELIVERY ? (
               <>
                 NT$0 <del className="text-neutral-400">{`$${deliveryFee}`}</del>
               </>

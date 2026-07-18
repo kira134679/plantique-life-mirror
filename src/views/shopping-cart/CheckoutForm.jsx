@@ -1,7 +1,7 @@
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
 import ConfirmModal from '@/components/ConfirmModal';
-import { errorFocusOrder } from '@/const/guestConst';
+import { errorFocusOrder, PAYMENT_METHODS } from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
 import { useRef, useState } from 'react';
@@ -22,7 +22,7 @@ const defaultCheckoutFormValues = {
     email: '',
   },
   payment: {
-    method: '信用卡',
+    method: PAYMENT_METHODS.CREDIT_CARD,
     details: {
       last4Digits: '',
       expirationDate: '',
@@ -45,7 +45,7 @@ const defaultCheckoutFormValues = {
   },
 
   shipping: {
-    method: '宅配',
+    method: 'homeDelivery',
   },
 
   receipt: {

@@ -172,7 +172,7 @@ export default function ProductDetail() {
                     <span>付款方式</span>
                     <ul className="d-flex flex-column">
                       {paymentOptions.map(opts => (
-                        <li key={opts}>{opts}</li>
+                        <li key={opts.value}>{opts.label}</li>
                       ))}
                     </ul>
                   </div>

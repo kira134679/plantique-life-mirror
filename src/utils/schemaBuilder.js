@@ -1,4 +1,4 @@
-import { paymentOptions, shippingOptions } from '@/const/guestConst';
+import { PAYMENT_METHODS, shippingOptions } from '@/const/guestConst';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
@@ -18,9 +18,7 @@ const SecurityCodeSchema = z
   .regex(/^\d{3}$/, '安全碼輸入錯誤');
 
 const creditCardPaymentSchema = z.object({
-  method: z.enum(paymentOptions, {
-    error: issue => (issue.code === 'invalid_enum_value' ? '不支援此付款方式，請重新選擇' : '未選擇付款方式'),
-  }),
+  method: z.literal(PAYMENT_METHODS.CREDIT_CARD),
   details: z.object({
     expirationDate: ExpirationDateSchema,
     cardNumber: CreditCardNumberSchema,
@@ -28,7 +26,7 @@ const creditCardPaymentSchema = z.object({
   }),
 });
 
-const PaymentMethodSchema = z.discriminatedUnion('method', [creditCardPaymentSchema]);
+const PaymentMethodSchema = z.discriminatedUnion('method', [creditCardPaymentSchema], { error: '不支援的付款方式' });
 
 const PersonNameSchema = z.string().min(1, '未輸入姓名').max(20, '姓名最長為 20');
 
@@ -51,7 +49,10 @@ const ContactSchema = z.object({
 });
 
 const ShippingSchema = z.object({
-  method: z.literal(shippingOptions, { error: '不支援的運送方式' }),
+  method: z.enum(
+    shippingOptions.map(opt => opt.value),
+    { error: '不支援的運送方式' },
+  ),
 });
 
 const NoCarrierSchema = z.object({ carrier: z.literal('none') });
