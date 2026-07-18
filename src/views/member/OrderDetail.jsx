@@ -27,17 +27,6 @@ function OrderDetail() {
     return null;
   });
 
-  const billing = orderDetail.user?.billing ?? {};
-  const { name: purchaserName = '', tel: purchaserTel = '' } = billing;
-  const {
-    name: recipientName = '',
-    tel: recipientTel = '',
-    email: recipientEmail = '',
-    address: recipientAddress = '',
-  } = orderDetail.user ?? {};
-  const { type: receiptType = '', details: receiptDetails = {} } = orderDetail.user?.receipt ?? {};
-  const { carrier = '', mobileBarcode = '', companyName = '', ubn = '' } = receiptDetails;
-
   // coupon 資訊
   const [coupon, setCoupon] = useState(null);
 
@@ -146,6 +135,17 @@ function OrderDetail() {
       </div>
     );
   }
+
+  const billing = orderDetail.user?.billing ?? {};
+  const { name: purchaserName = '', tel: purchaserTel = '' } = billing;
+  const {
+    name: recipientName = '',
+    tel: recipientTel = '',
+    email: recipientEmail = '',
+    address: recipientAddress = '',
+  } = orderDetail.user ?? {};
+  const { type: receiptType = '', details: receiptDetails = {} } = orderDetail.user?.receipt ?? {};
+  const { carrier = '', mobileBarcode = '', companyName = '', ubn = '' } = receiptDetails;
 
   return (
     <div className="my-8 mt-lg-0 mb-lg-0">
