@@ -16,7 +16,7 @@ export default function TestPay() {
     register,
   } = useFormContext();
   const [isCvcVisible, setIsCvcVisible] = useState(false);
-  const isBillingInfoSameAsShipping = useWatch({ control, name: 'isBillingInfoSameAsShipping' });
+  const isSameAsRecipient = useWatch({ control, name: 'billing.isSameAsRecipient' });
 
   return (
     <fieldset className="border border-2 p-4 p-lg-6">
@@ -135,29 +135,29 @@ export default function TestPay() {
               )}
             </Form.Group>
 
-            <Form.Group controlId="is-billing-info-same-as-Shipping" className="col-12">
-              <Form.Check type="checkbox" label="帳單資訊與收件資訊相同" {...register('isBillingInfoSameAsShipping')} />
+            <Form.Group controlId="is-same-as-recipient" className="col-12">
+              <Form.Check type="checkbox" label="帳單資訊與收件資訊相同" {...register('billing.isSameAsRecipient')} />
             </Form.Group>
 
-            {!isBillingInfoSameAsShipping && (
+            {!isSameAsRecipient && (
               <>
-                <Form.Group controlId="test-purchaser-name" className="col-6">
+                <Form.Group controlId="test-billing-name" className="col-6">
                   <Form.Label className="fs-lg-7 text-neutral-700">持卡人姓名</Form.Label>
                   <Form.Control
                     type="text"
                     placeholder="王小明"
-                    {...register('purchaser.name')}
-                    isInvalid={errors.purchaser?.name}
+                    {...register('billing.name')}
+                    isInvalid={errors.billing?.name}
                   />
-                  {errors.purchaser?.name?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.purchaser?.name?.message}</Form.Control.Feedback>
+                  {errors.billing?.name?.message && (
+                    <Form.Control.Feedback type="invalid">{errors.billing?.name?.message}</Form.Control.Feedback>
                   )}
                 </Form.Group>
 
-                <Form.Group controlId="test-purchaser-phone" className="col-6">
+                <Form.Group controlId="test-billing-phone" className="col-6">
                   <Form.Label className="fs-lg-7 text-neutral-700">持卡人電話</Form.Label>
                   <Controller
-                    name="purchaser.phone"
+                    name="billing.phone"
                     control={control}
                     render={({ field: { onChange, value, ref } }) => (
                       <IMaskInput
@@ -166,32 +166,32 @@ export default function TestPay() {
                         inputRef={ref}
                         overwrite={true}
                         onAccept={value => onChange(value)}
-                        id="test-purchaser-phone"
+                        id="test-billing-phone"
                         placeholder="0912-123-123"
                         className={clsx(
                           'form-control fs-sm fs-lg-8 checkout-form-control',
-                          errors.purchaser?.phone && 'is-invalid',
-                          // !errors.purchaser?.phone && dirtyFields.purchaser?.phone && 'is-valid',
+                          errors.billing?.phone && 'is-invalid',
+                          // !errors.billing?.phone && dirtyFields.billing?.phone && 'is-valid',
                         )}
                       />
                     )}
-                    isInvalid={errors.purchaser?.phone}
+                    isInvalid={errors.billing?.phone}
                   />
-                  {errors.purchaser?.phone?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.purchaser?.phone?.message}</Form.Control.Feedback>
+                  {errors.billing?.phone?.message && (
+                    <Form.Control.Feedback type="invalid">{errors.billing?.phone?.message}</Form.Control.Feedback>
                   )}
                 </Form.Group>
 
-                <Form.Group controlId="test-purchaser-address" className="col-12">
+                <Form.Group controlId="test-billing-address" className="col-12">
                   <Form.Label className="fs-lg-7 text-neutral-700">帳單地址</Form.Label>
                   <Form.Control
                     type="text"
                     placeholder="請填寫帳單地址"
-                    {...register('purchaser.address')}
-                    isInvalid={errors.purchaser?.address}
+                    {...register('billing.address')}
+                    isInvalid={errors.billing?.address}
                   />
-                  {errors.purchaser?.address?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.purchaser?.address?.message}</Form.Control.Feedback>
+                  {errors.billing?.address?.message && (
+                    <Form.Control.Feedback type="invalid">{errors.billing?.address?.message}</Form.Control.Feedback>
                   )}
                 </Form.Group>
               </>
