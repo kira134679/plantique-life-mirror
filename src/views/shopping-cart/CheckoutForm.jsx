@@ -17,7 +17,10 @@ import TestReceipt from './TestReceipt';
 // 運費
 const deliveryFee = 120;
 
-const defaultOrderData = {
+const defaultCheckoutFormValues = {
+  orderContact: {
+    email: '',
+  },
   payment: {
     method: '信用卡',
     details: {
@@ -29,7 +32,6 @@ const defaultOrderData = {
   },
   purchaser: {
     name: '',
-    email: '',
     phone: '',
     address: '',
   },
@@ -71,7 +73,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     resolver: (values, context, options) => schemaBuilder(values, context, options),
     mode: 'onChange',
     shouldFocusError: false,
-    defaultValues: defaultOrderData,
+    defaultValues: defaultCheckoutFormValues,
   });
 
   const {
@@ -88,7 +90,7 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   // 監聽收件人資訊，用於 Modal 顯示
   const recipientName = useWatch({ control, name: 'recipient.name' });
   const recipientPhone = useWatch({ control, name: 'recipient.phone' });
-  const recipientEmail = useWatch({ control, name: 'recipient.email' });
+  const recipientEmail = useWatch({ control, name: 'orderContact.email' });
   const recipientAddress = useWatch({ control, name: 'recipient.address' });
 
   const onValid = () => {

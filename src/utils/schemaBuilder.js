@@ -106,7 +106,7 @@ const BaseSchema = z.object({
   recipient: ContactSchema,
   shipping: ShippingSchema,
   receipt: ReceiptSchema,
-  orderNotes: OrderNotesSchema,
+  message: OrderNotesSchema,
 });
 
 export function schemaBuilder(values, context, options) {
