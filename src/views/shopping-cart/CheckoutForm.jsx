@@ -4,16 +4,12 @@ import ConfirmModal from '@/components/ConfirmModal';
 import { errorFocusOrder } from '@/const/guestConst';
 import { fetchCarts } from '@/slice/cartSlice';
 import { schemaBuilder } from '@/utils/schemaBuilder';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import CartDetail from './CartDetail';
-import InvoiceBlock from './InvoiceBlock';
 import OrderNotesBlock from './OrderNotesBlock';
-import PaymentBlock from './PaymentBlock';
-import PurchaserBlock from './PurchaserBlock';
-import RecipientBlock from './RecipientBlock';
 import Test from './Test';
 import TestPay from './TestPay';
 import TestReceipt from './TestReceipt';
@@ -26,7 +22,7 @@ const defaultOrderData = {
     method: '信用卡',
     details: {
       last4Digits: '',
-      expirationDate: '', // MM/YY
+      expirationDate: '',
       cardNumber: '',
       cvc: '',
     },
@@ -66,22 +62,15 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
   const dispatch = useDispatch();
   // 用於追蹤 Modal 關閉後是否要換頁
   const shouldSwitchAfterClose = useRef(false);
-  // 控制 Modal 顯示與否
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  // Dropdown refs (用於自訂 focus 順序)
-  const deliveryToggleRef = useRef(null);
-  const paymentToggleRef = useRef(null);
-  const invoiceToggleRef = useRef(null);
-
-  // 開關 Modal
   const handleCloseConfirmModal = () => setShowConfirmModal(false);
   const handleShowConfirmModal = () => setShowConfirmModal(true);
 
   const methods = useForm({
     resolver: (values, context, options) => schemaBuilder(values, context, options),
-    mode: 'onChange', // 即時驗證
-    shouldFocusError: false, // 關閉 RHF 自動 focus，改用自訂 onError
+    mode: 'onChange',
+    shouldFocusError: false,
     defaultValues: defaultOrderData,
   });
 
@@ -89,38 +78,18 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
     control,
     handleSubmit,
     formState: { errors },
-    setValue,
     setFocus,
-    reset,
-    resetField,
     getValues,
   } = methods;
 
   // 監聽付款方式和發票類型，用來顯示 / 隱藏相關欄位
   const paymentMethod = useWatch({ control, name: 'payment.method' });
-  const recipientChecked = useWatch({ control, name: 'recipientChecked' });
 
-  // // 監聽訂購人資訊，用於同步到收件人
-  // const purchaserName = useWatch({ control, name: 'purchaser.name' });
-  // const purchaserPhone = useWatch({ control, name: 'purchaser.phone' });
-  // const purchaserEmail = useWatch({ control, name: 'purchaser.email' });
   // 監聽收件人資訊，用於 Modal 顯示
   const recipientName = useWatch({ control, name: 'recipient.name' });
   const recipientPhone = useWatch({ control, name: 'recipient.phone' });
   const recipientEmail = useWatch({ control, name: 'recipient.email' });
   const recipientAddress = useWatch({ control, name: 'recipient.address' });
-
-  // useRecipientSync({
-  //   recipientChecked,
-  //   purchaserName,
-  //   purchaserPhone,
-  //   purchaserEmail,
-  //   recipientName,
-  //   recipientPhone,
-  //   recipientEmail,
-  //   resetField,
-  //   setValue,
-  // });
 
   const onValid = () => {
     handleShowConfirmModal();
@@ -192,21 +161,9 @@ function CheckoutForm({ handleSwitchStep, setOrderInfo }) {
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
             <Test />
             <TestPay />
-            {/* <PaymentBlock
-              deliveryToggleRef={deliveryToggleRef}
-              paymentToggleRef={paymentToggleRef}
-              paymentMethod={paymentMethod}
-            /> */}
-            {/* 訂購人資料 */}
-            {/* <PurchaserBlock /> */}
-            {/* 收件人資料 */}
-            {/* <RecipientBlock recipientChecked={recipientChecked} /> */}
-            {/* 發票類型 */}
             <TestReceipt />
-            {/* <InvoiceBlock invoiceToggleRef={invoiceToggleRef} /> */}
             <OrderNotesBlock />
           </div>
-          {/* 訂單明細 */}
           <CartDetail deliveryFee={deliveryFee} onBack={handleBackToCart} />
         </div>
         {/* 手機版按鈕 */}
@@ -253,56 +210,6 @@ function getCardBrand(cardNumber) {
 
   const match = cardData.find(item => item.regex.test(cardNumber));
   return match ? match.brand : 'Unknown';
-}
-
-function useRecipientSync({
-  recipientChecked,
-  purchaserName,
-  purchaserPhone,
-  purchaserEmail,
-  recipientName,
-  recipientPhone,
-  recipientEmail,
-  resetField,
-  setValue,
-}) {
-  // 控制是否需要驗證一次收件人欄位
-  const needValidateRecipientRef = useRef(false);
-
-  // 當勾選「同訂購人資訊」時，持續同步訂購人資訊到收件人
-  useEffect(() => {
-    if (recipientChecked) {
-      // 原使用 setValue 方法，但因為 IMaskInput 的關係，會觸發驗證，因此改用 resetField 更改 defaultValue 的方式
-      resetField('recipientName', { defaultValue: purchaserName });
-      resetField('recipientPhone', { defaultValue: purchaserPhone });
-      resetField('recipientEmail', { defaultValue: purchaserEmail });
-    } else {
-      // 設定 flag 為 true，表示需要驗證一次收件人欄位
-      needValidateRecipientRef.current = true;
-    }
-  }, [recipientChecked, purchaserName, purchaserPhone, purchaserEmail, resetField]);
-
-  useEffect(() => {
-    // 取消勾選「同訂購人資訊」時，需要驗證一次收件人欄位
-    if (!recipientChecked && needValidateRecipientRef.current) {
-      // 如果收件人資訊有值，則重新更新到收件人資訊
-      // 先清除 defaultValue，再設定值並觸發驗證
-      if (recipientName) {
-        resetField('recipientName', { defaultValue: '' });
-        setValue('recipientName', recipientName, { shouldValidate: true, shouldDirty: true });
-      }
-      if (recipientPhone) {
-        resetField('recipientPhone', { defaultValue: '' });
-        setValue('recipientPhone', recipientPhone, { shouldValidate: true, shouldDirty: true });
-      }
-      if (recipientEmail) {
-        resetField('recipientEmail', { defaultValue: '' });
-        setValue('recipientEmail', recipientEmail, { shouldValidate: true, shouldDirty: true });
-      }
-      // 驗證完成後，設定 flag 為 false，不再觸發該 effect 驗證
-      needValidateRecipientRef.current = false;
-    }
-  }, [recipientChecked, recipientName, recipientPhone, recipientEmail, resetField, setValue]);
 }
 
 // 處理信用卡付款（獨立方法，確保錯誤不會中斷流程）
