@@ -1,4 +1,4 @@
-import { PAYMENT_METHODS, shippingOptions } from '@/const/guestConst';
+import { CARRIER_OPTIONS, PAYMENT_METHODS, RECEIPT_OPTIONS, shippingOptions } from '@/const/guestConst';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 
@@ -61,7 +61,7 @@ const BillingBaseSchema = z.object({
 
 const BillingWithContactSchema = BillingBaseSchema.safeExtend(ContactSchema.shape);
 
-const NoCarrierSchema = z.object({ carrier: z.literal('none') });
+const NoCarrierSchema = z.object({ carrier: z.literal(CARRIER_OPTIONS.NONE) });
 
 const MobileBarcodeSchema = z
   .string()
@@ -70,17 +70,17 @@ const MobileBarcodeSchema = z
   .regex(/^\/[0-9A-Z.\-+]{7}$/, '手機條碼輸入錯誤');
 
 const DigitalCarrierSchema = z.object({
-  carrier: z.literal('mobile'),
+  carrier: z.literal(CARRIER_OPTIONS.MOBILE),
   mobileBarcode: MobileBarcodeSchema,
 });
 
 const IndividualTypeReceiptSchema = z.object({
-  type: z.literal('individual'),
+  type: z.literal(RECEIPT_OPTIONS.INDIVIDUAL),
   details: z.discriminatedUnion('carrier', [NoCarrierSchema, DigitalCarrierSchema]),
 });
 
 const CompanyTypeReceiptSchema = z.object({
-  type: z.literal('company'),
+  type: z.literal(RECEIPT_OPTIONS.COMPANY),
   details: z.object({
     ubn: z
       .string()
