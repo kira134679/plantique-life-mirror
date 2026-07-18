@@ -67,8 +67,8 @@ const DigitalCarrierSchema = z.object({
   mobileBarcode: MobileBarcodeSchema,
 });
 
-const PersonalTypeReceiptSchema = z.object({
-  type: z.literal('personal'),
+const IndividualTypeReceiptSchema = z.object({
+  type: z.literal('individual'),
   details: z.discriminatedUnion('carrier', [NoCarrierSchema, DigitalCarrierSchema]),
 });
 
@@ -81,6 +81,12 @@ const CompanyTypeReceiptSchema = z.object({
       .regex(/^\d{8}$/, '統一編號輸入錯誤'),
     companyName: z.string().min(1, '未輸入公司名稱'),
   }),
+});
+
+const ReceiptSchema = z.discriminatedUnion('type', [IndividualTypeReceiptSchema, CompanyTypeReceiptSchema], {
+  error: issue => {
+    if (issue.input?.type === '') return '未選擇發票類型';
+  },
 });
 
 const OrderContactSchema = z.object({
@@ -99,11 +105,7 @@ const BaseSchema = z.object({
   payment: PaymentMethodSchema,
   recipient: ContactSchema,
   shipping: ShippingSchema,
-  receipt: z.discriminatedUnion('type', [PersonalTypeReceiptSchema, CompanyTypeReceiptSchema], {
-    error: issue => {
-      if (issue.input?.type === '') return '未選擇發票類型';
-    },
-  }),
+  receipt: ReceiptSchema,
   orderNotes: OrderNotesSchema,
 });
 
