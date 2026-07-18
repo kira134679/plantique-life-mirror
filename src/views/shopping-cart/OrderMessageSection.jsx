@@ -2,7 +2,10 @@ import { Form } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
 
 export default function OrderMessageSection() {
-  const { register } = useFormContext();
+  const {
+    formState: { errors },
+    register,
+  } = useFormContext();
 
   return (
     <fieldset className="border border-2 p-4 p-lg-6">
@@ -16,7 +19,11 @@ export default function OrderMessageSection() {
           {...register('message')}
           className="fs-sm fs-lg-8"
           placeholder="有特別需求嗎？請告訴我們！"
+          isInvalid={errors.message?.message}
         />
+        {errors.message?.message && (
+          <Form.Control.Feedback type="invalid">{errors.message?.message}</Form.Control.Feedback>
+        )}
       </Form.Group>
     </fieldset>
   );
