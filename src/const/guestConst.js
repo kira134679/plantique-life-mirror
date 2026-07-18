@@ -18,7 +18,7 @@ export const errorFocusOrder = [
 
   'payment.details.cardNumber',
   'payment.details.expirationDate',
-  'payment.details.cvc',
+  'payment.details.securityCode',
 
   'billing.name',
   'billing.phone',

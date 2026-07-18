@@ -22,7 +22,7 @@ const creditCardPaymentSchema = z.object({
   details: z.object({
     expirationDate: ExpirationDateSchema,
     cardNumber: CreditCardNumberSchema,
-    cvc: SecurityCodeSchema,
+    securityCode: SecurityCodeSchema,
   }),
 });
 
