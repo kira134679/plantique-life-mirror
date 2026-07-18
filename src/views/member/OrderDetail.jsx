@@ -6,7 +6,9 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 
 import { guestOrderApi, payApi } from '@/api';
 import Button from '@/components/Button';
+import { CARRIER_OPTIONS, HOME_DELIVERY_FEE, RECEIPT_OPTIONS } from '@/const/guestConst';
 import { addAndRefetchCarts } from '@/slice/cartSlice';
+import { getCarrierOptionText, getPaymentMethodText, getReceiptTypeText, getShippingMethodText } from '@/utils/utils';
 
 function OrderDetail() {
   const navigate = useNavigate();
@@ -24,6 +26,17 @@ function OrderDetail() {
     }
     return null;
   });
+
+  const billing = orderDetail.user?.billing ?? {};
+  const { name: purchaserName = '', tel: purchaserTel = '' } = billing;
+  const {
+    name: recipientName = '',
+    tel: recipientTel = '',
+    email: recipientEmail = '',
+    address: recipientAddress = '',
+  } = orderDetail.user ?? {};
+  const { type: receiptType = '', details: receiptDetails = {} } = orderDetail.user?.receipt ?? {};
+  const { carrier = '', mobileBarcode = '', companyName = '', ubn = '' } = receiptDetails;
 
   // coupon 資訊
   const [coupon, setCoupon] = useState(null);
@@ -221,24 +234,25 @@ function OrderDetail() {
         <span className="noto-serif-tc fw-bold text-primary-700 ms-1">NT${orderDetail.total.toLocaleString()}</span>
       </p>
       <p className="text-neutral-400 fs-sm fs-lg-8 mb-6 mb-lg-10">
-        付款方式：<span className="ms-1">{orderDetail.user?.payment}</span>
+        付款方式：<span className="ms-1">{getPaymentMethodText(orderDetail.user?.payment?.method)}</span>
       </p>
       {/* 訂購資訊 */}
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">訂購資訊</span>
       </p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人姓名：{orderDetail.user?.purchaserName}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人電話：{orderDetail.user?.purchaserPhone}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-6 mb-lg-10">訂購人電子郵件：{orderDetail.user?.purchaserEmail}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人姓名：{purchaserName}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">訂購人電話：{purchaserTel}</p>
       {/* 配送資訊 */}
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">配送資訊</span>
       </p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">配送方式：{orderDetail.user?.delivery}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人姓名：{orderDetail.user?.name}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電話：{orderDetail.user?.tel}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電子郵件：{orderDetail.user?.email}</p>
-      <p className="fs-sm fs-lg-8 text-neutral-400 mb-6 mb-lg-10">收件人地址：{orderDetail.user?.address}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">
+        配送方式：{getShippingMethodText(orderDetail.user?.shipping?.method)}
+      </p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人姓名：{recipientName}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電話：{recipientTel}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">收件人電子郵件：{recipientEmail}</p>
+      <p className="fs-sm fs-lg-8 text-neutral-400 mb-6 mb-lg-10">收件人地址：{recipientAddress}</p>
       {/* 商品資訊 */}
       <p className="order-detail-spacing mb-6 mb-lg-10">
         <span className="fs-8 fs-lg-7 text-neutral-400">商品資訊</span>
@@ -295,7 +309,7 @@ function OrderDetail() {
         <div className="d-flex justify-content-between mb-5 mb-lg-6">
           <span className="fs-sm fs-lg-8 text-neutral-400">運費：</span>
           <span className="fs-sm fs-lg-8 noto-serif-tc fw-bold text-primary-700">
-            NT$0<del className="fs-xs fs-lg-sm text-neutral-400 ms-1">$120</del>
+            NT$0<del className="fs-xs fs-lg-sm text-neutral-400 ms-1">${HOME_DELIVERY_FEE}</del>
           </span>
         </div>
         <div className="d-flex justify-content-between">
@@ -305,12 +319,18 @@ function OrderDetail() {
       </div>
       {/* 發票資訊 */}
       <div className="border-top py-6 py-lg-10">
-        <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">發票種類：{orderDetail.user?.invoice}</p>
-        {orderDetail.user?.invoice === '雲端載具' && (
-          <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{orderDetail.user?.mobileBarcode}</p>
+        <p className="fs-sm fs-lg-8 text-neutral-400 mb-3 mb-lg-4">發票種類：{getReceiptTypeText(receiptType)}</p>
+        {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && carrier === CARRIER_OPTIONS.NONE && (
+          <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{getCarrierOptionText(CARRIER_OPTIONS.NONE)}</p>
         )}
-        {orderDetail.user?.invoice === '統一編號' && (
-          <p className="fs-sm fs-lg-8 text-neutral-400">統一編號：{orderDetail.user?.ubn}</p>
+        {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && carrier === CARRIER_OPTIONS.MOBILE && (
+          <p className="fs-sm fs-lg-8 text-neutral-400">手機條碼：{mobileBarcode}</p>
+        )}
+        {receiptType === RECEIPT_OPTIONS.COMPANY && (
+          <>
+            <p className="fs-sm fs-lg-8 text-neutral-400">統一編號：{ubn}</p>
+            <p className="fs-sm fs-lg-8 text-neutral-400">公司名稱：{companyName}</p>
+          </>
         )}
       </div>
       {/* 再買一次按鈕 */}
