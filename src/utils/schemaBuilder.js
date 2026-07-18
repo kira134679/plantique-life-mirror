@@ -55,6 +55,12 @@ const ShippingSchema = z.object({
   ),
 });
 
+const BillingBaseSchema = z.object({
+  isSameAsRecipient: z.boolean(),
+});
+
+const BillingWithContactSchema = BillingBaseSchema.safeExtend(ContactSchema.shape);
+
 const NoCarrierSchema = z.object({ carrier: z.literal('none') });
 
 const MobileBarcodeSchema = z
@@ -106,6 +112,7 @@ const BaseSchema = z.object({
   payment: PaymentMethodSchema,
   recipient: ContactSchema,
   shipping: ShippingSchema,
+  billing: BillingBaseSchema,
   receipt: ReceiptSchema,
   message: OrderNotesSchema,
 });
@@ -113,9 +120,9 @@ const BaseSchema = z.object({
 export function schemaBuilder(values, context, options) {
   let schema = BaseSchema;
 
-  if (!values.isBillingInfoSameAsShipping) {
+  if (values.billing?.isSameAsRecipient === false) {
     schema = schema.safeExtend({
-      purchaser: ContactSchema,
+      billing: BillingWithContactSchema,
     });
   }
 

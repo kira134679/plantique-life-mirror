@@ -30,14 +30,12 @@ const defaultCheckoutFormValues = {
       cvc: '',
     },
   },
-  purchaser: {
+  billing: {
+    isSameAsRecipient: true,
     name: '',
     phone: '',
     address: '',
   },
-
-  isBillingInfoSameAsShipping: true,
-
   recipient: {
     name: '',
     phone: '',
