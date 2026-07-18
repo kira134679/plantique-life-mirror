@@ -98,7 +98,7 @@ const OrderContactSchema = z.object({
   email: EmailSchema,
 });
 
-const OrderNotesSchema = z
+const OrderMessageSchema = z
   .string()
   .max(200)
   .transform(val => val.trim())
@@ -112,7 +112,7 @@ const BaseSchema = z.object({
   shipping: ShippingSchema,
   billing: BillingBaseSchema,
   receipt: ReceiptSchema,
-  message: OrderNotesSchema,
+  message: OrderMessageSchema,
 });
 
 export function schemaBuilder(values, context, options) {
