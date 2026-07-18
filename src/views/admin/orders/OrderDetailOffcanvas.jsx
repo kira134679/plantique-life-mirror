@@ -1,6 +1,7 @@
 import { adminOrderApi } from '@/api';
 import Button from '@/components/Button';
-import { HOME_DELIVERY_FEE } from '@/const/guestConst';
+import { CARRIER_OPTIONS, HOME_DELIVERY_FEE, PAYMENT_METHODS, RECEIPT_OPTIONS } from '@/const/guestConst';
+import { getCarrierOptionText, getPaymentMethodText, getReceiptTypeText, getShippingMethodText } from '@/utils/utils';
 import clsx from 'clsx';
 import { useEffect, useMemo, useState } from 'react';
 import Offcanvas from 'react-bootstrap/Offcanvas';
@@ -161,7 +162,7 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
                     readOnly
                     className="form-control-plaintext"
                     id="purchaserName"
-                    value={orderDetail.user.purchaserName}
+                    value={orderDetail.user.billing.name}
                   />
                 </div>
               </div>
@@ -177,24 +178,10 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
                     readOnly
                     className="form-control-plaintext"
                     id="purchaserPhone"
-                    value={orderDetail.user.purchaserPhone}
+                    value={orderDetail.user.billing.tel}
                   />
                 </div>
               </div>
-            </div>
-          </div>
-          <div className="row mb-2">
-            <label htmlFor="purchaserEmail" className="col-2 col-form-label">
-              Email
-            </label>
-            <div className="col-10">
-              <input
-                type="text"
-                readOnly
-                className="form-control-plaintext"
-                id="purchaserEmail"
-                value={orderDetail.user.purchaserEmail}
-              />
             </div>
           </div>
         </section>
@@ -345,7 +332,7 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
                 readOnly
                 className="form-control-plaintext"
                 id="deliveryMethod"
-                value={orderDetail.user.delivery}
+                value={getShippingMethodText(orderDetail.user.shipping.method)}
               />
             </div>
           </div>
@@ -361,7 +348,7 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
                     readOnly
                     className="form-control-plaintext"
                     id="paymentMethod"
-                    value={orderDetail.user.payment}
+                    value={getPaymentMethodText(orderDetail.user.payment.method)}
                   />
                 </div>
               </div>
@@ -410,42 +397,26 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
               </div>
             </div>
           </div>
-          {orderDetail.user.payment === '信用卡' &&
-            orderDetail.user?.cardLastFourNumber &&
-            orderDetail.user?.cardExp && (
-              <>
-                <div className="row mb-1">
-                  <div className="col-6">
-                    <div className="row">
-                      <div className="col-4">
-                        <p className="py-2">信用卡卡號</p>
-                      </div>
-                      <div className="col-8 d-flex">
-                        {orderDetail.user?.cardBrand && orderDetail.user.cardBrand !== 'Unknown' && (
-                          <span className="align-self-center fs-xs fw-bold text-primary-700 bg-primary-100 px-2 py-1">
-                            {orderDetail.user.cardBrand}
-                          </span>
-                        )}
-                        <p className="fw-normal py-2 ms-2">
-                          <span className="align-middle me-1">****</span>
-                          {orderDetail.user.cardLastFourNumber}
-                        </p>
-                      </div>
-                    </div>
+          {orderDetail.user.payment.method === PAYMENT_METHODS.CREDIT_CARD && (
+            <div className="row mb-1">
+              <div className="col-6">
+                <div className="row">
+                  <div className="col-4">
+                    <p className="py-2">信用卡卡號</p>
                   </div>
-                  <div className="col-6">
-                    <div className="row">
-                      <div className="col-4">
-                        <p className="py-2">卡片有效期限</p>
-                      </div>
-                      <div className="col-8">
-                        <p className="fw-normal py-2">{orderDetail.user.cardExp}</p>
-                      </div>
-                    </div>
+                  <div className="col-8 d-flex">
+                    <span className="align-self-center fs-xs fw-bold text-primary-700 bg-primary-100 px-2 py-1">
+                      {orderDetail.user.payment.details.brand}
+                    </span>
+                    <p className="fw-normal py-2 ms-2">
+                      <span className="align-middle me-1">****</span>
+                      {orderDetail.user.payment.details.last4}
+                    </p>
                   </div>
                 </div>
-              </>
-            )}
+              </div>
+            </div>
+          )}
         </section>
         <section className="mb-10">
           <h2 className="fs-6 border-bottom pb-2 mb-3">發票類型</h2>
@@ -461,27 +432,73 @@ function OrderDetailOffcanvas({ orderDetail, orderDetailShow, setOrderDetailShow
                     readOnly
                     className="form-control-plaintext"
                     id="invoiceMethod"
-                    value={orderDetail.user.invoice}
+                    value={getReceiptTypeText(orderDetail.user.receipt.type)}
                   />
                 </div>
               </div>
             </div>
-            {['雲端載具', '統一編號'].includes(orderDetail.user.invoice) && (
-              <div className="col-6">
+          </div>
+          <div className="row mb-2">
+            {orderDetail.user.receipt.type === RECEIPT_OPTIONS.INDIVIDUAL && (
+              <>
+                <div className="col-6">
+                  <div className="row">
+                    <label htmlFor="carrier-type" className="col-4 col-form-label">
+                      載具類型
+                    </label>
+                    <div className="col-8">
+                      <input
+                        type="text"
+                        readOnly
+                        className="form-control-plaintext"
+                        id="carrier-type"
+                        value={getCarrierOptionText(orderDetail.user.receipt.details.carrier)}
+                      />
+                    </div>
+                  </div>
+                </div>
+                {orderDetail.user.receipt.details.carrier === CARRIER_OPTIONS.MOBILE && (
+                  <div className="col-6">
+                    <div className="row">
+                      <label htmlFor="mobileBarcodeOrUbn" className="col-4 col-form-label">
+                        手機條碼
+                      </label>
+                      <div className="col-8">
+                        <input
+                          type="text"
+                          readOnly
+                          className="form-control-plaintext"
+                          id="mobileBarcodeOrUbn"
+                          value={orderDetail.user.receipt.details.mobileBarcode}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+            {orderDetail.user.receipt.type === RECEIPT_OPTIONS.COMPANY && (
+              <div className="col-12">
                 <div className="row">
-                  <label htmlFor="mobileBarcodeOrUbn" className="col-4 col-form-label">
-                    {orderDetail.user.invoice === '雲端載具' ? '手機條碼' : '統一編號'}
-                  </label>
-                  <div className="col-8">
-                    <input
-                      type="text"
-                      readOnly
-                      className="form-control-plaintext"
-                      id="mobileBarcodeOrUbn"
-                      value={
-                        orderDetail.user.invoice === '雲端載具' ? orderDetail.user.mobileBarcode : orderDetail.user.ubn
-                      }
-                    />
+                  <div className="col-6">
+                    <div className="row row-cols-3">
+                      <div className="col">
+                        <p className="col-form-label">公司名稱</p>
+                      </div>
+                      <div className="col-8">
+                        <p className="form-control-plaintext">{orderDetail.user.receipt.details.companyName}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-6">
+                    <div className="row row-cols-3">
+                      <div className="col">
+                        <p className="col-form-label">統一編號</p>
+                      </div>
+                      <div className="col-8">
+                        <p className="form-control-plaintext">{orderDetail.user.receipt.details.ubn}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
