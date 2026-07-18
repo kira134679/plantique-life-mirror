@@ -242,8 +242,8 @@ function Orders() {
                 orders.map(order => (
                   <tr key={order.id} className="fs-sm">
                     <td>{order.id}</td>
-                    <td>{order.user.purchaserName}</td>
-                    <td>{order.user.purchaserEmail}</td>
+                    <td>{order.user.name}</td>
+                    <td>{order.user.email}</td>
                     <td className="text-end">{`NT$${order.total.toLocaleString()}`}</td>
                     <td className="text-center">
                       {
