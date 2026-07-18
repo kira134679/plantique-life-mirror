@@ -1,3 +1,4 @@
+import { SHIPPING_OPTIONS, shippingOptions } from '@/const/guestConst';
 import clsx from 'clsx';
 import { Form } from 'react-bootstrap';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -9,6 +10,7 @@ export default function Test() {
     formState: { errors },
     register,
   } = useFormContext();
+  const homeDeliveryOption = shippingOptions.find(opt => opt.value === SHIPPING_OPTIONS.HOME_DELIVERY);
 
   return (
     <fieldset className="border border-2 p-4 p-lg-6">
@@ -83,7 +85,13 @@ export default function Test() {
 
       <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">運送方式</h6>
 
-      <Form.Check type="radio" {...register('shipping.method')} label="宅配" value="宅配" id="test-shipping-method" />
+      <Form.Check
+        type="radio"
+        {...register('shipping.method')}
+        label={homeDeliveryOption.label}
+        value={homeDeliveryOption.value}
+        id="test-shipping-method"
+      />
     </fieldset>
   );
 }
