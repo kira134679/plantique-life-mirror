@@ -44,25 +44,22 @@ export default function Test() {
         <Controller
           name="recipient.phone"
           control={control}
-          render={({ field: { onChange, value, ref } }) => (
-            <IMaskInput
-              mask="0000-000-000"
-              value={value}
-              inputRef={ref}
-              overwrite={true}
-              onAccept={value => onChange(value)}
-              id="test-recipient-phone"
-              placeholder="ex: 0912-123-123"
-              className={clsx(
-                'form-control fs-sm fs-lg-8 checkout-form-control',
-                errors.recipient?.phone && 'is-invalid',
-                // !errors.recipient?.phone && dirtyFields.recipient?.phone && 'is-valid',
-              )}
-            />
+          render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+            <>
+              <IMaskInput
+                mask="0000-000-000"
+                value={value}
+                inputRef={ref}
+                overwrite={true}
+                onAccept={value => onChange(value)}
+                id="test-recipient-phone"
+                placeholder="ex: 0912-123-123"
+                className={clsx('form-control fs-sm fs-lg-8 checkout-form-control', error && 'is-invalid')}
+              />
+              <FieldError error={error} />
+            </>
           )}
-          isInvalid={errors.recipient?.phone}
         />
-        <FieldError error={errors.recipient?.phone} />
       </Form.Group>
 
       <Form.Group controlId="test-recipient-address">

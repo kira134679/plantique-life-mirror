@@ -31,25 +31,22 @@ export default function TestPay() {
               <Controller
                 name="payment.details.cardNumber"
                 control={control}
-                render={({ field: { onChange, value, ref } }) => (
-                  <IMaskInput
-                    mask="0000-0000-0000-0000"
-                    value={value}
-                    inputRef={ref}
-                    overwrite={true}
-                    onAccept={value => onChange(value)}
-                    id="test-card-number"
-                    placeholder="****-****-****-****"
-                    className={clsx(
-                      'form-control fs-sm fs-lg-8',
-                      errors.payment?.details?.cardNumber && 'is-invalid',
-                      // !errors.cardNumber && dirtyFields.cardNumber && 'is-valid',
-                    )}
-                  />
+                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                  <>
+                    <IMaskInput
+                      mask="0000-0000-0000-0000"
+                      value={value}
+                      inputRef={ref}
+                      overwrite={true}
+                      onAccept={value => onChange(value)}
+                      id="test-card-number"
+                      placeholder="****-****-****-****"
+                      className={clsx('form-control fs-sm fs-lg-8', error && 'is-invalid')}
+                    />
+                    <FieldError error={error} />
+                  </>
                 )}
-                isInvalid={errors.payment?.details?.cardNumber}
               />
-              <FieldError error={errors.payment?.details?.cardNumber} />
             </Form.Group>
 
             <Form.Group controlId="test-card-exp" className="col-6">
@@ -57,29 +54,26 @@ export default function TestPay() {
               <Controller
                 name="payment.details.expirationDate"
                 control={control}
-                render={({ field: { onChange, value, ref } }) => (
-                  <IMaskInput
-                    mask="MM/YY"
-                    value={value}
-                    inputRef={ref}
-                    overwrite={true}
-                    onAccept={value => onChange(value)}
-                    id="test-card-exp"
-                    placeholder="MM/YY"
-                    className={clsx(
-                      'form-control cart-card-exp fs-sm fs-lg-8',
-                      errors.payment?.details?.expirationDate && 'is-invalid',
-                      // !errors.cardExp && dirtyFields.cardExp && 'is-valid',
-                    )}
-                    blocks={{
-                      MM: { mask: IMask.MaskedRange, from: 1, to: 12 },
-                      YY: { mask: IMask.MaskedRange, from: 25, to: 99 },
-                    }}
-                  />
+                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                  <>
+                    <IMaskInput
+                      mask="MM/YY"
+                      value={value}
+                      inputRef={ref}
+                      overwrite={true}
+                      onAccept={value => onChange(value)}
+                      id="test-card-exp"
+                      placeholder="MM/YY"
+                      className={clsx('form-control cart-card-exp fs-sm fs-lg-8', error && 'is-invalid')}
+                      blocks={{
+                        MM: { mask: IMask.MaskedRange, from: 1, to: 12 },
+                        YY: { mask: IMask.MaskedRange, from: 25, to: 99 },
+                      }}
+                    />
+                    <FieldError error={error} />
+                  </>
                 )}
-                isInvalid={errors.payment?.details?.expirationDate}
               />
-              <FieldError error={errors.payment?.details?.expirationDate} />
             </Form.Group>
 
             <Form.Group controlId="test-card-security-code" className="col-6">
@@ -88,44 +82,38 @@ export default function TestPay() {
               <Controller
                 name="payment.details.securityCode"
                 control={control}
-                render={({ field: { onChange, value, ref } }) => (
-                  <div className="position-relative">
-                    <IMaskInput
-                      mask="000"
-                      value={value}
-                      inputRef={ref}
-                      overwrite={true}
-                      onAccept={value => onChange(value)}
-                      id="test-card-security-code"
-                      placeholder="CVC"
-                      type={isSecurityCodeVisible ? 'text' : 'password'} // TODO: type強制為text?
-                      className={clsx(
-                        'form-control fs-sm fs-lg-8',
-                        errors.payment?.details?.securityCode && 'is-invalid',
-                        // !errors.payment?.details?.securityCode && dirtyFields.payment?.details?.securityCode && 'is-valid',
-                        // !errors.payment?.details?.securityCode && !dirtyFields.payment?.details?.securityCode && 'unvalidated',
-                      )}
-                    />
-                    <Button
-                      type="button"
-                      className={clsx(
-                        'cart-custom-icon-btn',
-                        'position-absolute top-50 translate-middle-y p-0 border-0',
-                        !errors.payment?.details?.securityCode &&
-                          !dirtyFields.payment?.details?.securityCode &&
-                          'unvalidated',
-                      )}
-                      onClick={() => setIsSecurityCodeVisible(prev => !prev)}
-                    >
-                      <span className="d-block material-symbols-rounded fs-6">
-                        {isSecurityCodeVisible ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </Button>
-                  </div>
+                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                  <>
+                    <div className="position-relative">
+                      <IMaskInput
+                        mask="000"
+                        value={value}
+                        inputRef={ref}
+                        overwrite={true}
+                        onAccept={value => onChange(value)}
+                        id="test-card-security-code"
+                        placeholder="CVC"
+                        type={isSecurityCodeVisible ? 'text' : 'password'} // TODO: type強制為text?
+                        className={clsx('form-control fs-sm fs-lg-8', error && 'is-invalid')}
+                      />
+                      <Button
+                        type="button"
+                        className={clsx(
+                          'cart-custom-icon-btn',
+                          'position-absolute top-50 translate-middle-y p-0 border-0',
+                          !error && !dirtyFields.payment?.details?.securityCode && 'unvalidated',
+                        )}
+                        onClick={() => setIsSecurityCodeVisible(prev => !prev)}
+                      >
+                        <span className="d-block material-symbols-rounded fs-6">
+                          {isSecurityCodeVisible ? 'visibility_off' : 'visibility'}
+                        </span>
+                      </Button>
+                    </div>
+                    <FieldError error={error} />
+                  </>
                 )}
-                isInvalid={errors.payment?.details?.securityCode}
               />
-              <FieldError error={errors.payment?.details?.securityCode} />
             </Form.Group>
 
             <Form.Group controlId="is-same-as-recipient" className="col-12">
@@ -150,25 +138,22 @@ export default function TestPay() {
                   <Controller
                     name="billing.phone"
                     control={control}
-                    render={({ field: { onChange, value, ref } }) => (
-                      <IMaskInput
-                        mask="0000-000-000"
-                        value={value}
-                        inputRef={ref}
-                        overwrite={true}
-                        onAccept={value => onChange(value)}
-                        id="test-billing-phone"
-                        placeholder="0912-123-123"
-                        className={clsx(
-                          'form-control fs-sm fs-lg-8 checkout-form-control',
-                          errors.billing?.phone && 'is-invalid',
-                          // !errors.billing?.phone && dirtyFields.billing?.phone && 'is-valid',
-                        )}
-                      />
+                    render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                      <>
+                        <IMaskInput
+                          mask="0000-000-000"
+                          value={value}
+                          inputRef={ref}
+                          overwrite={true}
+                          onAccept={value => onChange(value)}
+                          id="test-billing-phone"
+                          placeholder="0912-123-123"
+                          className={clsx('form-control fs-sm fs-lg-8 checkout-form-control', error && 'is-invalid')}
+                        />
+                        <FieldError error={error} />
+                      </>
                     )}
-                    isInvalid={errors.billing?.phone}
                   />
-                  <FieldError error={errors.billing?.phone} />
                 </Form.Group>
 
                 <Form.Group controlId="test-billing-address" className="col-12">
