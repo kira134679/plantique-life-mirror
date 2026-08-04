@@ -67,13 +67,9 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
     defaultValues: defaultCheckoutFormValues,
   });
 
-  const {
-    handleSubmit,
-    formState: { errors },
-    setFocus,
-  } = methods;
+  const { handleSubmit, setFocus } = methods;
 
-  const onError = () => {
+  const onError = errors => {
     const firstErrorField = errorFocusOrder.find(path => getByPath(errors, path));
 
     if (firstErrorField) {
