@@ -1,4 +1,5 @@
 import Button from '@/components/Button';
+import FieldError from '@/components/form/FieldError';
 import RadioAccordion from '@/components/form/RadioAccordion';
 import { PAYMENT_METHODS, paymentOptions } from '@/const/guestConst';
 import clsx from 'clsx';
@@ -48,11 +49,7 @@ export default function TestPay() {
                 )}
                 isInvalid={errors.payment?.details?.cardNumber}
               />
-              {errors.payment?.details?.cardNumber?.message && (
-                <Form.Control.Feedback type="invalid">
-                  {errors.payment?.details?.cardNumber?.message}
-                </Form.Control.Feedback>
-              )}
+              <FieldError error={errors.payment?.details?.cardNumber} />
             </Form.Group>
 
             <Form.Group controlId="test-card-exp" className="col-6">
@@ -82,11 +79,7 @@ export default function TestPay() {
                 )}
                 isInvalid={errors.payment?.details?.expirationDate}
               />
-              {errors.payment?.details?.expirationDate?.message && (
-                <Form.Control.Feedback type="invalid">
-                  {errors.payment?.details?.expirationDate?.message}
-                </Form.Control.Feedback>
-              )}
+              <FieldError error={errors.payment?.details?.expirationDate} />
             </Form.Group>
 
             <Form.Group controlId="test-card-security-code" className="col-6">
@@ -132,11 +125,7 @@ export default function TestPay() {
                 )}
                 isInvalid={errors.payment?.details?.securityCode}
               />
-              {errors.payment?.details?.securityCode?.message && (
-                <Form.Control.Feedback type="invalid">
-                  {errors.payment?.details?.securityCode?.message}
-                </Form.Control.Feedback>
-              )}
+              <FieldError error={errors.payment?.details?.securityCode} />
             </Form.Group>
 
             <Form.Group controlId="is-same-as-recipient" className="col-12">
@@ -153,9 +142,7 @@ export default function TestPay() {
                     {...register('billing.name')}
                     isInvalid={errors.billing?.name}
                   />
-                  {errors.billing?.name?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.billing?.name?.message}</Form.Control.Feedback>
-                  )}
+                  <FieldError error={errors.billing?.name} />
                 </Form.Group>
 
                 <Form.Group controlId="test-billing-phone" className="col-6">
@@ -181,9 +168,7 @@ export default function TestPay() {
                     )}
                     isInvalid={errors.billing?.phone}
                   />
-                  {errors.billing?.phone?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.billing?.phone?.message}</Form.Control.Feedback>
-                  )}
+                  <FieldError error={errors.billing?.phone} />
                 </Form.Group>
 
                 <Form.Group controlId="test-billing-address" className="col-12">
@@ -194,9 +179,7 @@ export default function TestPay() {
                     {...register('billing.address')}
                     isInvalid={errors.billing?.address}
                   />
-                  {errors.billing?.address?.message && (
-                    <Form.Control.Feedback type="invalid">{errors.billing?.address?.message}</Form.Control.Feedback>
-                  )}
+                  <FieldError error={errors.billing?.address} />
                 </Form.Group>
               </>
             )}
