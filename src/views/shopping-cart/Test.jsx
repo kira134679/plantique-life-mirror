@@ -1,3 +1,4 @@
+import FieldError from '@/components/form/FieldError';
 import { SHIPPING_OPTIONS, shippingOptions } from '@/const/guestConst';
 import clsx from 'clsx';
 import { Form } from 'react-bootstrap';
@@ -24,9 +25,7 @@ export default function Test() {
           {...register('orderContact.email')}
           isInvalid={errors.orderContact?.email}
         />
-        {errors.orderContact?.email?.message && (
-          <Form.Control.Feedback type="invalid">{errors.orderContact?.email?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.orderContact?.email} />
       </Form.Group>
 
       <Form.Group controlId="test-recipient-name">
@@ -37,9 +36,7 @@ export default function Test() {
           {...register('recipient.name')}
           isInvalid={errors.recipient?.name}
         />
-        {errors.recipient?.name?.message && (
-          <Form.Control.Feedback type="invalid">{errors.recipient?.name?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.recipient?.name} />
       </Form.Group>
 
       <Form.Group controlId="test-recipient-phone">
@@ -65,9 +62,7 @@ export default function Test() {
           )}
           isInvalid={errors.recipient?.phone}
         />
-        {errors.recipient?.phone?.message && (
-          <Form.Control.Feedback type="invalid">{errors.recipient?.phone?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.recipient?.phone} />
       </Form.Group>
 
       <Form.Group controlId="test-recipient-address">
@@ -78,9 +73,7 @@ export default function Test() {
           {...register('recipient.address')}
           isInvalid={errors.recipient?.address}
         />
-        {errors.recipient?.address?.message && (
-          <Form.Control.Feedback type="invalid">{errors.recipient?.address?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.recipient?.address} />
       </Form.Group>
 
       <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">運送方式</h6>

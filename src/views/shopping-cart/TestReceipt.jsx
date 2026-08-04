@@ -1,3 +1,4 @@
+import FieldError from '@/components/form/FieldError';
 import { CARRIER_OPTIONS, RECEIPT_OPTIONS, receiptOptions } from '@/const/guestConst';
 import { Form } from 'react-bootstrap';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -24,9 +25,7 @@ export default function TestReceipt() {
           ))}
         </Form.Select>
 
-        {errors.receipt?.type?.message && (
-          <Form.Control.Feedback type="invalid">{errors.receipt?.type?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.receipt?.type} />
       </Form.Group>
 
       {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && <IndividualReceipt />}
@@ -68,11 +67,7 @@ function IndividualReceipt() {
             isInvalid={errors.receipt?.details?.mobileBarcode}
           />
 
-          {errors.receipt?.details?.mobileBarcode?.message && (
-            <Form.Control.Feedback type="invalid">
-              {errors.receipt?.details?.mobileBarcode?.message}
-            </Form.Control.Feedback>
-          )}
+          <FieldError error={errors.receipt?.details?.mobileBarcode} />
         </Form.Group>
       )}
     </>
@@ -92,9 +87,7 @@ function CompanyReceipt() {
 
         <Form.Control type="text" {...register('receipt.details.ubn')} isInvalid={errors.receipt?.details?.ubn} />
 
-        {errors.receipt?.details?.ubn?.message && (
-          <Form.Control.Feedback type="invalid">{errors.receipt?.details?.ubn?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.receipt?.details?.ubn} />
       </Form.Group>
 
       <Form.Group controlId="test-company-name">
@@ -106,9 +99,7 @@ function CompanyReceipt() {
           isInvalid={errors.receipt?.details?.companyName}
         />
 
-        {errors.receipt?.details?.companyName?.message && (
-          <Form.Control.Feedback type="invalid">{errors.receipt?.details?.companyName?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.receipt?.details?.companyName} />
       </Form.Group>
     </>
   );

@@ -1,3 +1,4 @@
+import FieldError from '@/components/form/FieldError';
 import { ORDER_MESSAGE_MAX_LENGTH } from '@/const/guestConst';
 import { Form } from 'react-bootstrap';
 import { useFormContext } from 'react-hook-form';
@@ -22,9 +23,7 @@ export default function OrderMessageSection() {
           placeholder={`有特別需求嗎？請告訴我們！（選填，最多 ${ORDER_MESSAGE_MAX_LENGTH} 字）`}
           isInvalid={errors.message?.message}
         />
-        {errors.message?.message && (
-          <Form.Control.Feedback type="invalid">{errors.message?.message}</Form.Control.Feedback>
-        )}
+        <FieldError error={errors.message} />
       </Form.Group>
     </fieldset>
   );
