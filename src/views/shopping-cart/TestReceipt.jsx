@@ -44,7 +44,7 @@ function IndividualReceipt() {
   return (
     <>
       <fieldset>
-        <legend className="fs-lg-7 text-neutral-700">載具類型</legend>
+        <legend className="fs-8 fs-lg-7 text-neutral-700">載具類型</legend>
         <Form.Check
           type="radio"
           {...register('receipt.details.carrier')}
