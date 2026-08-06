@@ -74,7 +74,7 @@ export default function Test() {
       </Form.Group>
 
       <fieldset>
-        <legend className="fs-lg-7 text-neutral-700">運送方式</legend>
+        <legend className="fs-8 fs-lg-7 text-neutral-700">運送方式</legend>
         <Form.Check
           type="radio"
           {...register('shipping.method')}
