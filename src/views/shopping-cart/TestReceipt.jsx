@@ -43,20 +43,23 @@ function IndividualReceipt() {
 
   return (
     <>
-      <Form.Check
-        type="radio"
-        {...register('receipt.details.carrier')}
-        label="無載具"
-        value="none"
-        id="test-carrier-none"
-      />
-      <Form.Check
-        type="radio"
-        {...register('receipt.details.carrier')}
-        label="手機載具條碼"
-        value="mobile"
-        id="test-carrier-mobile"
-      />
+      <fieldset>
+        <legend className="fs-lg-7 text-neutral-700">載具類型</legend>
+        <Form.Check
+          type="radio"
+          {...register('receipt.details.carrier')}
+          label="無載具"
+          value="none"
+          id="test-carrier-none"
+        />
+        <Form.Check
+          type="radio"
+          {...register('receipt.details.carrier')}
+          label="手機載具條碼"
+          value="mobile"
+          id="test-carrier-mobile"
+        />
+      </fieldset>
 
       {carrierType === CARRIER_OPTIONS.MOBILE && (
         <Form.Group controlId="test-mobile-barcode">

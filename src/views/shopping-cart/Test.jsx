@@ -73,15 +73,16 @@ export default function Test() {
         <FieldError error={errors.recipient?.address} />
       </Form.Group>
 
-      <h6 className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">運送方式</h6>
-
-      <Form.Check
-        type="radio"
-        {...register('shipping.method')}
-        label={homeDeliveryOption.label}
-        value={homeDeliveryOption.value}
-        id="test-shipping-method"
-      />
+      <fieldset>
+        <legend className="fs-lg-7 text-neutral-700">運送方式</legend>
+        <Form.Check
+          type="radio"
+          {...register('shipping.method')}
+          label={homeDeliveryOption.label}
+          value={homeDeliveryOption.value}
+          id="test-shipping-method"
+        />
+      </fieldset>
     </fieldset>
   );
 }
