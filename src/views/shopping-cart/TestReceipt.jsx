@@ -14,10 +14,10 @@ export default function TestReceipt() {
     <fieldset className="border border-2 p-4 p-lg-6">
       <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">發票資訊</legend>
 
-      <Form.Group controlId="test-receipt-type">
+      <Form.Group controlId="receipt-type">
         <Form.Label className="fs-lg-7 text-neutral-700">發票類型</Form.Label>
 
-        <Form.Select {...register('receipt.type')} id="test-receipt-type" isInvalid={errors.receipt?.type}>
+        <Form.Select {...register('receipt.type')} id="receipt-type" isInvalid={errors.receipt?.type}>
           {receiptOptions.map(opt => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
@@ -50,19 +50,19 @@ function IndividualReceipt() {
           {...register('receipt.details.carrier')}
           label="無載具"
           value="none"
-          id="test-carrier-none"
+          id="receipt-carrier-none"
         />
         <Form.Check
           type="radio"
           {...register('receipt.details.carrier')}
           label="手機載具條碼"
           value="mobile"
-          id="test-carrier-mobile"
+          id="receipt-carrier-mobile"
         />
       </fieldset>
 
       {carrierType === CARRIER_OPTIONS.MOBILE && (
-        <Form.Group controlId="test-mobile-barcode">
+        <Form.Group controlId="receipt-mobile-barcode">
           <Form.Label className="fs-lg-7 text-neutral-700">手機條碼</Form.Label>
           <Form.Control
             type="text"
@@ -85,7 +85,7 @@ function CompanyReceipt() {
 
   return (
     <>
-      <Form.Group controlId="test-ubn">
+      <Form.Group controlId="receipt-ubn">
         <Form.Label className="fs-lg-7 text-neutral-700">統一編號</Form.Label>
 
         <Form.Control type="text" {...register('receipt.details.ubn')} isInvalid={errors.receipt?.details?.ubn} />
@@ -93,7 +93,7 @@ function CompanyReceipt() {
         <FieldError error={errors.receipt?.details?.ubn} />
       </Form.Group>
 
-      <Form.Group controlId="test-company-name">
+      <Form.Group controlId="receipt-company-name">
         <Form.Label className="fs-lg-7 text-neutral-700">公司名稱</Form.Label>
 
         <Form.Control

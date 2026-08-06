@@ -17,7 +17,7 @@ export default function Test() {
     <fieldset className="border border-2 p-4 p-lg-6">
       <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">運送資訊</legend>
 
-      <Form.Group controlId="test-email">
+      <Form.Group controlId="order-contact-email">
         <Form.Label className="fs-lg-7 text-neutral-700">Email</Form.Label>
         <Form.Control
           type="email"
@@ -28,7 +28,7 @@ export default function Test() {
         <FieldError error={errors.orderContact?.email} />
       </Form.Group>
 
-      <Form.Group controlId="test-recipient-name">
+      <Form.Group controlId="recipient-name">
         <Form.Label className="fs-lg-7 text-neutral-700">收件人姓名</Form.Label>
         <Form.Control
           type="text"
@@ -39,7 +39,7 @@ export default function Test() {
         <FieldError error={errors.recipient?.name} />
       </Form.Group>
 
-      <Form.Group controlId="test-recipient-phone">
+      <Form.Group controlId="recipient-phone">
         <Form.Label className="fs-lg-7 text-neutral-700">收件人電話</Form.Label>
         <Controller
           name="recipient.phone"
@@ -52,7 +52,7 @@ export default function Test() {
                 inputRef={ref}
                 overwrite={true}
                 onAccept={value => onChange(value)}
-                id="test-recipient-phone"
+                id="recipient-phone"
                 placeholder="ex: 0912-123-123"
                 className={clsx('form-control fs-sm fs-lg-8 checkout-form-control', error && 'is-invalid')}
               />
@@ -62,7 +62,7 @@ export default function Test() {
         />
       </Form.Group>
 
-      <Form.Group controlId="test-recipient-address">
+      <Form.Group controlId="recipient-address">
         <Form.Label className="fs-lg-7 text-neutral-700">收件人地址</Form.Label>
         <Form.Control
           type="text"
@@ -80,7 +80,7 @@ export default function Test() {
           {...register('shipping.method')}
           label={homeDeliveryOption.label}
           value={homeDeliveryOption.value}
-          id="test-shipping-method"
+          id="shipping-method-home-delivery"
         />
       </fieldset>
     </fieldset>

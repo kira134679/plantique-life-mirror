@@ -26,7 +26,7 @@ export default function TestPay() {
       <RadioAccordion name="payment.method">
         <RadioAccordion.Item label={creditCardOption.label} value={creditCardOption.value}>
           <div className="row row-cols-4 gy-3 gy-lg-4">
-            <Form.Group controlId="test-card-number" className="col-9">
+            <Form.Group controlId="payment-card-number" className="col-9">
               <Form.Label className="fs-lg-7 text-neutral-700">信用卡卡號</Form.Label>
               <Controller
                 name="payment.details.cardNumber"
@@ -39,7 +39,7 @@ export default function TestPay() {
                       inputRef={ref}
                       overwrite={true}
                       onAccept={value => onChange(value)}
-                      id="test-card-number"
+                      id="payment-card-number"
                       placeholder="****-****-****-****"
                       className={clsx('form-control fs-sm fs-lg-8', error && 'is-invalid')}
                     />
@@ -49,7 +49,7 @@ export default function TestPay() {
               />
             </Form.Group>
 
-            <Form.Group controlId="test-card-exp" className="col-6">
+            <Form.Group controlId="payment-expiration-date" className="col-6">
               <Form.Label className="fs-lg-7 text-neutral-700">卡片有效期限</Form.Label>
               <Controller
                 name="payment.details.expirationDate"
@@ -62,7 +62,7 @@ export default function TestPay() {
                       inputRef={ref}
                       overwrite={true}
                       onAccept={value => onChange(value)}
-                      id="test-card-exp"
+                      id="payment-expiration-date"
                       placeholder="MM/YY"
                       className={clsx('form-control cart-card-exp fs-sm fs-lg-8', error && 'is-invalid')}
                       blocks={{
@@ -76,7 +76,7 @@ export default function TestPay() {
               />
             </Form.Group>
 
-            <Form.Group controlId="test-card-security-code" className="col-6">
+            <Form.Group controlId="payment-security-code" className="col-6">
               <Form.Label className="fs-lg-7 text-neutral-700">安全碼</Form.Label>
 
               <Controller
@@ -91,7 +91,7 @@ export default function TestPay() {
                         inputRef={ref}
                         overwrite={true}
                         onAccept={value => onChange(value)}
-                        id="test-card-security-code"
+                        id="payment-security-code"
                         placeholder="CVC"
                         type={isSecurityCodeVisible ? 'text' : 'password'} // TODO: type強制為text?
                         className={clsx('form-control fs-sm fs-lg-8', error && 'is-invalid')}
@@ -122,7 +122,7 @@ export default function TestPay() {
 
             {!isSameAsRecipient && (
               <>
-                <Form.Group controlId="test-billing-name" className="col-6">
+                <Form.Group controlId="billing-name" className="col-6">
                   <Form.Label className="fs-lg-7 text-neutral-700">持卡人姓名</Form.Label>
                   <Form.Control
                     type="text"
@@ -133,7 +133,7 @@ export default function TestPay() {
                   <FieldError error={errors.billing?.name} />
                 </Form.Group>
 
-                <Form.Group controlId="test-billing-phone" className="col-6">
+                <Form.Group controlId="billing-phone" className="col-6">
                   <Form.Label className="fs-lg-7 text-neutral-700">持卡人電話</Form.Label>
                   <Controller
                     name="billing.phone"
@@ -146,7 +146,7 @@ export default function TestPay() {
                           inputRef={ref}
                           overwrite={true}
                           onAccept={value => onChange(value)}
-                          id="test-billing-phone"
+                          id="billing-phone"
                           placeholder="0912-123-123"
                           className={clsx('form-control fs-sm fs-lg-8 checkout-form-control', error && 'is-invalid')}
                         />
@@ -156,7 +156,7 @@ export default function TestPay() {
                   />
                 </Form.Group>
 
-                <Form.Group controlId="test-billing-address" className="col-12">
+                <Form.Group controlId="billing-address" className="col-12">
                   <Form.Label className="fs-lg-7 text-neutral-700">帳單地址</Form.Label>
                   <Form.Control
                     type="text"
