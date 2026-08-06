@@ -14,22 +14,24 @@ export default function TestReceipt() {
     <fieldset className="border border-2 p-4 p-lg-6">
       <legend className="h6 fs-lg-5 text-primary-700 mb-4 mb-lg-8">發票資訊</legend>
 
-      <Form.Group controlId="receipt-type">
-        <Form.Label className="fs-lg-7 text-neutral-700">發票類型</Form.Label>
+      <div className="vstack gap-3 gap-lg-4">
+        <Form.Group controlId="receipt-type">
+          <Form.Label className="fs-lg-7 text-neutral-700">發票類型</Form.Label>
 
-        <Form.Select {...register('receipt.type')} id="receipt-type" isInvalid={errors.receipt?.type}>
-          {receiptOptions.map(opt => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </Form.Select>
+          <Form.Select {...register('receipt.type')} id="receipt-type" isInvalid={errors.receipt?.type}>
+            {receiptOptions.map(opt => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </Form.Select>
 
-        <FieldError error={errors.receipt?.type} />
-      </Form.Group>
+          <FieldError error={errors.receipt?.type} />
+        </Form.Group>
 
-      {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && <IndividualReceipt />}
-      {receiptType === RECEIPT_OPTIONS.COMPANY && <CompanyReceipt />}
+        {receiptType === RECEIPT_OPTIONS.INDIVIDUAL && <IndividualReceipt />}
+        {receiptType === RECEIPT_OPTIONS.COMPANY && <CompanyReceipt />}
+      </div>
     </fieldset>
   );
 }
