@@ -45,13 +45,14 @@ export default function Test() {
           <Controller
             name="recipient.phone"
             control={control}
-            render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+            render={({ field: { onBlur, onChange, value, ref }, fieldState: { error } }) => (
               <>
                 <IMaskInput
                   mask="0000-000-000"
                   value={value}
                   inputRef={ref}
                   overwrite={true}
+                  onBlur={onBlur}
                   onAccept={value => onChange(value)}
                   id="recipient-phone"
                   placeholder="ex: 0912-123-123"
