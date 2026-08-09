@@ -163,7 +163,7 @@ function ShoppingCart() {
               handleSwitchStep={handleSwitchStep}
             />
           </Tab.Pane>
-          <Tab.Pane eventKey={stepInfo[1].step.name}>
+          <Tab.Pane eventKey={stepInfo[1].step.name} mountOnEnter unmountOnExit>
             <CheckoutForm handleSwitchStep={handleSwitchStep} setOrderId={setOrderId} />
           </Tab.Pane>
           <Tab.Pane eventKey={stepInfo[2].step.name}>
