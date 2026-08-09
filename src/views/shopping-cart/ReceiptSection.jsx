@@ -3,7 +3,7 @@ import { CARRIER_OPTIONS, RECEIPT_OPTIONS, receiptOptions } from '@/const/guestC
 import { Form } from 'react-bootstrap';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-export default function TestReceipt() {
+export default function ReceiptSection() {
   const {
     formState: { errors },
     register,

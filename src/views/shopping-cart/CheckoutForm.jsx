@@ -15,9 +15,9 @@ import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import CartDetail from './CartDetail';
 import OrderMessageSection from './OrderMessageSection';
-import Test from './Test';
-import TestPay from './TestPay';
-import TestReceipt from './TestReceipt';
+import PaymentSection from './PaymentSection';
+import ReceiptSection from './ReceiptSection';
+import ShippingSection from './ShippingSection';
 
 const defaultCheckoutFormValues = {
   orderContact: {
@@ -108,9 +108,9 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
       <form onSubmit={handleSubmit(onSubmit, onError)} noValidate>
         <div className="row flex-column-reverse flex-lg-row">
           <div className="col-lg-8 d-flex flex-column row-gap-6 row-gap-lg-10">
-            <Test />
-            <TestPay />
-            <TestReceipt />
+            <ShippingSection />
+            <PaymentSection />
+            <ReceiptSection />
             <OrderMessageSection />
           </div>
           <CartDetail deliveryFee={HOME_DELIVERY_FEE} onBack={handleBackToCart} />
