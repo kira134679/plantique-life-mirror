@@ -31,13 +31,14 @@ export default function TestPay() {
               <Controller
                 name="payment.details.cardNumber"
                 control={control}
-                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                render={({ field: { onBlur, onChange, value, ref }, fieldState: { error } }) => (
                   <>
                     <IMaskInput
                       mask="0000-0000-0000-0000"
                       value={value}
                       inputRef={ref}
                       overwrite={true}
+                      onBlur={onBlur}
                       onAccept={value => onChange(value)}
                       id="payment-card-number"
                       placeholder="****-****-****-****"
@@ -54,13 +55,14 @@ export default function TestPay() {
               <Controller
                 name="payment.details.expirationDate"
                 control={control}
-                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                render={({ field: { onBlur, onChange, value, ref }, fieldState: { error } }) => (
                   <>
                     <IMaskInput
                       mask="MM/YY"
                       value={value}
                       inputRef={ref}
                       overwrite={true}
+                      onBlur={onBlur}
                       onAccept={value => onChange(value)}
                       id="payment-expiration-date"
                       placeholder="MM/YY"
@@ -82,7 +84,7 @@ export default function TestPay() {
               <Controller
                 name="payment.details.securityCode"
                 control={control}
-                render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                render={({ field: { onBlur, onChange, value, ref }, fieldState: { error } }) => (
                   <>
                     <div className="position-relative">
                       <IMaskInput
@@ -90,6 +92,7 @@ export default function TestPay() {
                         value={value}
                         inputRef={ref}
                         overwrite={true}
+                        onBlur={onBlur}
                         onAccept={value => onChange(value)}
                         id="payment-security-code"
                         placeholder="CVC"
@@ -138,13 +141,14 @@ export default function TestPay() {
                   <Controller
                     name="billing.phone"
                     control={control}
-                    render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
+                    render={({ field: { onBlur, onChange, value, ref }, fieldState: { error } }) => (
                       <>
                         <IMaskInput
                           mask="0000-000-000"
                           value={value}
                           inputRef={ref}
                           overwrite={true}
+                          onBlur={onBlur}
                           onAccept={value => onChange(value)}
                           id="billing-phone"
                           placeholder="0912-123-123"

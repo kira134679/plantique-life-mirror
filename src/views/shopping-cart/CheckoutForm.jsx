@@ -62,7 +62,7 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
   const dispatch = useDispatch();
   const methods = useForm({
     resolver: (values, context, options) => schemaBuilder(values, context, options),
-    mode: 'onChange',
+    mode: 'onTouched',
     shouldFocusError: false,
     defaultValues: defaultCheckoutFormValues,
   });
@@ -101,17 +101,6 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
 
   const handleBackToCart = async () => {
     await handleSwitchStep(0, false);
-    // 重設信用卡欄位（基於隱私考量，清除敏感資訊）
-    // keepError/keepDirty/keepTouched: false 只能清除「之前已存在」的狀態
-    // const resetOptions = { keepError: false, keepDirty: false, keepTouched: false };
-    // resetField('cardNumber', resetOptions);
-    // resetField('cardExp', resetOptions);
-    // resetField('cardCvc', resetOptions);
-    // 由於 mode: 'onChange'，resetField 改變值會觸發異步的 zodResolver 驗證
-    // 異步驗證完成後會產生「新的」錯誤，這些錯誤不受 resetOptions 控制
-    // 因此需要用 setTimeout 確保在異步驗證完成後，再用 reset() 清除所有狀態
-    // const currentValues = getValues();
-    // setTimeout(() => reset(currentValues, { keepValues: true }), 0);
   };
 
   return (
