@@ -5,7 +5,7 @@ import { Form } from 'react-bootstrap';
 import { Controller, useFormContext } from 'react-hook-form';
 import { IMaskInput } from 'react-imask';
 
-export default function Test() {
+export default function ShippingSection() {
   const {
     control,
     formState: { errors },

@@ -10,7 +10,7 @@ import { IMask, IMaskInput } from 'react-imask';
 
 const creditCardOption = paymentOptions.find(opt => opt.value === PAYMENT_METHODS.CREDIT_CARD);
 
-export default function TestPay() {
+export default function PaymentSection() {
   const {
     control,
     formState: { dirtyFields, errors },
