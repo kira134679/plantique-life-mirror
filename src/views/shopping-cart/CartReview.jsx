@@ -1,23 +1,12 @@
 import { guestCouponApi } from '@/api';
 import Button from '@/components/Button';
-import ProductCard from '@/components/ProductCard';
 import { deleteAndRefetchCarts, fetchCarts, selectHasItemLoading, updateAndRefetchCarts } from '@/slice/cartSlice';
 import clsx from 'clsx';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 
-function CartReview({ productImages, handleSwitchStep }) {
-  const {
-    productAddImg02,
-    productAddImg03,
-    productAddImg04,
-    productAddImg05,
-    productImg07,
-    productImg08,
-    productImg09,
-    productImg13,
-  } = productImages;
+function CartReview({ handleSwitchStep }) {
   const dispatch = useDispatch();
   const { carts, total, finalTotal, isLoading: cartLoading, loadingItems } = useSelector(state => state.cart);
 
@@ -295,125 +284,6 @@ function CartReview({ productImages, handleSwitchStep }) {
           </section>
         </div>
       </div>
-      {/* add cart section start */}
-      <section className="py-12 py-lg-15">
-        {/* 標題 */}
-        <div className="mb-8 mb-md-12">
-          <div className="d-flex align-items-center gap-6">
-            <span className="flex-grow-1 border-top border-1 border-primary-200"></span>
-            <p className="fs-lg fs-lg-7 text-neutral-400">加購商品</p>
-            <span className="flex-grow-1 border-top border-1 border-primary-200"></span>
-          </div>
-        </div>
-
-        {/* 產品卡片 */}
-        <div className="row gx-3 gx-lg-6 gy-6">
-          <div className="col-6 col-lg-3">
-            <ProductCard
-              id={3}
-              title={'天使環生長燈'}
-              imageUrl={productAddImg03}
-              alt={'多肉植物組合盆栽'}
-              tag={'加購價'}
-              originPrice={1000}
-              price={799}
-            />
-          </div>
-          <div className="col-6 col-lg-3">
-            <ProductCard
-              id={4}
-              title={'陶瓷盆器'}
-              imageUrl={productAddImg04}
-              alt={'多肉植物組合盆栽'}
-              tag={'加購價'}
-              originPrice={350}
-              price={300}
-            />
-          </div>
-          <div className="col-6 col-lg-3">
-            <ProductCard
-              id={5}
-              title={'園藝工具組'}
-              imageUrl={productAddImg05}
-              alt={'多肉植物組合盆栽'}
-              tag={'加購價'}
-              originPrice={650}
-              price={500}
-            />
-          </div>
-          <div className="col-6 col-lg-3">
-            <ProductCard
-              id={2}
-              title={'日本赤玉土'}
-              imageUrl={productAddImg02}
-              alt={'多肉植物組合盆栽'}
-              tag={'加購價'}
-              originPrice={5900}
-              price={3500}
-            />
-          </div>
-        </div>
-      </section>
-      {/* add cart section end */}
-
-      {/* recommend section start */}
-      <section className="py-12 py-lg-15">
-        {/* 標題 */}
-        <div className="mb-8 mb-md-12">
-          <div className="d-flex align-items-center gap-6">
-            <span className="flex-grow-1 border-top border-1 border-primary-200"></span>
-            <p className="fs-lg fs-lg-7 text-neutral-400">為您推薦</p>
-            <span className="flex-grow-1 border-top border-1 border-primary-200"></span>
-          </div>
-        </div>
-
-        {/* 產品卡片 */}
-        <div className="position-relative">
-          <div className="row gx-3 gx-lg-6 gy-6">
-            <div className="col-6 col-lg-3">
-              <ProductCard
-                id={7}
-                title={'雪夜之森'}
-                imageUrl={productImg07}
-                alt={'多肉植物組合盆栽'}
-                tag={'質感精選'}
-                price={2400}
-              />
-            </div>
-            <div className="col-6 col-lg-3">
-              <ProductCard
-                id={8}
-                title={'植語時光'}
-                imageUrl={productImg08}
-                alt={'多肉植物組合盆栽'}
-                tag={'質感精選'}
-                price={3000}
-              />
-            </div>
-            <div className="col-6 col-lg-3">
-              <ProductCard
-                id={13}
-                title={'荒原綠影'}
-                imageUrl={productImg13}
-                alt={'多肉植物組合盆栽'}
-                tag={'質感精選'}
-                price={2400}
-              />
-            </div>
-            <div className="col-6 col-lg-3">
-              <ProductCard
-                id={9}
-                title={'森語花信'}
-                imageUrl={productImg09}
-                alt={'多肉植物組合盆栽'}
-                tag={'質感精選'}
-                price={3500}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* recommend section end */}
     </>
   );
 }
