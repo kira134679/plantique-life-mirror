@@ -10,6 +10,8 @@ import {
   SHIPPING_OPTIONS,
   shippingOptions,
 } from '@/const/guestConst';
+import { timestampToDate } from '@/utils/utils';
+import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router';
@@ -45,9 +47,15 @@ function OrderConfirmation({ orderId }) {
   const products = Object.values(orderData.products);
   const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
 
+  const isPaid = orderData.is_paid;
+
   return (
     <>
-      <h2 className="h3 mb-4 mb-lg-8">感謝您的訂購！</h2>
+      <section className="mb-4 mb-lg-8">
+        <h2 className="h3 mb-2">{isPaid ? '感謝您的訂購！' : '訂單已成立，付款尚未完成'}</h2>
+        <small className="d-block">訂單({orderData.id})</small>
+        <small className="d-block">下單日：{timestampToDate(orderData.create_at)}</small>
+      </section>
 
       <div className="row flex-lg-row-reverse row-gap-4">
         <div className="col-12 col-lg-5">
@@ -121,7 +129,7 @@ function OrderConfirmation({ orderId }) {
                 size="lg"
                 className="flex-grow-1"
               >
-                查看訂單
+                訂單一覽
               </Button>
               <Button
                 type="button"
@@ -158,6 +166,9 @@ function OrderConfirmation({ orderId }) {
             <div className="col-12 col-lg-6">
               <div className="border border-2 border-neutral-200 p-3 p-lg-4 h-100">
                 <h3 className="h5 mb-4 mb-lg-6">付款資訊</h3>
+                <span className={clsx('badge', isPaid ? 'bg-primary-100 text-primary' : 'bg-danger-100 text-danger')}>
+                  {isPaid ? '已付款' : '尚未完成付款'}
+                </span>
                 <p>{paymentOption}</p>
                 <p>{`${payment.details?.brand}•${payment.details?.last4}`}</p>
               </div>
