@@ -17,24 +17,72 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router';
 
 function OrderConfirmation({ orderId }) {
-  const [orderData, setOrderData] = useState(null);
+  const [orderData, setOrderData] = useState();
+  const [hasError, setHasError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const handleRetry = () => {
+    setRetryCount(count => count + 1);
+  };
 
   useEffect(() => {
-    if (orderId) {
-      const getOrderData = async () => {
-        try {
-          const orderData = await guestOrderApi.fetchOrderById(orderId);
-          setOrderData(orderData.order);
-        } catch (error) {
+    if (!orderId) return;
+
+    let ignore = false;
+
+    const getOrderData = async () => {
+      setHasError(false);
+      setOrderData(undefined);
+
+      try {
+        const orderData = await guestOrderApi.fetchOrderById(orderId);
+        if (!ignore) setOrderData(orderData.order);
+      } catch (error) {
+        if (!ignore) {
+          setHasError(true);
           toast.error(error);
         }
-      };
-      getOrderData();
-    }
-  }, [orderId]);
+      }
+    };
 
+    getOrderData();
+
+    return () => {
+      ignore = true;
+    };
+  }, [orderId, retryCount]);
+
+  if (hasError) {
+    return (
+      <section className="text-center py-10">
+        <h2 className="h5 text-neutral-400 mb-2">資料載入失敗，請稍後再試。</h2>
+        <small className="d-block">訂單（{orderId}）</small>
+        <div className="hstack justify-content-center gap-4 mt-6">
+          <Button type="button" as={Link} to="/" variant="filled-primary" shape="pill" size="lg">
+            回首頁
+          </Button>
+          <Button type="button" variant="outline-neutral" shape="pill" size="lg" onClick={handleRetry}>
+            重新載入
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  if (orderData === undefined) {
+    return null;
+  }
+
+  // NOTE: 目前 /orders/:order_id 找不到訂單時，會回傳 { "success": true, "order": null }
   if (orderData === null) {
-    return;
+    return (
+      <section className="text-center py-10">
+        <h2 className="h5 text-neutral-400">查無此訂單。</h2>
+        <Button type="button" as={Link} to="/" variant="filled-primary" shape="pill" size="lg" className="mt-6">
+          回首頁
+        </Button>
+      </section>
+    );
   }
 
   const { name, email, tel, address, payment, receipt, shipping } = orderData.user;
