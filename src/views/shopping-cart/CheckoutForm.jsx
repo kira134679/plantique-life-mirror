@@ -92,6 +92,8 @@ function CheckoutForm({ handleSwitchStep, setOrderId }) {
 
     try {
       await payApi.createPayment(orderId);
+    } catch {
+      // 避免 rejected Promise 繼續向外拋出
     } finally {
       setOrderId(orderId);
       dispatch(fetchCarts(false));
