@@ -218,7 +218,7 @@ function Orders() {
                   訂單編號
                 </th>
                 <th scope="col" className="text-neutral-400 fw-medium">
-                  姓名
+                  收件人姓名
                 </th>
                 <th scope="col" className="text-neutral-400 fw-medium">
                   Email
