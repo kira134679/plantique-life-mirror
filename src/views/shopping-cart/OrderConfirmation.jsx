@@ -93,7 +93,8 @@ function OrderConfirmation({ orderId }) {
 
   const { total } = orderData;
   const products = Object.values(orderData.products);
-  const finalTotal = products.reduce((acc, current) => acc + current.final_total, 0);
+  const totalBeforeDiscount = products.reduce((sum, product) => sum + product.total, 0);
+  const discountAmount = totalBeforeDiscount - total;
 
   const isPaid = orderData.is_paid;
 
@@ -143,7 +144,7 @@ function OrderConfirmation({ orderId }) {
             <ul className="list-unstyled vstack gap-3 gap-lg-4">
               <li className="hstack justify-content-between">
                 <span className="fs-sm fs-lg-8 text-neutral-400">商品小計</span>
-                <span className="fs-sm fs-lg-8 text-neutral-500">{`NT$${total.toLocaleString()}`}</span>
+                <span className="fs-sm fs-lg-8 text-neutral-500">{`NT$${totalBeforeDiscount.toLocaleString()}`}</span>
               </li>
               <li className="hstack justify-content-between">
                 <span className="fs-sm fs-lg-8 text-neutral-400">運費</span>
@@ -159,12 +160,12 @@ function OrderConfirmation({ orderId }) {
               </li>
               <li className="hstack justify-content-between">
                 <span className="fs-sm fs-lg-8 text-neutral-400">折扣優惠</span>
-                <span className="fs-sm fs-lg-8 text-secondary">{`NT$${(total - finalTotal).toLocaleString()}`}</span>
+                <span className="fs-sm fs-lg-8 text-secondary">{`${discountAmount > 0 ? '- ' : ''}NT$${discountAmount.toLocaleString()}`}</span>
               </li>
             </ul>
             <div className="hstack justify-content-between">
               <span className="fs-lg-7 text-neutral-700">總金額</span>
-              <span className="fs-7 fs-lg-6 fw-bold lh-sm noto-serif-tc text-neutral-700">{`NT$${finalTotal.toLocaleString()}`}</span>
+              <span className="fs-7 fs-lg-6 fw-bold lh-sm noto-serif-tc text-neutral-700">{`NT$${total.toLocaleString()}`}</span>
             </div>
 
             <div className="d-flex gap-4">
