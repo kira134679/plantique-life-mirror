@@ -121,6 +121,8 @@ const cartSlice = createSlice({
           } else {
             state.couponCode = '';
           }
+        } else {
+          state.couponCode = '';
         }
       })
       // addAndRefetchCarts
