@@ -1,9 +1,10 @@
 import js from "@eslint/js";
-import globals from "globals";
+import vitest from "@vitest/eslint-plugin";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
+import globals from "globals";
 
 export default defineConfig([
   globalIgnores(["dist"]),
@@ -35,6 +36,15 @@ export default defineConfig([
           message: "Invalid DOM property `class`. Did you mean `className`?",
         },
       ],
+    },
+  },
+  {
+    files: ["**/*.test.js", "**/*.spec.js"],
+    plugins: {
+      vitest,
+    },
+    globals: {
+      ...vitest.environments.env.globals,
     },
   },
 ]);
