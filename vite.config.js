@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
@@ -19,6 +20,9 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       open: true,
+    },
+    test: {
+      globals: true,
     },
   };
 });
