@@ -1,3 +1,4 @@
+import SectionTitle from '@/components/Home/SectionTitle';
 import headingDecorationSm from 'assets/images/index/heading-decoration-sm.svg';
 import headingDecoration from 'assets/images/index/heading-decoration.svg';
 import textLg from 'assets/images/index/img_banner_text02_lg.svg';
@@ -20,7 +21,6 @@ import ProductCard from '../components/ProductCard';
 import { getArticles } from '../slice/article/guestArticleSlice';
 import { getProducts } from '../slice/product/guestProductSlice';
 import { timestampToDate } from '../utils/utils';
-import SectionTitle from '@/components/Home/SectionTitle';
 
 const events = [
   {
@@ -268,7 +268,7 @@ export default function Home() {
               {category.map((item, idx) => {
                 return (
                   <div className="col" key={idx}>
-                    <div className="pt-lg-10">
+                    <div className={idx % 2 === 0 ? 'pt-lg-10' : 'pt-lg-30'}>
                       <div className="d-flex flex-column gap-4 gap-lg-6 position-relative category-card">
                         <div className="category-row">
                           <div className="category-col-9 col-lg">
