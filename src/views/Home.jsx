@@ -27,7 +27,6 @@ const events = [
     title: '送禮不只月餅\n中秋綠意禮盒預購中！',
     description: '結合優雅設計與療癒綠意。\n這個秋天，送出專屬於你的植感心意！',
     image: newsImg1,
-    link: '#',
     start_at: '2025/08/01',
     end_at: '2025/09/20',
   },
@@ -35,7 +34,6 @@ const events = [
     title: '本月打卡活動開跑！\n# 我的療癒角落，抽盆器好禮！',
     description: '迷你多肉，輕鬆點綴辦公桌。\n在忙碌與螢幕之間，留一點空間給綠意。',
     image: newsImg2,
-    link: '#',
     start_at: '2025/08/01',
     end_at: '2025/08/30',
   },
@@ -43,7 +41,6 @@ const events = [
     title: '新會員募集中！\n加入即享首購金 250 元',
     description: '成為我們的會員，把療癒的多肉帶進生活裡。\n註冊加入即享首購金 250 元，無折抵門檻！',
     image: newsImg3,
-    link: '#',
     start_at: '2025/07/01',
     end_at: '2025/12/31',
   },
@@ -214,19 +211,6 @@ export default function Home() {
                             <h3 className="fs-4 fs-lg-3 text-neutral-700 text-prewrap">{item.title}</h3>
                           </div>
                           <p className="fs-sm fs-lg-8 text-neutral-400 text-prewrap">{item.description}</p>
-                          <div className="d-flex justify-content-end">
-                            <Button
-                              as={Link}
-                              to={item.link}
-                              variant="link-primary"
-                              shape="link"
-                              size="sm"
-                              rightIcon={true}
-                              iconName="arrow_right_alt"
-                            >
-                              活動詳情
-                            </Button>
-                          </div>
                         </div>
                       </div>
                     </div>
