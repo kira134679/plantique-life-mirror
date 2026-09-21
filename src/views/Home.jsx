@@ -10,7 +10,7 @@ import titleLg from 'assets/images/index/img_title_lg.svg';
 import newsImg1 from 'assets/images/news/img_news_01.png';
 import newsImg2 from 'assets/images/news/img_news_02.png';
 import newsImg3 from 'assets/images/news/img_news_03.png';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Spinner } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
@@ -41,7 +41,7 @@ const events = [
   },
   {
     title: '新會員募集中！\n加入即享首購金 250 元',
-    description: '結合優雅設計與療癒綠意。\n這個秋天，送出專屬於你的植感心意！',
+    description: '成為我們的會員，把療癒的多肉帶進生活裡。\n註冊加入即享首購金 250 元，無折抵門檻！',
     image: newsImg3,
     link: '#',
     start_at: '2025/07/01',
@@ -208,30 +208,17 @@ export default function Home() {
                         </div>
                         <div className="d-flex flex-column justify-content-lg-center p-4 p-lg-6 py-lg-5 gap-4 gap-lg-6 w-100">
                           <div>
-                            <p className="fs-md fs-lg-7 text-primary-500 mb-1">2025.08.01 ~ 2025.09.20</p>
-                            <h3 className="fs-4 fs-lg-3 text-neutral-700">
-                              {item.title.split('\n').map((line, idx, arr) => (
-                                <Fragment key={idx}>
-                                  {line}
-                                  {idx < arr.length - 1 && <br />}
-                                </Fragment>
-                              ))}
-                            </h3>
+                            <p className="fs-md fs-lg-7 text-primary-500 mb-1">
+                              {item.start_at} ~ {item.end_at}
+                            </p>
+                            <h3 className="fs-4 fs-lg-3 text-neutral-700 text-prewrap">{item.title}</h3>
                           </div>
-                          <p className="fs-sm fs-lg-8 text-neutral-400">
-                            {item.description.split('\n').map((line, idx, arr) => (
-                              <Fragment key={idx}>
-                                {line}
-                                {idx < arr.length - 1 && <br />}
-                              </Fragment>
-                            ))}
-                          </p>
+                          <p className="fs-sm fs-lg-8 text-neutral-400 text-prewrap">{item.description}</p>
                           <div className="d-flex justify-content-end">
                             <Button
                               as={Link}
-                              to={`/articles/${item.idx}`}
+                              to={item.link}
                               variant="link-primary"
-                              href={item.link}
                               shape="link"
                               size="sm"
                               rightIcon={true}
