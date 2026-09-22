@@ -14,33 +14,11 @@ import { getProducts, selectCurrentPage, selectProductList, selectTotalPages } f
 import useMediaQuery from '@/utils/useMediaQuery';
 
 const menuItem = [
-  { label: '全部', category: null, productType: null, path: '/products' },
-  { label: '植栽單品', category: '植栽單品', productType: null, path: '/products?category=植栽單品' },
-  { label: '療癒組盆', category: '療癒組盆', productType: null, path: '/products?category=療癒組盆' },
-  { label: '客製禮盒', category: '客製禮盒', productType: null, path: '/products?category=客製禮盒' },
-  {
-    label: '配件商品',
-    children: [
-      {
-        label: '土壤',
-        category: '配件商品',
-        productType: '土壤',
-        path: '/products?category=配件商品&product_type=土壤',
-      },
-      {
-        label: '盆器',
-        category: '配件商品',
-        productType: '盆器',
-        path: '/products?category=配件商品&product_type=盆器',
-      },
-      {
-        label: '裝飾物',
-        category: '配件商品',
-        productType: '裝飾物',
-        path: '/products?category=配件商品&product_type=裝飾物',
-      },
-    ],
-  },
+  { label: '全部', category: null, path: '/products' },
+  { label: '植栽單品', category: '植栽單品', path: '/products?category=植栽單品' },
+  { label: '療癒組盆', category: '療癒組盆', path: '/products?category=療癒組盆' },
+  { label: '客製禮盒', category: '客製禮盒', path: '/products?category=客製禮盒' },
+  { label: '配件商品', category: '配件商品', path: '/products?category=配件商品' },
 ];
 
 const getMobileDropdownLabel = (category, productType) => {
