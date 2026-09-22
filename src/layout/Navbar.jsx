@@ -148,7 +148,7 @@ export default function Navbar() {
               </li>
             </ul>
           </div>
-          {/* <!-- 購物車、電腦版註冊登入、會員選單 --> */}
+          {/* <!-- 購物車、電腦版登入、會員選單 --> */}
           <div className="ms-auto w-lg-30">
             <ul className="d-flex list-unstyled align-items-center justify-content-end">
               <li className="me-2 me-lg-4">
@@ -171,7 +171,7 @@ export default function Navbar() {
               </li>
               {!isLogin ? (
                 <>
-                  <li className="d-none d-lg-block me-4">
+                  <li className="d-none d-lg-block">
                     <Button
                       as={Link}
                       to="/login"
@@ -182,18 +182,6 @@ export default function Navbar() {
                       className="text-nowrap"
                     >
                       登入
-                    </Button>
-                  </li>
-                  <li className="d-none d-lg-block">
-                    <Button
-                      type="button"
-                      variant="filled-primary"
-                      shape="pill"
-                      size="sm"
-                      className="text-nowrap"
-                      disabled
-                    >
-                      註冊
                     </Button>
                   </li>
                 </>
@@ -273,16 +261,6 @@ export default function Navbar() {
                   <li className="pt-6 separator-line-top">
                     <Link className="custom-nav-link" to="/login">
                       會員登入
-                    </Link>
-                  </li>
-                  <li className="pb-6">
-                    <Link
-                      className="custom-nav-link disabled-link"
-                      to="#"
-                      aria-disabled="true"
-                      onClick={e => e.preventDefault()}
-                    >
-                      會員註冊
                     </Link>
                   </li>
                 </ul>
