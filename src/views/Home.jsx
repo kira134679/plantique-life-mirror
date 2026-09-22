@@ -9,7 +9,6 @@ import categoryImg4 from 'assets/images/index/img_category_04.png';
 import titleLg from 'assets/images/index/img_title_lg.svg';
 import newsImg1 from 'assets/images/news/img_news_01.png';
 import newsImg2 from 'assets/images/news/img_news_02.png';
-import newsImg3 from 'assets/images/news/img_news_03.png';
 import { useEffect, useMemo, useState } from 'react';
 import { Spinner } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
@@ -36,13 +35,6 @@ const events = [
     image: newsImg2,
     start_at: '2025/08/01',
     end_at: '2025/08/30',
-  },
-  {
-    title: '新會員募集中！\n加入即享首購金 250 元',
-    description: '成為我們的會員，把療癒的多肉帶進生活裡。\n註冊加入即享首購金 250 元，無折抵門檻！',
-    image: newsImg3,
-    start_at: '2025/07/01',
-    end_at: '2025/12/31',
   },
 ];
 
