@@ -111,25 +111,8 @@
   top: 84px;
 }
 
-.accordion-icon {
-  transition: transform 0.3s;
-}
-
-.accordion-button:not(.collapsed) .accordion-icon {
-  transform: rotate(180deg);
-}
-
 .accordion-button::after {
   content: none;
-}
-
-.accessories-item {
-  &:hover {
-    color: $primary-400 !important;
-  }
-  &:active {
-    color: $primary !important;
-  }
 }
 
 .dropdown-menu-shadow {

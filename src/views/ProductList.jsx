@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
-import { Accordion, Dropdown } from 'react-bootstrap';
+import { Dropdown } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink, useSearchParams } from 'react-router';
 import { Autoplay, EffectFade, Pagination as SwiperPagination } from 'swiper/modules';
@@ -21,21 +21,9 @@ const menuItem = [
   { label: '配件商品', category: '配件商品', path: '/products?category=配件商品' },
 ];
 
-const getMobileDropdownLabel = (category, productType) => {
-  if (category === null) return '全部';
+const getMobileDropdownLabel = currentCategory => (currentCategory === null ? '全部' : currentCategory);
 
-  if (productType) return productType;
-
-  return category;
-};
-
-const isActiveCategory = (item, category, productType) => {
-  if (item.category === null) return item.category === category;
-
-  if (item.productType) return category === item.category && productType === item.productType;
-
-  return category === item.category && !productType;
-};
+const isActiveCategory = (item, currentCategory) => currentCategory === item.category;
 
 export default function ProductList() {
   const newsList = useSelector(selectNewsList);
@@ -51,10 +39,9 @@ export default function ProductList() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get('category');
-  const productType = searchParams.get('product_type');
   const pageStr = searchParams.get('page');
 
-  const mobileDropdownLabel = getMobileDropdownLabel(category, productType);
+  const mobileDropdownLabel = getMobileDropdownLabel(category);
   const [mobileDropdownShow, setMobileDropdownShow] = useState(false);
 
   const isDesktopSize = useMediaQuery('(min-width: 992px)');
@@ -85,8 +72,8 @@ export default function ProductList() {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(getProducts({ page: pageStr ? Number(pageStr) : undefined, category, productType }));
-  }, [dispatch, pageStr, category, productType]);
+    dispatch(getProducts({ page: pageStr ? Number(pageStr) : undefined, category }));
+  }, [dispatch, pageStr, category]);
 
   return (
     <>
@@ -150,43 +137,8 @@ export default function ProductList() {
                   {mobileDropdownLabel}
                 </Dropdown.Toggle>
                 <Dropdown.Menu as="ul" className="dropdown-menu w-100 mt-3 rounded-0 p-3 border-0 dropdown-menu-shadow">
-                  {menuItem.map((item, idx) => {
-                    return item.children ? (
-                      <li className="border-bottom" key={idx}>
-                        <Accordion defaultActiveKey="0" bsPrefix={`d-block py-5 px-3`}>
-                          <Accordion.Item eventKey="0">
-                            <Accordion.Button className={`text-neutral-700 fw-medium d-flex`}>
-                              {item.label}
-                              <span className="material-symbols-rounded align-bottom ms-auto accordion-icon">
-                                keyboard_arrow_down
-                              </span>
-                            </Accordion.Button>
-                            <Accordion.Body>
-                              <ul className="list-unstyled">
-                                {item.children.map(item => (
-                                  <li key={item.path}>
-                                    <NavLink
-                                      to={item.path}
-                                      onClick={() => setMobileDropdownShow(false)}
-                                      className={() =>
-                                        clsx([
-                                          'd-block border-0 pt-5 pb-0 px-0 fs-sm',
-                                          isActiveCategory(item, category, productType)
-                                            ? 'text-primary'
-                                            : 'text-neutral-400',
-                                        ])
-                                      }
-                                    >
-                                      {item.label}
-                                    </NavLink>
-                                  </li>
-                                ))}
-                              </ul>
-                            </Accordion.Body>
-                          </Accordion.Item>
-                        </Accordion>
-                      </li>
-                    ) : (
+                  {menuItem.map(item => {
+                    return (
                       <li className="border-bottom" key={item.path}>
                         <NavLink
                           to={item.path}
@@ -194,7 +146,7 @@ export default function ProductList() {
                           className={() =>
                             clsx([
                               'd-block fw-medium py-5 px-3',
-                              isActiveCategory(item, category, productType) ? 'text-primary' : 'text-neutral-700',
+                              isActiveCategory(item, category) ? 'text-primary' : 'text-neutral-700',
                             ])
                           }
                         >
@@ -253,49 +205,15 @@ export default function ProductList() {
             <div className="row">
               <div className="col-3">
                 <ul className="w-100 rounded-0 list-unstyled sticky-top product-list-lg-menu">
-                  {menuItem.map((item, idx) => {
-                    return item.children ? (
-                      <li key={idx} className="border-bottom">
-                        <Accordion defaultActiveKey="0" bsPrefix="p-6">
-                          <Accordion.Item eventKey="0">
-                            <Accordion.Button className="text-neutral-700 fs-6 fw-medium d-flex">
-                              {item.label}
-                              <span className="material-symbols-rounded align-bottom ms-auto accordion-icon">
-                                keyboard_arrow_down
-                              </span>
-                            </Accordion.Button>
-                            <Accordion.Body>
-                              <ul className="list-unstyled">
-                                {item.children.map(item => (
-                                  <li key={item.path}>
-                                    <NavLink
-                                      to={item.path}
-                                      className={() =>
-                                        clsx([
-                                          'd-block border-0 pt-5 pb-0 px-0 fs-8',
-                                          isActiveCategory(item, category, productType)
-                                            ? 'text-primary'
-                                            : 'text-neutral-400 accessories-item',
-                                        ])
-                                      }
-                                    >
-                                      {item.label}
-                                    </NavLink>
-                                  </li>
-                                ))}
-                              </ul>
-                            </Accordion.Body>
-                          </Accordion.Item>
-                        </Accordion>
-                      </li>
-                    ) : (
-                      <li className="border-bottom" key={idx}>
+                  {menuItem.map(item => {
+                    return (
+                      <li className="border-bottom" key={item.path}>
                         <NavLink
                           to={item.path}
                           className={() =>
                             clsx([
                               'd-block fs-6 fw-medium p-6',
-                              isActiveCategory(item, category, productType) ? 'text-primary' : 'text-neutral-700',
+                              isActiveCategory(item, category) ? 'text-primary' : 'text-neutral-700',
                             ])
                           }
                         >
