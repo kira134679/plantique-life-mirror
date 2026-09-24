@@ -43,8 +43,10 @@ export default defineConfig([
     plugins: {
       vitest,
     },
-    globals: {
-      ...vitest.environments.env.globals,
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals,
+      },
     },
   },
 ]);
