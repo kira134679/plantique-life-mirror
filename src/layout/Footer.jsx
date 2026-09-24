@@ -4,6 +4,20 @@ import igIcon from 'assets/images/sns/ig.svg';
 import lineIcon from 'assets/images/sns/line.svg';
 import { Link } from 'react-router';
 
+const footerLinks = [
+  {
+    title: 'About Us',
+    items: [{ label: '關於植感', link: '/about' }],
+  },
+  {
+    title: 'Products',
+    items: [
+      { label: '所有商品', link: '/products' },
+      { label: '配件商品', link: '/products?category=配件商品' },
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="footer bg-primary-500 py-12 py-lg-15">
@@ -39,75 +53,24 @@ export default function Footer() {
             </div>
           </section>
           {/* <!-- 網站地圖 --> */}
-          <section className="col-lg-8 order-lg-1">
-            <div className="d-flex justify-content-between gap-lg-6 justify-content-lg-start text-center">
-              <div>
-                <p className="text-primary-200 mb-4 mb-lg-6">Member</p>
-                <ul className="list-unstyled">
-                  <li className="mb-1 mb-lg-2">
-                    <a className="link-white site-map-link" href="#">
-                      會員權益
-                    </a>
-                  </li>
-                  <li>
-                    <a className="link-white site-map-link" href="#">
-                      會員帳戶
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <p className="text-primary-200 mb-4 mb-lg-6">About Us</p>
-                <ul className="list-unstyled">
-                  <li className="mb-1 mb-lg-2">
-                    <Link className="link-white site-map-link" to="/about">
-                      關於植感
-                    </Link>
-                  </li>
-                  <li>
-                    <Link className="link-white site-map-link" to="/articles">
-                      植藝生活
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <p className="text-primary-200 mb-4 mb-lg-6">Product</p>
-                <ul className="list-unstyled">
-                  <li className="mb-1 mb-lg-2">
-                    <a className="link-white site-map-link" href="#">
-                      植感精選
-                    </a>
-                  </li>
-                  <li className="mb-1 mb-lg-2">
-                    <a className="link-white site-map-link" href="product-list.html">
-                      所有商品
-                    </a>
-                  </li>
-                  <li>
-                    <a className="link-white site-map-link" href="#">
-                      配件商品
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <p className="text-primary-200 mb-4 mb-lg-6">FAQs</p>
-                <ul className="list-unstyled">
-                  <li className="mb-1 mb-lg-2">
-                    <a className="link-white site-map-link" href="#">
-                      購物須知
-                    </a>
-                  </li>
-                  <li>
-                    <a className="link-white site-map-link" href="#">
-                      退換貨政策
-                    </a>
-                  </li>
-                </ul>
-              </div>
+          <nav className="col-lg-8 order-lg-1" aria-label="網站地圖">
+            <div className="d-flex justify-content-around gap-lg-6 justify-content-lg-start text-center">
+              {footerLinks.map(group => (
+                <div key={group.title}>
+                  <h2 className="fs-8 lh-base fw-medium noto-sans-tc text-primary-200 mb-4 mb-lg-6">{group.title}</h2>
+                  <ul className="list-unstyled vstack gap-1 gap-lg-2">
+                    {group.items.map(navItem => (
+                      <li key={navItem.link}>
+                        <Link className="link-white site-map-link" to={navItem.link}>
+                          {navItem.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          </section>
+          </nav>
         </div>
         {/* <!-- Copyright --> */}
         <div className="d-flex flex-column text-center justify-content-center flex-lg-row justify-content-lg-start align-items-center text-lg-start">
