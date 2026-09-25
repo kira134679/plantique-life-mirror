@@ -1,4 +1,9 @@
 .admin-sidemenu-accordion {
+  // 移除預設的按鈕 icon
+  .accordion-button::after {
+    content: none;
+  }
+
   // 移除 Accordion Header 預設的邊框
   .accordion-button:focus {
     box-shadow: none;
