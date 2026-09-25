@@ -16,6 +16,10 @@ const footerLinks = [
       { label: '配件商品', link: '/products?category=配件商品' },
     ],
   },
+  {
+    title: 'FAQ',
+    items: [{ label: '常見問題', link: '/faq' }],
+  },
 ];
 
 export default function Footer() {
