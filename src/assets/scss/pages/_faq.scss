@@ -1,0 +1,6 @@
+.faq-accordion {
+  // 移除 Accordion Header 預設展開時的背景色
+  .accordion-button:not(.collapsed) {
+    background-color: transparent;
+  }
+}

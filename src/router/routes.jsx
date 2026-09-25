@@ -4,6 +4,7 @@ import { Outlet } from 'react-router';
 import { guestProductApi } from '@/api/index.js';
 import { getAllProducts } from '@/slice/product/guestProductSlice.js';
 import store from '@/store/index.js';
+import Faq from '@/views/Faq.jsx';
 import App from '../App';
 import About from '../views/About';
 import ArticleDetail from '../views/ArticleDetail';
@@ -98,6 +99,7 @@ const routes = [
           { path: 'wishlist', Component: () => <h2>願望清單</h2>, handle: { breadcrumb: () => '願望清單' } },
         ],
       },
+      { path: 'faq', Component: Faq, handle: { breadcrumb: () => '常見問題' } },
     ],
   },
   { path: '/login', Component: Login },
