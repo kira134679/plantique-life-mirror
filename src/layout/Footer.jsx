@@ -73,20 +73,9 @@ export default function Footer() {
           </nav>
         </div>
         {/* <!-- Copyright --> */}
-        <div className="d-flex flex-column text-center justify-content-center flex-lg-row justify-content-lg-start align-items-center text-lg-start">
-          <p className="text-white me-0 mb-lg-0 me-lg-6 mb-1">© 2025 PlantiqueLife All rights reserved.</p>
-          <ul className="d-flex list-unstyled">
-            <li className="me-3 me-lg-6">
-              <a className="link-white" href="#">
-                隱私權政策
-              </a>
-            </li>
-            <li>
-              <a className="link-white" href="#">
-                使用者條款
-              </a>
-            </li>
-          </ul>
+        <div className="d-flex flex-column gap-1 align-items-center flex-lg-row gap-lg-6 align-items-lg-start">
+          <p className="text-white">© 2025 PlantiqueLife All rights reserved.</p>
+          <p className="text-white">本網站為作品集展示用途，不會產生實際交易</p>
         </div>
       </div>
     </footer>
