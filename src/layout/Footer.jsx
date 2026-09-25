@@ -26,9 +26,9 @@ export default function Footer() {
           {/* <!-- 營業資訊 --> */}
           <section className="col-lg-4 order-lg-2 mb-10 mb-lg-0">
             <div className="mb-4 mb-lg-6">
-              <a className="d-block pt-3 pb-2" href="index.html">
+              <Link className="d-block pt-3 pb-2" to="/">
                 <img src={logo} alt="Plantique Life" />
-              </a>
+              </Link>
             </div>
             <p className="text-white mb-2 d-flex align-items-center">
               <span className="material-symbols-rounded align-bottom me-2 me-lg-3 fs-6"> schedule </span>平日&ensp;
