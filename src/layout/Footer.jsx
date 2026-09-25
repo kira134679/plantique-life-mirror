@@ -41,15 +41,15 @@ export default function Footer() {
               </a>
             </p>
             <div className="d-flex column-gap-4">
-              <button className="btn custom-btn-social" type="button">
-                <img className="custom-btn-icon" src={facebookIcon} alt="icon-facebook" />
-              </button>
-              <button className="btn custom-btn-social" type="button">
-                <img className="custom-btn-icon" src={lineIcon} alt="icon-line" />
-              </button>
-              <button className="btn custom-btn-social" type="button">
-                <img className="custom-btn-icon" src={igIcon} alt="icon-instagram" />
-              </button>
+              <span className="social-link" aria-hidden="true">
+                <img className="custom-btn-icon" src={facebookIcon} alt="" />
+              </span>
+              <span className="social-link" aria-hidden="true">
+                <img className="custom-btn-icon" src={lineIcon} alt="" />
+              </span>
+              <span className="social-link" aria-hidden="true">
+                <img className="custom-btn-icon" src={igIcon} alt="" />
+              </span>
             </div>
           </section>
           {/* <!-- 網站地圖 --> */}
