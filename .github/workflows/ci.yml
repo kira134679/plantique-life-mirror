@@ -46,6 +46,12 @@ jobs:
             echo "No files need formatting"
           fi
 
+      - name: lint
+        run: npm run lint
+
+      - name: test
+        run: npm test
+
       - name: comment success on PR
         if: success()
         uses: actions/github-script@v9
