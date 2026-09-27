@@ -14,7 +14,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
@@ -48,7 +48,7 @@ jobs:
 
       - name: comment success on PR
         if: success()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -60,7 +60,7 @@ jobs:
 
       - name: comment failure on PR
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           UNFORMATTED_FILES: ${{ steps.prettier.outputs.unformatted }}
         with:
