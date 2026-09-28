@@ -4,8 +4,6 @@
 
 採用 GitHub Flow
 
-![project workflow](./images/project-workflow.png)
-
 ## Branch Naming Convention
 
 ```plain text
