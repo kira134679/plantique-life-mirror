@@ -21,6 +21,7 @@
 |   test   | 測試相關(目前應該不會用到) |
 | refactor |            重構            |
 |  chore   |            雜項            |
+|   deps   |        套件依賴相關        |
 
 ## Commit Message Convention
 
@@ -46,5 +47,6 @@
 |   test   | 測試相關(目前應該不會用到) |
 | refactor |            重構            |
 |  chore   |            雜項            |
+|   deps   |        套件依賴相關        |
 
 More Details: [Conventional Commits](https://www.conventionalcommits.org/zh-hant/v1.0.0/)
