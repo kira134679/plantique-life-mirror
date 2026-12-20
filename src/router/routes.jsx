@@ -5,6 +5,7 @@ import { guestProductApi } from '@/api/index.js';
 import { getAllProducts } from '@/slice/product/guestProductSlice.js';
 import store from '@/store/index.js';
 import Faq from '@/views/Faq.jsx';
+import ProductDetailError from '@/views/ProductDetailError.jsx';
 import App from '../App';
 import About from '../views/About';
 import ArticleDetail from '../views/ArticleDetail';
@@ -64,6 +65,7 @@ const routes = [
             },
 
             Component: ProductDetail,
+            ErrorBoundary: ProductDetailError,
             handle: {
               breadcrumb: ({ loaderData }) => loaderData.productData?.product?.title || null,
             },
