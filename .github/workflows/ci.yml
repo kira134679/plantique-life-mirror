@@ -52,18 +52,6 @@ jobs:
       - name: test
         run: npm test
 
-      - name: comment success on PR
-        if: success()
-        uses: actions/github-script@v9
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '✅ CI passed successfully.'
-            })
-
       - name: comment failure on PR
         if: failure()
         uses: actions/github-script@v9
