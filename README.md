@@ -95,7 +95,7 @@ VITE_API_PATH=自己申請的 API_PATH
 ```sh
 git clone https://github.com/kira134679/plantique-life-mirror.git
 cd plantique-life-mirror
-nvm use # 可選
+mise use # 可選
 npm ci
 npm run dev
 ```
